@@ -5282,6 +5282,7 @@
   }
   function finMigrateV2(){
     if(!FIN_OWNER_PRESET) return false;
+    try{ { const cc = fin.cfg, vi = (cc.cats||[]).indexOf("Vivienda"); if(vi>=0 || (cc.cardCats||[]).indexOf("Vivienda")>=0 || cc.catBudgets.Vivienda!==undefined){ if(vi>=0) cc.cats.splice(vi,1); cc.cardCats = (cc.cardCats||[]).filter(k=>k!=="Vivienda"); delete cc.catBudgets.Vivienda; cc.essCats = (cc.essCats||[]).filter(k=>k!=="Vivienda"); finCfgChanged(); } } }catch(e){}
     try{ finEnsureAnchor(); if(fin.cfg.carryFrom===undefined){ fin.cfg.carryFrom = "2026-11"; finCfgChanged(); } }catch(e){}
     let done = false; try{ done = localStorage.getItem("panel_fin_schema")==="finanzas_v2"; }catch(e){}
     if(fin.cfg.schemaVersion==="finanzas_v2" && done) return false;
@@ -5920,8 +5921,9 @@
       }
     }
     const byCat = {}; gastoTx.forEach(t=>{ byCat[t.cat] = (byCat[t.cat]||0) + t.amount; });
+    const varByCat = {}; gastoTx.filter(t=>!finIsFixedTx(t)).forEach(t=>{ varByCat[t.cat] = (varByCat[t.cat]||0) + t.amount; });   // solo gasto variable
     Object.keys(c.catBudgets).forEach(k=>{
-      const b = c.catBudgets[k], v = byCat[k]||0; if(!(b>0)) return;
+      const b = c.catBudgets[k], v = varByCat[k]||0; if(!(b>0) || k==="Vivienda") return;
       if(v>b+EPS) alerts.push(["bad", `${escHtml(k)}: ${finMoney(v)} de ${finMoney(b)} · excedido por ${finMoney(v-b)}`]);
       else if(Math.abs(v-b)<EPS && v>0) alerts.push(["info", `${escHtml(k)}: presupuesto cerrado (${finMoney(v)} de ${finMoney(b)})`]);
       else if(v/b*100>=A_LO) alerts.push(["warn", `${escHtml(k)}: ${Math.floor(v/b*100)}% de su límite (quedan ${finMoney(b-v)})`]);
@@ -5934,7 +5936,7 @@
     // KPI 1 · disponible real
     const base = baseM;
     const dispReal = base - exp - sav - inv - hog - pendFixed;
-    finAsg = {disp:dispReal, byCat:byCat};
+    finAsg = {disp:dispReal, byCat:varByCat};
     const k1 = (base>0 || exp>0)
       ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"} · ${pendFixed>0?"descuenta "+finMoney(pendFixed)+" de fijos pendientes":"sin fijos pendientes"}</div>`
       : `<div class="value dim">—</div><div class="sub">Registra ingresos o define tu presupuesto</div>`;
@@ -5964,7 +5966,7 @@
       {tip:"Ahorro activo\nSaldo líquido real de tu cuenta de ahorro hoy.", html:`<div class="label">Ahorro activo</div>${k3b}`},
       {tip:"Ahorro histórico logrado\nSuma de todo lo que has ahorrado, incluidos ciclos ya ejecutados.", html:`<div class="label">Ahorro histórico</div>${k3c}`}];
     // KPI 4 · fuga principal
-    const prevBy = {}; finPrevMonthTx().filter(t=>t.type==="gasto" && finIsSalary(t)).forEach(t=>{ prevBy[t.cat]=(prevBy[t.cat]||0)+t.amount; });
+    const prevBy = {}; finPrevMonthTx().filter(t=>t.type==="gasto" && finIsSalary(t) && !finIsFixedTx(t)).forEach(t=>{ prevBy[t.cat]=(prevBy[t.cat]||0)+t.amount; });
     let fuga = null;
     Object.keys(byCat).forEach(k=>{ const g = byCat[k]-(prevBy[k]||0); if(prevBy[k]>0 && g>0 && (!fuga || g>fuga.g)) fuga = {k, g, pct:Math.round(g/prevBy[k]*100)}; });
     const topCat = Object.keys(byCat).sort((a,b)=>byCat[b]-byCat[a])[0];
@@ -6024,13 +6026,16 @@
         <div class="fin-inv"><div><small>Capital invertido</small><b class="mono">${finMoney(put)}</b></div><div><small>Valor actual</small><b class="mono">${g.value?finMoney(g.value):"—"}</b></div><div><small>ROI</small><b class="mono">${ret===null?"—":(ret>=0?"+":"")+ret.toFixed(1)+"%"}</b></div></div></div>`;
     }).join("") : `<div class="fin-empty">Registra dónde inviertes (fondo mutuo, acciones, negocio) y actualiza su valor para ver tu ROI.</div>`;
     // cards de categoría · dinámicas: presupuesto > 0 || gastado > 0 en el mes activo
-    const universe = []; c.cats.concat(Object.keys(byCat)).forEach(k=>{ if(k && universe.indexOf(k)<0) universe.push(k); });
-    const isAct = k => (Number(c.catBudgets[k])>0) || ((byCat[k]||0)>0);
-    const cardKeys = universe.filter(isAct).sort((a,b)=>{ const ca = Number(c.catBudgets[a])>0, cb = Number(c.catBudgets[b])>0; if(ca!==cb) return ca?-1:1; if(ca) return c.catBudgets[b]-c.catBudgets[a]; return (byCat[b]||0)-(byCat[a]||0); });
+    // solo categorías de tipo VARIABLE: se excluyen las de gastos fijos recurrentes (plantilla de fijos, Servicios, Deudas) y Vivienda (pertenece a Hogar Compartido)
+    const fixedCats = {"Servicios":1, "Deudas":1}; (c.fixed||[]).forEach(f=>{ if(f.cat) fixedCats[f.cat] = 1; });
+    const isVarCat = k => k!=="Vivienda" && (Number(c.catBudgets[k])>0 || ((varByCat[k]||0)>0) || !fixedCats[k]);
+    const universe = []; c.cats.concat(Object.keys(varByCat)).forEach(k=>{ if(k && universe.indexOf(k)<0 && isVarCat(k)) universe.push(k); });
+    const isAct = k => (Number(c.catBudgets[k])>0) || ((varByCat[k]||0)>0);
+    const cardKeys = universe.filter(isAct).sort((a,b)=>{ const ca = Number(c.catBudgets[a])>0, cb = Number(c.catBudgets[b])>0; if(ca!==cb) return ca?-1:1; if(ca) return c.catBudgets[b]-c.catBudgets[a]; return (varByCat[b]||0)-(varByCat[a]||0); });
     const inactiveKeys = universe.filter(k=>!isAct(k));
     const sm = n => "S/ "+(Math.abs(n-Math.round(n))<0.005 ? Math.round(n).toLocaleString("en-US") : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}));
     const mkCard = k => {
-      const v = byCat[k]||0, cap = Number(c.catBudgets[k])||0, pv = prevBy[k]||0;
+      const v = varByCat[k]||0, cap = Number(c.catBudgets[k])||0, pv = prevBy[k]||0;
       const gr = pv>0 ? Math.round((v-pv)/pv*100) : null;
       const over = cap>0 && v>cap+0.004, zero = cap>0 && !over && Math.abs(cap-v)<0.005 && v>0, warnC = cap>0 && !over && !zero && v/cap*100>=85;
       const hot = cap>0 ? over : (gr!==null && gr>=100);
