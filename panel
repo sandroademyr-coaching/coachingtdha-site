@@ -984,6 +984,24 @@
   .fin-asg b{font-weight:600;}
   .fcap-live{font-size:12.5px;line-height:1.45;margin-top:8px;color:#E5B84B;} .fcap-live.neg{color:#f87171;}
   @media(max-width:720px){.fin-sec-h .fin-asg{order:3;width:100%;justify-content:space-between;border-radius:12px;} .fin-sec-h .fin-asg .sep{display:none;}}
+
+  /* ===== Slim tiles ===== */
+  .fin-cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;perspective:none;}
+  @media(max-width:1100px){.fin-cats{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(max-width:920px){.fin-cats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:460px){.fin-cats{grid-template-columns:minmax(0,1fr);}}
+  .fin-cc.slim{padding:12px 14px 14px;overflow:hidden;border-radius:12px;display:flex;flex-direction:column;gap:5px;transform:none;}
+  .fin-cc.slim:hover{transform:translateY(-2px);}
+  .fin-cc.slim .r1,.fin-cc.slim .r2{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+  .fin-cc.slim .nm{display:flex;align-items:center;gap:7px;min-width:0;font-weight:600;font-size:13px;} .fin-cc.slim .nm .ic{font-size:16px;flex:none;} .fin-cc.slim .nm .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .fin-cc.slim .amt.big{margin:0;font-size:13.5px;font-weight:700;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;} .fin-cc.slim .amt.big small{font-size:10.5px;font-weight:400;margin-left:2px;}
+  .fin-cc.slim.hot .amt.big{color:#f87171;}
+  .fin-cc.slim .sub{margin:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fin-cc.slim .ed{flex:none;background:transparent;border:0;color:var(--text-faint);cursor:pointer;font-size:12px;opacity:.65;padding:2px 2px;line-height:1;} .fin-cc.slim .ed:hover{opacity:1;color:#EAB308;}
+  .fin-cc.slim .pill-closed{margin-left:2px;padding:1px 6px;}
+  .fin-cc.slim .bar{position:absolute;left:0;right:0;bottom:0;height:3px;margin:0;border-radius:0;background:rgba(255,255,255,.07);} .fin-cc.slim .bar i{border-radius:0;}
+  .cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .cat-chip{background:#12141C;border:1px solid rgba(255,255,255,.08);color:var(--text-dim);border-radius:999px;padding:5px 13px;font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s;} .cat-chip:hover{border-color:rgba(234,179,8,.55);color:#EAB308;}
 </style>
 </head>
 <body>
@@ -6005,28 +6023,28 @@
       return `<div class="fin-item"><div class="nm"><span>${escHtml(g.name)}</span><span><button class="fin-mini" data-act="inv-add" data-id="${g.id}">+ Aportar</button> <button class="fin-mini" data-act="inv-edit" data-id="${g.id}">✎</button></span></div>
         <div class="fin-inv"><div><small>Capital invertido</small><b class="mono">${finMoney(put)}</b></div><div><small>Valor actual</small><b class="mono">${g.value?finMoney(g.value):"—"}</b></div><div><small>ROI</small><b class="mono">${ret===null?"—":(ret>=0?"+":"")+ret.toFixed(1)+"%"}</b></div></div></div>`;
     }).join("") : `<div class="fin-empty">Registra dónde inviertes (fondo mutuo, acciones, negocio) y actualiza su valor para ver tu ROI.</div>`;
-    // cards de categoría
-    const useSet = Array.isArray(c.cardCats) && c.cardCats.length;
-    const cardKeys = useSet ? c.cardCats.slice() : cats.slice(0,6);
-    const inactiveKeys = useSet ? c.cats.filter(k=>cardKeys.indexOf(k)<0 && ["Servicios","Vivienda","Deudas"].indexOf(k)<0) : [];
+    // cards de categoría · dinámicas: presupuesto > 0 || gastado > 0 en el mes activo
+    const universe = []; c.cats.concat(Object.keys(byCat)).forEach(k=>{ if(k && universe.indexOf(k)<0) universe.push(k); });
+    const isAct = k => (Number(c.catBudgets[k])>0) || ((byCat[k]||0)>0);
+    const cardKeys = universe.filter(isAct).sort((a,b)=>{ const ca = Number(c.catBudgets[a])>0, cb = Number(c.catBudgets[b])>0; if(ca!==cb) return ca?-1:1; if(ca) return c.catBudgets[b]-c.catBudgets[a]; return (byCat[b]||0)-(byCat[a]||0); });
+    const inactiveKeys = universe.filter(k=>!isAct(k));
+    const sm = n => "S/ "+(Math.abs(n-Math.round(n))<0.005 ? Math.round(n).toLocaleString("en-US") : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}));
     const mkCard = k => {
-      const v = byCat[k]||0, cap = c.catBudgets[k]||0, pv = prevBy[k]||0;
+      const v = byCat[k]||0, cap = Number(c.catBudgets[k])||0, pv = prevBy[k]||0;
       const gr = pv>0 ? Math.round((v-pv)/pv*100) : null;
       const over = cap>0 && v>cap+0.004, zero = cap>0 && !over && Math.abs(cap-v)<0.005 && v>0, warnC = cap>0 && !over && !zero && v/cap*100>=85;
       const hot = cap>0 ? over : (gr!==null && gr>=100);
-      const avail = cap>0 ? Math.max(0, cap-v) : v;
       const w = cap>0 ? Math.min(100, v/cap*100) : (exp>0 ? v/exp*100 : 0);
-      const big = cap>0 ? (over ? "−"+finMoney(v-cap) : finMoney(avail)) : finMoney(v);
+      const big = cap>0 ? (over ? finMoney(v-cap) : finMoney(cap-v)) : finMoney(v);
       const lab = cap>0 ? (over ? "excedido" : zero ? "cerrado" : "libres") : "gastado";
-      return `<div class="fin-cc ${hot?"hot":""} ${zero?"zero":""} ${warnC?"warn":""} ${finCatFilter===k?"sel":""}" data-act="cat-pick" data-k="${escAttr(k)}" data-tip="${escAttr(k+"\nClic: ver solo estos movimientos"+(gr!==null?"\n"+(gr>=0?"+":"")+gr+"% vs mes anterior":""))}">
-        <div class="h"><span class="ic">${FIN_ICONS[k]||"📦"}</span><span>${escHtml(k)}</span>${zero?`<span class="pill-closed">Cerrado · 100%</span>`:""}<button class="ed" data-act="cat-cap" data-k="${escAttr(k)}" title="Editar tope">✎</button></div>
-        <div class="amt big">${big} <small>${lab}</small></div>
-        <div class="sub">${cap>0?finMoney(v)+" de "+finMoney(cap):"sin presupuesto"}</div>
+      return `<div class="fin-cc slim ${hot?"hot":""} ${zero?"zero":""} ${warnC?"warn":""} ${finCatFilter===k?"sel":""}" data-act="cat-pick" data-k="${escAttr(k)}" data-tip="${escAttr(k+"\nClic: ver solo estos movimientos"+(gr!==null?"\n"+(gr>=0?"+":"")+gr+"% vs mes anterior":""))}">
+        <div class="r1"><span class="nm"><span class="ic">${FIN_ICONS[k]||"📦"}</span><span class="t">${escHtml(k)}</span>${zero?`<span class="pill-closed">100%</span>`:""}</span><span class="amt big">${big} <small>${lab}</small></span></div>
+        <div class="r2"><span class="sub">${cap>0?sm(v)+" / "+sm(cap):"sin presupuesto"}</span><button class="ed" data-act="cat-cap" data-k="${escAttr(k)}" title="Editar tope" aria-label="Editar tope de ${escAttr(k)}">✎</button></div>
         <div class="bar"><i style="width:${w}%"></i></div></div>`;
     };
-    finAsg.keys = cardKeys.concat(inactiveKeys.filter(k=>cardKeys.indexOf(k)<0));
-    const catCards = cardKeys.map(mkCard).join("");
-    const inactiveHtml = inactiveKeys.length ? `<div style="margin-top:10px;"><button class="fin-mini" data-act="toggle-inactive">${finShowInactive?"− Ocultar":"+ Ver"} categorías sin presupuesto (${inactiveKeys.length})</button></div>${finShowInactive?`<div class="fin-cats">${inactiveKeys.map(mkCard).join("")}</div>`:""}` : "";
+    finAsg.keys = universe.slice();
+    const catCards = cardKeys.map(mkCard).join("") || `<div class="fin-empty" style="grid-column:1/-1;">Aún no hay categorías con presupuesto ni gasto este mes. Asigna un tope desde las categorías de abajo.</div>`;
+    const inactiveHtml = inactiveKeys.length ? `<div style="margin-top:10px;"><button class="fin-mini" data-act="toggle-inactive">${finShowInactive?"− Ocultar":"+ Ver"} categorías sin presupuesto (${inactiveKeys.length})</button></div>${finShowInactive?`<div class="cat-chips">${inactiveKeys.map(k=>`<button type="button" class="cat-chip" data-act="cat-cap" data-k="${escAttr(k)}" title="Asignar presupuesto mensual a ${escAttr(k)}">+ ${escHtml(k)}</button>`).join("")}</div>`:""}` : "";
     const savHtml = `<div class="fin-sav-grid">
       <div class="hist"><small>Ahorro histórico logrado</small><b class="mono">${finMoney(sv.hist)}</b><em>Nunca baja: es tu capacidad de producir y retener capital.</em></div>
       <div><small>Ahorro activo actual</small><b class="mono">${finMoney(sv.act)}</b><em>${sv.anchor?"Saldo líquido real · fijado el "+(sv.anchor.date||"").split("-").reverse().join("/")+"; desde ahí suma y resta solo":(sv.cyc?"Ciclo desde "+sv.cyc+" hasta hoy":"Saldo vigente (no ejecutado)")}</em></div></div>
@@ -6055,7 +6073,7 @@
         {title:"🏦 Ahorro histórico vs. activo", html:`<div class="deck-sum"><div><small>Histórico logrado</small><b>${finMoney(sv.hist)}</b></div><div><small>Activo hoy</small><b style="color:#34d399">${finMoney(sv.act)}</b></div></div>${finSavChart()}`,
           why:"Las barras doradas muestran todo lo que has ahorrado a lo largo de los meses y nunca baja. La línea verde es lo que realmente tienes disponible hoy en tu ahorro."}
       ], 410)}
-      ${catCards?`<div class="fin-sec" style="margin-top:14px;"><div class="fin-sec-h"><h3>Categorías de gasto</h3>${(function(){ const r = finCalcAsig(c.catBudgets); return `<span class="fin-asg" id="finAsg"><span class="a">Asignado: <b>${finMoney(r.asignado)}</b></span><i class="sep"></i><span class="p ${r.por<0?"neg":""}">Por asignar: <b>${finMoney(r.por)}</b></span></span>`; })()}<span style="font-size:11px;color:var(--text-faint)">Clic en una card para filtrar los movimientos · ✎ para fijar su tope</span></div><div class="fin-cats">${catCards}</div>${inactiveHtml}</div>`:""}
+      ${(cardKeys.length||inactiveKeys.length)?`<div class="fin-sec" style="margin-top:14px;"><div class="fin-sec-h"><h3>Categorías de gasto</h3>${(function(){ const r = finCalcAsig(c.catBudgets); return `<span class="fin-asg" id="finAsg"><span class="a">Asignado: <b>${finMoney(r.asignado)}</b></span><i class="sep"></i><span class="p ${r.por<0?"neg":""}">Por asignar: <b>${finMoney(r.por)}</b></span></span>`; })()}<span style="font-size:11px;color:var(--text-faint)">Clic en una card para filtrar los movimientos · ✎ para fijar su tope</span></div><div class="fin-cats">${catCards}</div>${inactiveHtml}</div>`:""}
       <div class="fin-two">
         <div class="fin-card"><div class="fin-card-h"><b>Gastos fijos del mes</b><span><button class="fin-mini" data-act="fixed-edit">✎ Plantilla</button>${pendFixed>0?` <button class="fin-mini gold" data-act="fixed-all">Pagar todos</button>`:""}</span></div>${fixedHtml}</div>
         <div class="fin-card"><div class="fin-card-h"><b>Cruce con tu bitácora</b><span>gastos variables × estado del día</span></div>${finJournalCross()}</div>
