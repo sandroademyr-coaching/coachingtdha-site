@@ -747,6 +747,20 @@
   .jpill:hover{border-color:var(--text-faint);color:var(--text);}
   .jpill.sel{border-color:var(--accent);color:var(--text);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent),0 0 20px var(--accent-soft-2);}
   .jtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  .jpill.ro{cursor:default;pointer-events:none;}
+  .jmood{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;}
+  .jmchip{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text-dim);border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;min-height:40px;}
+  .jmchip:hover{color:var(--text);border-color:var(--text-faint);}
+  .jmchip.sel{border-color:#EAB308;color:#EAB308;background:rgba(234,179,8,.10);}
+  .jmchip.sel.fr{border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.10);}
+  .jnote{width:100%;margin-top:4px;background:rgba(234,179,8,.06);border:1px dashed rgba(234,179,8,.45);color:#EAB308;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;}
+  .jnote.sel{background:#EAB308;color:#0A0B0E;border-style:solid;}
+  .brujula{background:#12141C;border:1px solid rgba(255,255,255,0.08);border-left:3px solid #EAB308;border-radius:14px;padding:14px 16px;margin:14px 0 0;}
+  .brujula .bj-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .brujula .bj-h b{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#EAB308;}
+  .brujula .bj-q{font-size:16px;line-height:1.45;margin:10px 0 8px;color:var(--text);font-weight:500;}
+  .brujula .bj-b{font-size:11.5px;color:var(--text-dim);display:flex;gap:6px;flex-wrap:wrap;}
+  .brujula .bj-b span{border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:2px 9px;}
   .jtag{background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s;}
   .jtag:hover{color:var(--text);border-color:var(--text-faint);}
   .jtag.sel{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
@@ -1313,6 +1327,7 @@
   <!-- ============ VISTA JOURNAL ============ -->
   <section class="view" id="view-journal">
     <div id="jRadar"></div>
+    <div id="jBrujula"></div>
     <div class="day-nav">
       <button id="journalPrevDay">‹</button>
       <div class="date-label" id="journalDateLabel">—</div>
@@ -1323,41 +1338,17 @@
     <div class="kpi-grid j-kpis" id="jKpis" style="margin-top:16px;"></div>
 
     <div class="aar-card">
-      <div class="aar-title">Bitácora de auditoría diaria <span>AAR · 90 segundos</span></div>
+      <div class="aar-title">Check-in del día <span>1 clic · se registra solo</span></div>
       <div class="aar-context" id="jContext"></div>
 
-      <div class="aar-label">Estado ejecutivo del día</div>
+      <div class="aar-label">Estado ejecutivo del día · automático por % de hábitos</div>
       <div class="jpills" id="jStatus"></div>
       <div class="jauto" id="jAutoHint"></div>
 
-      <div class="aar-label">Auditoría de fuga · la verdad sin filtro</div>
-      <div class="aar-q">¿Dónde cedí el control o evadí lo incómodo hoy?</div>
-      <div class="jtags" id="jLeakTags"></div>
-      <div class="jauto" id="jTagHint"></div>
-      <textarea class="journal-textarea" id="jLeak" rows="2" placeholder="Una o dos líneas. Sin justificaciones."></textarea>
-
-      <div class="aar-label">Apalancamiento real · evidencia de ejecución</div>
-      <div class="aar-q">¿Qué acción concreta sí movió la aguja hoy?</div>
-      <div class="jtags" id="jWinSuggest"></div>
-      <textarea class="journal-textarea" id="jWin" rows="2" placeholder="Ej. Cerré la llamada con Carlos y envié la propuesta."></textarea>
-
-      <div class="aar-label">Regla innegociable para mañana · 05:30 AM</div>
-      <div class="aar-q">¿Cuál es el único ajuste operativo al despertar?</div>
-      <input type="text" id="jRule" placeholder="Ej. Pies al piso al primer timbre, sin celular hasta terminar el estudio.">
-
-      <details class="jdump" id="jDump">
-        <summary><span>Contexto libre</span><i>Opcional · 3 líneas · detecto Relación, Carga Laboral, Físico y Entorno y lo cruzo con tus hábitos</i></summary>
-        <div class="jd-in">
-          <textarea class="journal-textarea" id="jDumpText" rows="3" placeholder="Una pelea, una mala noticia, un pico de estrés, un gran logro… suéltalo sin filtro."></textarea>
-          <div class="jauto" id="jDumpTags"></div>
-          <div id="jDumpPattern"></div>
-        </div>
-      </details>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;">
-        <span class="hint" id="jSavedHint"></span>
-        <span style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn secondary" id="jAutoCloseBtn" type="button" title="Registra el resumen objetivo del día a partir de tus datos, sin escribir">⚡ Cierre automático en 1 clic</button><button class="btn" id="saveJournalBtn">Guardar cierre</button></span>
-      </div>
+      <div class="aar-label">¿Cómo estuvo tu día? · toca lo que aplique</div>
+      <div class="jmood" id="jMoodChips"></div>
+      <button type="button" class="jnote" id="jNotebookBtn">📓 Escrito en cuaderno físico</button>
+      <div style="margin-top:12px;"><span class="hint" id="jSavedHint"></span></div>
     </div>
 
     <div class="section-title">
@@ -1767,6 +1758,7 @@
     }catch(e){ return defaultState(); }
   }
   function save(){
+    try{ jSync(); }catch(_){}
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     cloudTouch();
   }
@@ -4520,6 +4512,15 @@
   const J_TAGS = ["Ventana 7:30–9:00 AM","Bloque Estudio","Celular / Pantalla","Sin Big Rocks","Cero fugas"];
   const J_NOLEAK = "Cero fugas";
   let jStatus = null, jTags = [], jFilter = "todos", jAuto = null, jDirty = false;
+  const J_MOODS = [
+    {id:"clara",    label:"⚡ Mente clara",           fr:false},
+    {id:"trabajo",  label:"💼 Carga laboral",         fr:true, ctx:"trab"},
+    {id:"relacion", label:"❤️ Relación / Pareja",     fr:true, ctx:"rel"},
+    {id:"energia",  label:"😴 Poca energía",          fr:true, ctx:"fis"},
+    {id:"pantalla", label:"📱 Pantalla / Celular",    fr:true, ctx:"ent"}
+  ];
+  const J_MOOD_FRIC = J_MOODS.filter(m=>m.fr).map(m=>m.id);
+  const jMood = id => J_MOODS.find(m=>m.id===id);
 
   /* ---- clústeres de palabras clave (análisis local, sin APIs) ---- */
   function jClusters(){ return [
@@ -4534,7 +4535,8 @@
     return jClusters().filter(c=> c.w.some(st=>toks.some(t=>t.indexOf(st)===0)) || c.ph.some(p=>n.indexOf(p)>=0)).map(c=>c.id);
   }
   function jCluster(id){ return jClusters().find(c=>c.id===id); }
-  function jEntryCtx(e){ return e ? jDetect((e.dump||"")+" "+(e.leak||"")) : []; }
+  function jEntryCtx(e){ if(!e) return []; const ids = jDetect((e.dump||"")+" "+(e.leak||""));
+    (e.moodTags||[]).forEach(t=>{ const m = jMood(t); if(m && m.ctx && ids.indexOf(m.ctx)<0) ids.push(m.ctx); }); return ids; }
   // cruce: hábitos del día del evento y del siguiente vs. tu línea base de 60 días
   function jCross(cid, days){
     days = days||60;
@@ -4567,17 +4569,14 @@
     const txt = top.map(x=>`<b>${escHtml(shortName(x.h))}</b> ${x.er===0?"baja a 0%":"cae "+x.drop+" pts"}${x.er===0?"":" ("+x.br+"% → "+x.er+"%)"}`).join(" y ");
     return `<div class="jpat">🔎 <b>Patrón detectado:</b> en los últimos 60 días, cuando registras <b>${c.label}</b> (${r.n} veces), ${txt} ese día y el siguiente.</div>`;
   }
-  function renderDumpLive(){
-    const ids = jDetect(document.getElementById("jDumpText").value+" "+document.getElementById("jLeak").value);
-    document.getElementById("jDumpTags").innerHTML = ids.length ? `<span class="hint">Detectado:</span>`+ids.map(i=>{const c=jCluster(i);return `<span class="jcl">${c.icon} ${c.tag}</span>`;}).join("") : "";
-    document.getElementById("jDumpPattern").innerHTML = ids.map(jPatternHtml).join("");
-  }
+  function renderDumpLive(){ /* campos de texto eliminados */ }
 
   /* ---- autodiagnóstico: el estado y las fugas salen de tus datos del día ---- */
   function jSuggest(key){
     if(key > todayKey(new Date())) return null;                       // días futuros: sin sugerencia
     const p = computeDayProductivity(key);
     if(!p.habitsTotal) return null;                                   // día libre o sin hábitos
+    if(key===todayKey(new Date()) && !p.habitsDone) return null;      // hoy aún sin empezar: no se juzga
     const pct = Math.round(p.habitsDone/p.habitsTotal*100);
     const hab = re => state.habits.find(h=>re.test(normName(h.name)));
     const est = hab(/estudi/), abs = hab(/abstin/), mov = hab(/movil|celular|pantalla/);
@@ -4588,10 +4587,8 @@
     // estado
     let status;
     if(pct<50 || (est && abs && !est.logs[key] && !abs.logs[key] && !isRest(est,key) && !isRest(abs,key))) status = "fuga";
-    else if(pct<60) status = "disperso";
-    else if(rocks.length>0 && rDone===0) status = "disperso";         // fallaste las prioridades pese a cumplir hábitos
-    else if(pct>=80 && pAll && rDone>=2) status = "flujo";
-    else if(p23) status = "operativo";
+    else if(pct>=80) status = "flujo";
+    else if(pct>=60) status = "operativo";
     else status = "disperso";
     // fugas
     const tags = [];
@@ -4628,7 +4625,7 @@
     while(jHas(k)){ streak++; k = jDay(k,-1); }
     // 3) fricción dominante del mes
     const ym = journalKey().slice(0,7), tally = {};
-    Object.keys(state.journal).forEach(d=>{ if(d.slice(0,7)!==ym) return; (state.journal[d].leakTags||[]).forEach(t=>{ if(t!==J_NOLEAK) tally[t] = (tally[t]||0)+1; }); });
+    Object.keys(state.journal).forEach(d=>{ if(d.slice(0,7)!==ym) return; (state.journal[d].leakTags||[]).forEach(t=>{ if(t!==J_NOLEAK) tally[t] = (tally[t]||0)+1; }); (state.journal[d].moodTags||[]).forEach(t=>{ const m = jMood(t); if(m && m.fr){ const l = m.label.replace(/^\S+\s/,""); tally[l] = (tally[l]||0)+1; } }); });
     state.habits.forEach(h=>{ Object.keys(h.causes||{}).forEach(d=>{ if(d.slice(0,7)===ym && !h.logs[d] && CAUSES[h.causes[d]]){ const l = CAUSES[h.causes[d]].short; tally[l] = (tally[l]||0)+1; } }); });
     const top = Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0];
     // 4) impacto en el día siguiente (hábitos AM con / sin cierre la noche anterior)
@@ -4678,80 +4675,97 @@
     document.getElementById("jContext").innerHTML = parts.join(" ");
   }
 
+  /* ---- sincronización pasiva: el día se registra solo al marcar hábitos ---- */
+  function jSync(){
+    if(!state.journal) state.journal = {};
+    let ch = false; const t0 = startOfToday(), tk = todayKey(t0), now = new Date().toISOString();
+    const keys = new Set(Object.keys(state.journal));
+    for(let i=0;i<=120;i++){ const d = new Date(t0); d.setDate(d.getDate()-i); const k = todayKey(d); if(computeDayProductivity(k).habitsDone>0) keys.add(k); }
+    keys.forEach(k=>{
+      if(k>tk) return; const sg = jSuggest(k); if(!sg) return; const e = state.journal[k];
+      if(!e){ state.journal[k] = {status:sg.status, manual:false, autoStatus:sg.status, auto:true, updatedAt:now}; ch = true; return; }
+      if(e.status!==sg.status || e.manual){ if(e.status && e.status!==sg.status && !e.prevStatus) e.prevStatus = e.status; e.status = sg.status; e.autoStatus = sg.status; e.manual = false; e.updatedAt = now; ch = true; }
+      else if(e.autoStatus!==sg.status){ e.autoStatus = sg.status; ch = true; }
+    });
+    return ch;
+  }
+  function jEnsure(key){
+    let e = state.journal[key];
+    if(!e){ const sg = jSuggest(key); e = state.journal[key] = {}; if(sg){ e.status = sg.status; e.autoStatus = sg.status; e.auto = true; e.manual = false; } }
+    return e;
+  }
+
   /* ---- formulario ---- */
   function renderJournalForm(){
+    const key = journalKey(), e = state.journal[key] || {}, mt = e.moodTags || [];
+    const cur = jAuto ? jAuto.status : (e.status || null);
     document.getElementById("jStatus").innerHTML = Object.keys(J_STATUS).map(k=>{
       const s = J_STATUS[k];
-      return `<button type="button" class="jpill ${jStatus===k?"sel":""}" data-st="${k}">${s.icon} ${s.label}<small>${s.hint}</small></button>`;
+      return `<div class="jpill ro ${cur===k?"sel":""}">${s.icon} ${s.label}<small>${s.hint}</small></div>`;
     }).join("");
-    document.getElementById("jLeakTags").innerHTML = J_TAGS.map(t=>`<button type="button" class="jtag ${jTags.indexOf(t)>=0?"sel":""}" data-tag="${escHtml(t)}">${escHtml(t)}</button>`).join("");
-    const hint = document.getElementById("jAutoHint"), th = document.getElementById("jTagHint"), ws = document.getElementById("jWinSuggest");
-    if(jAuto){
-      const S = J_STATUS[jAuto.status], manual = jStatus && jStatus!==jAuto.status;
-      hint.innerHTML = `<span>Sugerido por tus datos: <b style="color:${S.col}">${S.icon} ${S.label}</b> · ${jAuto.why}</span>` +
-        (manual ? `<span class="jmanual">ajustado manualmente</span><button type="button" class="fin-mini" data-useauto>↺ usar sugerencia</button>` : "");
-      th.textContent = "Etiquetas encendidas según lo que marcaste hoy en Hábitos y Agenda. Si falta marcar algo, corrígelo allá y vuelve.";
-      ws.innerHTML = jAuto.wins.length ? `<span class="hint" style="align-self:center;">Sugerido:</span>` + jAuto.wins.map(w=>`<button type="button" class="jchip" data-win="${escHtml(w)}">+ ${escHtml(w.length>40?w.slice(0,38)+"…":w)}</button>`).join("") : "";
-    } else { hint.innerHTML = ""; th.textContent = ""; ws.innerHTML = ""; }
+    document.getElementById("jMoodChips").innerHTML = J_MOODS.map(m=>`<button type="button" class="jmchip ${m.fr?"fr":""} ${mt.indexOf(m.id)>=0?"sel":""}" data-mood="${m.id}">${m.label}</button>`).join("");
+    const nb = document.getElementById("jNotebookBtn"); nb.classList.toggle("sel", !!e.notebook); nb.textContent = e.notebook ? "📓 Escrito en cuaderno físico ✓" : "📓 Escrito en cuaderno físico";
+    const hint = document.getElementById("jAutoHint");
+    if(jAuto){ const S = J_STATUS[jAuto.status]; hint.innerHTML = `<span>Estado automático: <b style="color:${S.col}">${S.icon} ${S.label}</b> · ${jAuto.pct}% de hábitos · se actualiza solo al marcar hábitos</span>`; }
+    else hint.innerHTML = `<span>Sin hábitos marcados en este día: el estado se registra solo cuando marques el primero.</span>`;
   }
-  document.getElementById("jStatus").addEventListener("click", e=>{
-    const b = e.target.closest("[data-st]"); if(!b) return;
-    jStatus = (jStatus===b.dataset.st) ? null : b.dataset.st; jDirty = true; renderJournalForm();
+  document.getElementById("jMoodChips").addEventListener("click", ev=>{
+    const b = ev.target.closest("[data-mood]"); if(!b) return;
+    const key = journalKey(); if(key>todayKey(new Date())){ toast("No puedes registrar días futuros"); return; }
+    const e = jEnsure(key), id = b.dataset.mood; let mt = (e.moodTags||[]).slice(); const i = mt.indexOf(id);
+    if(i>=0) mt.splice(i,1); else if(id==="clara") mt = ["clara"]; else mt = mt.filter(x=>x!=="clara").concat(id);
+    e.moodTags = mt; e.updatedAt = new Date().toISOString(); save(); renderJournalView();
   });
-  document.getElementById("jLeakTags").addEventListener("click", e=>{
-    const b = e.target.closest("[data-tag]"); if(!b) return;
-    const t = b.dataset.tag, i = jTags.indexOf(t);
-    if(i>=0) jTags.splice(i,1);
-    else if(t===J_NOLEAK) jTags = [J_NOLEAK];
-    else { jTags = jTags.filter(x=>x!==J_NOLEAK); jTags.push(t); }
-    jDirty = true; renderJournalForm();
+  document.getElementById("jNotebookBtn").addEventListener("click", ()=>{
+    const key = journalKey(); if(key>todayKey(new Date())){ toast("No puedes registrar días futuros"); return; }
+    const e = jEnsure(key); e.notebook = !e.notebook; e.updatedAt = new Date().toISOString(); save(); renderJournalView();
   });
-  document.getElementById("jAutoHint").addEventListener("click", e=>{
-    if(e.target.closest("[data-useauto]") && jAuto){ jStatus = jAuto.status; jDirty = true; renderJournalForm(); }
-  });
-  document.getElementById("jWinSuggest").addEventListener("click", e=>{
-    const c = e.target.closest("[data-win]"); if(!c) return;
-    const ta = document.getElementById("jWin"), line = "• " + c.dataset.win;
-    if(ta.value.indexOf(line)<0) ta.value = (ta.value.trim()? ta.value.trim()+"\n":"") + line;
-    jDirty = true;
-  });
-  ["jLeak","jWin","jRule","jDumpText"].forEach(id=>document.getElementById(id).addEventListener("input", ()=>{ jDirty = true; if(id==="jLeak"||id==="jDumpText") renderDumpLive(); }));
   function loadJournalEntry(){
     const e = state.journal[journalKey()] || {};
     jAuto = jSuggest(journalKey()); jDirty = false;
-    if(e.status){ jStatus = e.status; jTags = (e.leakTags||[]).slice(); }
-    else { jStatus = jAuto ? jAuto.status : null; jTags = jAuto ? jAuto.tags.slice() : []; }
-    document.getElementById("jLeak").value = e.leak || "";
-    document.getElementById("jWin").value = e.win || "";
-    document.getElementById("jRule").value = e.rule || "";
-    document.getElementById("jDumpText").value = e.dump || "";
-    document.getElementById("jDump").open = !!e.dump;
-    renderDumpLive();
-    document.getElementById("jSavedHint").textContent = e.updatedAt ? "Guardado " + new Date(e.updatedAt).toLocaleString("es-PE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
+    if(jAuto){ const p = computeDayProductivity(journalKey()); jAuto.pct = Math.round(p.habitsDone/p.habitsTotal*100); }
+    document.getElementById("jSavedHint").textContent = e.updatedAt ? "Registrado " + new Date(e.updatedAt).toLocaleString("es-PE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
     renderJournalForm();
   }
-  document.getElementById("saveJournalBtn").addEventListener("click", ()=>{
-    const key = journalKey(), old = state.journal[key] || {};
-    const leak = document.getElementById("jLeak").value.trim(), win = document.getElementById("jWin").value.trim(), rule = document.getElementById("jRule").value.trim();
-    const dump = document.getElementById("jDumpText").value.trim();
-    if(!jStatus && !leak && !win && !rule && !dump && !jTags.length){ toast("Elige tu estado o escribe algo antes de guardar"); return; }
-    if(!jStatus){ toast("Elige tu estado del día (En Flujo, Operativo, Disperso o En Fuga)"); return; }
-    state.journal[key] = Object.assign({}, old, { status:jStatus, manual: !!(jAuto && jStatus!==jAuto.status), autoStatus: jAuto?jAuto.status:null, leakTags:jTags.slice(), leak, win, rule, dump, ctx:jDetect(dump+" "+leak), updatedAt:new Date().toISOString() });
-    save(); toast("Cierre guardado"); renderJournalView();
-  });
-  document.getElementById("jAutoCloseBtn").addEventListener("click", ()=>{
-    const key = journalKey();
-    if(!jAuto){ toast("Aún no hay hábitos marcados para cerrar este día"); return; }
-    const old = state.journal[key] || {}, p = computeDayProductivity(key), pct = p.habitsTotal ? Math.round(p.habitsDone/p.habitsTotal*100) : 0;
+  /* ---- Brújula para tu cuaderno ---- */
+  let bjIdx = 0, bjKey = null;
+  function renderBrujula(){
+    const box = document.getElementById("jBrujula"); if(!box) return;
+    const key = journalKey(); if(bjKey!==key){ bjKey = key; bjIdx = 0; }
     const kd = new Date(key+"T00:00:00");
-    const missed = state.habits.filter(h=>!isOffFor(h,key) && getHabitStart(h)<=kd && !h.logs[key]);
-    const noLeak = jAuto.tags.indexOf(J_NOLEAK)>=0;
-    const leak = old.leak || (noLeak ? "Cierre automático: sin fugas según tus datos del día." : `Cierre automático: ${jAuto.tags.length} señal${jAuto.tags.length>1?"es":""} de fuga según tus datos (${p.habitsDone} de ${p.habitsTotal} hábitos).`);
-    const win = old.win || (jAuto.wins.length ? jAuto.wins.map(w=>"• "+w).join("\n") : `${p.habitsDone} de ${p.habitsTotal} hábitos cumplidos (${pct}%).`);
-    const rule = old.rule || (missed.length ? `Antes de cualquier otra cosa: ${shortName(missed[0])}.` : "Repetir la misma secuencia de hoy.");
-    state.journal[key] = Object.assign({}, old, {status:jAuto.status, manual:false, autoStatus:jAuto.status, leakTags:jAuto.tags.slice(), leak, win, rule, auto:true, ctx:jDetect((old.dump||"")+" "+leak), updatedAt:new Date().toISOString()});
-    save(); toast("Cierre automático registrado: "+J_STATUS[jAuto.status].label); renderJournalView();
-  });
+    const tr = state.habits.filter(h=>!isOffFor(h,key) && getHabitStart(h)<=kd && !isRest(h,key));
+    const f = re => tr.find(h=>re.test(normName(h.name)));
+    const des=f(/descans/), est=f(/estudi/), abs=f(/abstin/), eje=f(/ejercic/);
+    const ok = h => !!(h && h.logs[key]), ko = h => !!(h && !h.logs[key]);
+    const p = computeDayProductivity(key), pct = p.habitsTotal ? Math.round(p.habitsDone/p.habitsTotal*100) : null;
+    let gasto = 0, cats = {};
+    try{ fin.tx.forEach(t=>{ if(t.type==="gasto" && t.space!=="hogar" && finIsSalary(t) && !finIsFixedTx(t) && t.date===key){ gasto += t.amount; cats[t.cat] = (cats[t.cat]||0)+t.amount; } }); }catch(_){}
+    const topCat = Object.keys(cats).sort((a,b)=>cats[b]-cats[a])[0];
+    const mt = ((state.journal[key]||{}).moodTags)||[], fr = mt.filter(x=>J_MOOD_FRIC.indexOf(x)>=0);
+    const nm = h => shortName(h).toLowerCase();
+    const qs = [];
+    // ángulo 1: cruce de hábitos
+    if(ok(des) && ko(est)) qs.push("Descansaste, pero Estudio no ocurrió: ¿qué ocupó tu primera hora de la mañana y cómo la elegiste?");
+    else if(ok(abs) && ok(eje)) qs.push("Abstinencia y Ejercicios están cumplidos: ¿qué decisión temprana sostuvo el control hoy?");
+    else if(ko(abs)) qs.push("Abstinencia no se cumplió: ¿qué estabas sintiendo justo antes de ceder y qué harías distinto la próxima vez?");
+    else if(ko(des) && ko(est)) qs.push("Ni Descanso ni Estudio se cumplieron: ¿qué se llevó tu energía anoche y esta mañana?");
+    else if(pct!==null && pct>=80) qs.push("Hoy cumpliste casi todo: ¿qué hiciste distinto que merezca volverse regla?");
+    else if(pct!==null && pct<50) qs.push("Fue un día de bajo cumplimiento: ¿cuál fue el primer hábito que se cayó y qué lo desencadenó?");
+    else if(p.habitsDone>0){ const m = tr.find(h=>!h.logs[key]); qs.push(m?`Hoy se quedó pendiente ${nm(m)}: ¿qué lo desplazó y qué pasaría si fuera lo primero mañana?`:"¿Qué hábito de hoy te costó más sostener y por qué lo hiciste igual?"); }
+    else qs.push("Aún no marcas hábitos hoy: ¿qué es lo primero pequeño que puedes cumplir en los próximos 10 minutos?");
+    // ángulo 2: dinero
+    if(gasto>0) qs.push(`Gastaste S/ ${Math.round(gasto)} variables${topCat?` (sobre todo en ${topCat})`:""}: ¿fue decisión o impulso, y qué emoción lo acompañaba?`);
+    else qs.push("Hoy no registras gasto variable: ¿qué te ayudó a no gastar y cómo lo repites mañana?");
+    // ángulo 3: estado interno / mañana
+    if(fr.length){ const m = jMood(fr[0]); qs.push(`Marcaste "${m.label.replace(/^\S+\s/,"")}": ¿qué parte dependía de ti y cuál no? ¿Qué límite pondrías mañana?`); }
+    else if(mt.indexOf("clara")>=0) qs.push("Marcaste mente clara: ¿qué hiciste antes del mediodía que la protegió?");
+    else qs.push("Si mañana solo pudieras repetir un hábito de hoy, ¿cuál sostendría a los demás y por qué?");
+    const q = qs[bjIdx % qs.length];
+    const base = [des&&`Descanso ${ok(des)?"✓":"✗"}`, est&&`Estudio ${ok(est)?"✓":"✗"}`, abs&&`Abstinencia ${ok(abs)?"✓":"✗"}`, eje&&`Ejercicios ${ok(eje)?"✓":"✗"}`, `Gasto variable S/ ${Math.round(gasto)}`].filter(Boolean);
+    box.innerHTML = `<div class="brujula"><div class="bj-h"><b>🧭 Brújula para tu cuaderno físico · Disparador de escritura</b><button type="button" class="fin-mini" id="bjNext">↻ Otra pregunta</button></div>
+      <div class="bj-q">${escHtml(q)}</div><div class="bj-b"><span>Ángulo ${bjIdx%qs.length+1}/${qs.length}</span>${base.map(x=>`<span>${escHtml(x)}</span>`).join("")}</div></div>`;
+    document.getElementById("bjNext").onclick = ()=>{ bjIdx++; renderBrujula(); };
+  }
   document.getElementById("journalPrevDay").addEventListener("click", ()=>{ journalDate.setDate(journalDate.getDate()-1); renderJournalView(); });
   document.getElementById("journalNextDay").addEventListener("click", ()=>{ journalDate.setDate(journalDate.getDate()+1); renderJournalView(); });
   document.getElementById("journalGotoToday").addEventListener("click", ()=>{ journalDate = new Date(); renderJournalView(); });
@@ -4775,9 +4789,10 @@
       const d = new Date(key+"T00:00:00");
       return `<div class="jcard" data-key="${key}">
         <div class="top"><div class="jc-date">${d.toLocaleDateString("es-PE",{weekday:"short",day:"numeric",month:"short"})}</div>
-          <div class="jc-st" style="${s?`color:${s.col};border-color:${s.col}55`:""}">${s?s.icon+" "+s.label+(e.manual?" ✎":""):"📝 Nota"}</div></div>
+          <div class="jc-st" style="${s?`color:${s.col};border-color:${s.col}55`:""}">${s?s.icon+" "+s.label:"📝 Nota"}</div></div>
         <div class="jc-pct">${pct===null?"—":pct+"% hábitos"}</div>
         ${jEntryCtx(e).length?`<div class="jtags" style="margin:8px 0 0;">${jEntryCtx(e).map(i=>`<span class="jcl">${jCluster(i).tag}</span>`).join("")}</div>`:""}
+        ${(e.moodTags&&e.moodTags.length)||e.notebook?`<div class="jtags" style="margin:8px 0 0;">${(e.moodTags||[]).map(t=>jMood(t)?`<span class="jcl">${jMood(t).label}</span>`:"").join("")}${e.notebook?`<span class="jcl">📓</span>`:""}</div>`:""}
         ${e.rule?`<div class="jc-rule">→ ${escHtml(e.rule)}</div>`:""}
         <div class="jc-prev">${escHtml((e.dump||e.leak||e.win||e.text||e.gratitude||"").slice(0,160))}</div></div>`;
     }).join("");
@@ -4793,15 +4808,16 @@
     const sec = (k, v) => v ? `<div class="jd-sec"><div class="k">${k}</div><div class="v">${escHtml(v)}</div></div>` : "";
     document.getElementById("jDrawerBody").innerHTML = `
       <div class="so-head"><div><div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.03em;text-transform:capitalize;">${new Date(key+"T00:00:00").toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"})}</div>
-        <div style="margin-top:4px;color:${s?s.col:"var(--text-dim)"};font-weight:600;">${s?s.icon+" "+s.label:"📝 Nota anterior"}${e.manual?` <span class="jmanual">ajustado manualmente</span>`:""}</div></div>
+        <div style="margin-top:4px;color:${s?s.col:"var(--text-dim)"};font-weight:600;">${s?s.icon+" "+s.label:"📝 Nota anterior"}</div></div>
         <button class="fin-mini" id="jDrawerClose">✕</button></div>
       <div class="aar-context"><span><b style="color:${pct===null?"var(--text-faint)":progressColor(pct)}">${pct===null?"—":pct+"%"}</b> hábitos (${p.habitsDone}/${p.habitsTotal})</span>
         ${rocks.length?`<span class="sep">·</span><span><b>${rocks.filter(r=>r.done).length}/${rocks.length}</b> victorias</span>`:""}</div>
+      ${((e.moodTags&&e.moodTags.length)||e.notebook)?`<div class="jd-sec"><div class="k">Check-in del día</div><div class="jtags">${(e.moodTags||[]).map(t=>jMood(t)?`<span class="jtag sel">${jMood(t).label}</span>`:"").join("")}${e.notebook?`<span class="jtag sel">📓 Escrito en cuaderno físico</span>`:""}</div></div>`:""}
       ${(e.leakTags&&e.leakTags.length)?`<div class="jd-sec"><div class="k">Fugas marcadas</div><div class="jtags">${e.leakTags.map(t=>`<span class="jtag sel">${escHtml(t)}</span>`).join("")}</div></div>`:""}
       ${sec("¿Dónde cedí el control?", e.leak)}${sec("Lo que movió la aguja", e.win)}
       ${sec("Contexto / descarga libre", e.dump)}
       ${jEntryCtx(e).length?`<div class="jd-sec"><div class="k">Contexto detectado</div><div class="jtags">${jEntryCtx(e).map(i=>`<span class="jcl">${jCluster(i).icon} ${jCluster(i).tag}</span>`).join("")}</div>${jEntryCtx(e).map(jPatternHtml).join("")}</div>`:""}
-      ${e.rule?`<div class="jd-sec"><div class="k">Regla para el día siguiente · 05:30 AM</div><div class="v" style="color:var(--accent);font-weight:600;">${escHtml(e.rule)}</div></div>`:""}
+      ${e.rule?`<div class="jd-sec"><div class="k">Regla para el día siguiente (entrada anterior)</div><div class="v" style="color:var(--accent);font-weight:600;">${escHtml(e.rule)}</div></div>`:""}
       ${sec("Nota anterior", e.text)}${sec("Gratitud anterior", e.gratitude)}
       <div style="display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;">
         <button class="btn" id="jDrawerEdit">Editar este día</button>
@@ -4819,7 +4835,7 @@
   let radarSum = null;
   function renderRuleBanner(){ /* banner eliminado */ }
 
-  function journalOnShow(){ if(jDirty){ renderJournalKpis(); renderJournalContext(); } else renderJournalView(); }
+  function journalOnShow(){ renderJournalView(); }
   /* ---- Radar de Evolución 90D · evidencia vs. percepción ---- */
   const RD_FRIC = ["frustr","quej","lament","saturad","cansad","trabajo","estres","agobi","harto","presion","agotad","abrum"];
   const RD_CTRL = ["aprend","solucion","control","avanc","gratitud","agradec","logr","decid","enfoc","orden","plan"];
@@ -4829,13 +4845,10 @@
     const cF = dAdd(t0,-29), bT = dAdd(t0,-90), bF = dAdd(t0,-119);
     const kcF = todayKey(cF), kcT = todayKey(t0), kbF = todayKey(bF), kbT = todayKey(bT);
     const inW = (k,a,b)=>k>=a && k<=b;
-    // Mentalidad
-    const wordCount = (a,b)=>{ let fr=0, ct=0, n=0;
-      Object.keys(state.journal||{}).forEach(k=>{ if(!inW(k,a,b)) return; const e = state.journal[k]; const txt = normName([e.dump,e.leak,e.win,e.rule].filter(Boolean).join(" ")); if(!txt.trim()) return; n++;
-        txt.split(/[^a-z0-9ñ]+/).filter(Boolean).forEach(t=>{ if(RD_FRIC.some(w=>t.indexOf(w)===0)) fr++; if(RD_CTRL.some(w=>t.indexOf(w)===0)) ct++; }); });
-      return {fr, ct, n, tot:fr+ct}; };
-    const mB = wordCount(kbF,kbT), mC = wordCount(kcF,kcT);
-    const ment = (mB.tot>=3 && mC.tot>=3) ? {bFr:Math.round(mB.fr/mB.tot*100), cFr:Math.round(mC.fr/mC.tot*100), cCt:Math.round(mC.ct/mC.tot*100)} : null;
+    // Mentalidad (chips del check-in: % días "Mente clara" vs. días de fricción)
+    const moodStat = (a,b)=>{ let cl=0, fr=0; Object.keys(state.journal||{}).forEach(k=>{ if(!inW(k,a,b)) return; const m = state.journal[k].moodTags||[];
+      if(m.indexOf("clara")>=0) cl++; else if(m.some(x=>J_MOOD_FRIC.indexOf(x)>=0)) fr++; }); return {cl, fr, tot:cl+fr}; };
+    const mB = moodStat(kbF,kbT), mC = moodStat(kcF,kcT);
     // Hábitos
     const rate = (h,a,b)=>{ let num=0, den=0; for(let d=new Date(a); d<=b; d.setDate(d.getDate()+1)){ const k = todayKey(d); if(h.createdAt && k<h.createdAt) continue; if(isOffFor(h,k)) continue; den++; if(h.logs[k]) num++; } return den>=7 ? num/den*100 : null; };
     const avgRate = (hs,a,b)=>{ const r = hs.map(h=>rate(h,a,b)).filter(x=>x!==null); return r.length ? r.reduce((x,y)=>x+y,0)/r.length : null; };
@@ -4856,11 +4869,17 @@
     }catch(e){}
     const pct = x => Math.round(x)+"%", mon = n => "S/ "+Math.round(n).toLocaleString("es-PE");
     const pills = [], verdicts = [], parts = [];
-    if(ment){
-      const good = ment.cCt>ment.bFr || ment.cFr<ment.bFr;
-      pills.push({l:"Mentalidad", a:"Queja "+ment.bFr+"%", b:"Control "+ment.cCt+"%", good, n:"Bitácora · palabras clave"}); verdicts.push(good);
-      parts.push(`Hace 3 meses el <b>${ment.bFr}%</b> de tus palabras en la Bitácora hablaban de fricción (queja, cansancio, trabajo). Hoy esa fricción es del <b>${ment.cFr}%</b> y el <b>${ment.cCt}%</b> de tus notas habla de control, avance y aprendizaje.`);
-    } else pills.push({l:"Mentalidad", a:"—", b:"—", good:null, n:"Escribe más en Bitácora (≥3 palabras clave por periodo)"});
+    if(mC.tot>=3){
+      const cC = Math.round(mC.cl/mC.tot*100);
+      if(mB.tot>=3){
+        const bC = Math.round(mB.cl/mB.tot*100), good = cC>=bC;
+        pills.push({l:"Mentalidad", a:"Clara "+bC+"%", b:"Clara "+cC+"%", good, n:"mente clara vs. fricción"}); verdicts.push(good);
+        parts.push(`Hace 3 meses el <b>${bC}%</b> de tus días marcados fueron de mente clara; hoy son el <b>${cC}%</b> (el resto: carga laboral, relación, energía o pantalla).`);
+      } else {
+        pills.push({l:"Mentalidad", a:"—", b:"Clara "+cC+"%", good:null, n:"aún sin base de hace 90 días"});
+        parts.push(`En los últimos 30 días el <b>${cC}%</b> de tus días marcados fueron de <b>mente clara</b> frente a ${100-cC}% de fricción.`);
+      }
+    } else pills.push({l:"Mentalidad", a:"—", b:"—", good:null, n:"Marca chips en el Journal (≥3 días)"});
     if(abB!==null && abC!==null){
       const dlt = abC-abB, good = dlt>=1 ? true : dlt<=-1 ? false : null; pills.push({l:"Abstinencia", a:pct(abB), b:pct(abC), good, n:good===null?"estable":(dlt>=0?"+":"")+Math.round(dlt)+" pts"}); if(good!==null) verdicts.push(good);
       if(piB!==null && piC!==null && Math.abs(piC-piB)>=1) verdicts.push(piC>piB);
@@ -4889,7 +4908,8 @@
   }
   function renderJournalView(){
     document.getElementById("journalDateLabel").textContent = fmtDateLabel(journalDate);
-    try{ renderRadar(); }catch(e){ console.error(e); } renderJournalKpis(); renderJournalContext(); loadJournalEntry(); renderJournalHistory(); renderRuleBanner();
+    try{ if(jSync()) save(); }catch(e){ console.error(e); }
+    try{ renderRadar(); }catch(e){ console.error(e); } try{ renderBrujula(); }catch(e){ console.error(e); } renderJournalKpis(); renderJournalContext(); loadJournalEntry(); renderJournalHistory(); renderRuleBanner();
   }
 
   /* ================= INIT ================= */
