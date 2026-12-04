@@ -976,6 +976,14 @@
   @media(prefers-reduced-motion:reduce){.cf-card,.cf-flip{transition:none;}}
   .auto-read .ar-row{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);align-items:start;} .auto-read .ar-row:last-child{border-bottom:0;padding-bottom:0;} .auto-read .ar-row:first-child{padding-top:0;}
   .auto-read .ar-i{font-size:18px;line-height:1.3;} .auto-read .ar-k{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-faint);} .auto-read .ar-v{font-size:14px;margin-top:2px;} .auto-read .ar-v b{font-weight:600;}
+
+  /* ===== Por asignar ===== */
+  .fin-sec-h{flex-wrap:wrap;}
+  .fin-asg{display:inline-flex;align-items:center;gap:6px 14px;flex-wrap:wrap;background:#141414;border:1px solid #262626;border-radius:999px;padding:6px 14px;font-size:12.5px;font-variant-numeric:tabular-nums;}
+  .fin-asg .a{color:#A3A3A3;} .fin-asg .p{color:#E5B84B;font-weight:600;} .fin-asg .p.neg{color:#f87171;} .fin-asg .sep{width:1px;height:12px;background:#262626;}
+  .fin-asg b{font-weight:600;}
+  .fcap-live{font-size:12.5px;line-height:1.45;margin-top:8px;color:#E5B84B;} .fcap-live.neg{color:#f87171;}
+  @media(max-width:720px){.fin-sec-h .fin-asg{order:3;width:100%;justify-content:space-between;border-radius:12px;} .fin-sec-h .fin-asg .sep{display:none;}}
 </style>
 </head>
 <body>
@@ -5345,6 +5353,13 @@
     if(!from || m<=from) return 0;
     return finBal(finShift(m,-1));
   }
+  /* Por asignar = Disponible real − saldo comprometido pendiente (Σ máx(0, tope − gastado)) */
+  let finAsg = {disp:0, byCat:{}};
+  function finCalcAsig(caps){
+    let asignado = 0, pend = 0;
+    Object.keys(caps).forEach(k=>{ const t = Number(caps[k])||0; if(!(t>0)) return; asignado += t; pend += Math.max(0, t - (finAsg.byCat[k]||0)); });
+    return {asignado, pend, por: Math.round((finAsg.disp - pend)*100)/100};
+  }
   function finShift(m, d){ const [y,mo] = m.split("-").map(Number); const x = new Date(y, mo-1+d, 1); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"); }
   function finSum(list, type){ return list.filter(t=>t.type===type).reduce((a,t)=>a+(Number(t.amount)||0),0); }
   function finGuessCat(desc){
@@ -5901,6 +5916,7 @@
     // KPI 1 · disponible real
     const base = baseM;
     const dispReal = base - exp - sav - inv - hog - pendFixed;
+    finAsg = {disp:dispReal, byCat:byCat};
     const k1 = (base>0 || exp>0)
       ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"} · ${pendFixed>0?"descuenta "+finMoney(pendFixed)+" de fijos pendientes":"sin fijos pendientes"}</div>`
       : `<div class="value dim">—</div><div class="sub">Registra ingresos o define tu presupuesto</div>`;
@@ -6038,7 +6054,7 @@
         {title:"🏦 Ahorro histórico vs. activo", html:`<div class="deck-sum"><div><small>Histórico logrado</small><b>${finMoney(sv.hist)}</b></div><div><small>Activo hoy</small><b style="color:#34d399">${finMoney(sv.act)}</b></div></div>${finSavChart()}`,
           why:"Las barras doradas muestran todo lo que has ahorrado a lo largo de los meses y nunca baja. La línea verde es lo que realmente tienes disponible hoy en tu ahorro."}
       ], 410)}
-      ${catCards?`<div class="fin-sec" style="margin-top:14px;"><div class="fin-sec-h"><h3>Categorías de gasto</h3><span style="font-size:11px;color:var(--text-faint)">Clic en una card para filtrar los movimientos · ✎ para fijar su tope</span></div><div class="fin-cats">${catCards}</div>${inactiveHtml}</div>`:""}
+      ${catCards?`<div class="fin-sec" style="margin-top:14px;"><div class="fin-sec-h"><h3>Categorías de gasto</h3>${(function(){ const r = finCalcAsig(c.catBudgets); return `<span class="fin-asg" id="finAsg"><span class="a">Asignado: <b>${finMoney(r.asignado)}</b></span><i class="sep"></i><span class="p ${r.por<0?"neg":""}">Por asignar: <b>${finMoney(r.por)}</b></span></span>`; })()}<span style="font-size:11px;color:var(--text-faint)">Clic en una card para filtrar los movimientos · ✎ para fijar su tope</span></div><div class="fin-cats">${catCards}</div>${inactiveHtml}</div>`:""}
       <div class="fin-two">
         <div class="fin-card"><div class="fin-card-h"><b>Gastos fijos del mes</b><span><button class="fin-mini" data-act="fixed-edit">✎ Plantilla</button>${pendFixed>0?` <button class="fin-mini gold" data-act="fixed-all">Pagar todos</button>`:""}</span></div>${fixedHtml}</div>
         <div class="fin-card"><div class="fin-card-h"><b>Cruce con tu bitácora</b><span>gastos variables × estado del día</span></div>${finJournalCross()}</div>
@@ -6179,8 +6195,13 @@
     else if(act==="mode-var"){ finChartMode = "variable"; renderFin(); }
     else if(act==="cat-pick"){ const k = b.dataset.k; finCatFilter = finCatFilter===k ? "todas" : k; renderFin(); const m = document.getElementById("finMovs"); if(m && finCatFilter!=="todas") m.scrollIntoView({behavior:"smooth", block:"start"}); }
     else if(act==="cat-cap"){ const k = b.dataset.k; e.stopPropagation();
-      finModal("Tope mensual · "+escHtml(k), `<div class="field"><label>Límite para ${escHtml(k)} (S/ al mes, vacío = sin tope)</label><input type="number" min="0" step="1" id="fcCap" value="${fin.cfg.catBudgets[k]||""}"></div>`,
-        ov=>{ const v = finNum(ov.querySelector("#fcCap").value); if(v) fin.cfg.catBudgets[k] = v; else delete fin.cfg.catBudgets[k]; finCfgChanged(); renderFin(); }); }
+      const ovC = finModal("Tope mensual · "+escHtml(k), `<div class="field"><label>Límite para ${escHtml(k)} (S/ al mes, vacío = sin tope)</label><input type="number" min="0" step="1" id="fcCap" value="${fin.cfg.catBudgets[k]||""}"></div><div class="fcap-live" id="fcLive" aria-live="polite"></div>`,
+        ov=>{ const v = finNum(ov.querySelector("#fcCap").value); if(v) fin.cfg.catBudgets[k] = v; else delete fin.cfg.catBudgets[k]; finCfgChanged(); renderFin(); toast("Tope guardado · por asignar "+finMoney(finCalcAsig(fin.cfg.catBudgets).por)); });
+      const upd = ()=>{ const caps = Object.assign({}, fin.cfg.catBudgets), v = finNum(ovC.querySelector("#fcCap").value); if(v) caps[k] = v; else delete caps[k];
+        const r = finCalcAsig(caps), lv = ovC.querySelector("#fcLive");
+        if(r.por>=0){ lv.className = "fcap-live"; lv.textContent = "Con este monto te quedarán "+finMoney(r.por)+" por asignar."; }
+        else { lv.className = "fcap-live neg"; lv.textContent = "Te excederías por "+finMoney(-r.por)+" de tu disponible real."; } };
+      ovC.querySelector("#fcCap").addEventListener("input", upd); upd(); }
     else if(act==="adj-exec"){
       const svNow = finSavings();
       finModal("Fijar ahorro activo", `<div style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Escribe el <b>saldo líquido real</b> de tu cuenta de ahorro hoy. Desde ese momento cada movimiento de Ahorro suma y cada gasto pagado con Fondo de ahorro resta. Tu <b>Ahorro histórico logrado</b> no cambia.</div>
