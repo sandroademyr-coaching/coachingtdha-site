@@ -5354,10 +5354,10 @@
     return finBal(finShift(m,-1));
   }
   /* Por asignar = Disponible real − saldo comprometido pendiente (Σ máx(0, tope − gastado)) */
-  let finAsg = {disp:0, byCat:{}};
+  let finAsg = {disp:0, byCat:{}, keys:[]};
   function finCalcAsig(caps){
     let asignado = 0, pend = 0;
-    Object.keys(caps).forEach(k=>{ const t = Number(caps[k])||0; if(!(t>0)) return; asignado += t; pend += Math.max(0, t - (finAsg.byCat[k]||0)); });
+    (finAsg.keys||[]).forEach(k=>{ const t = Number(caps[k])||0; if(!(t>0)) return; asignado += t; pend += Math.max(0, t - (finAsg.byCat[k]||0)); });   // solo categorías de la cuadrícula visible; se ignoran topes huérfanos
     return {asignado, pend, por: Math.round((finAsg.disp - pend)*100)/100};
   }
   function finShift(m, d){ const [y,mo] = m.split("-").map(Number); const x = new Date(y, mo-1+d, 1); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"); }
@@ -6024,6 +6024,7 @@
         <div class="sub">${cap>0?finMoney(v)+" de "+finMoney(cap):"sin presupuesto"}</div>
         <div class="bar"><i style="width:${w}%"></i></div></div>`;
     };
+    finAsg.keys = cardKeys.concat(inactiveKeys.filter(k=>cardKeys.indexOf(k)<0));
     const catCards = cardKeys.map(mkCard).join("");
     const inactiveHtml = inactiveKeys.length ? `<div style="margin-top:10px;"><button class="fin-mini" data-act="toggle-inactive">${finShowInactive?"− Ocultar":"+ Ver"} categorías sin presupuesto (${inactiveKeys.length})</button></div>${finShowInactive?`<div class="fin-cats">${inactiveKeys.map(mkCard).join("")}</div>`:""}` : "";
     const savHtml = `<div class="fin-sav-grid">
