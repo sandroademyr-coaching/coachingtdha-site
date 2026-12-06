@@ -748,6 +748,53 @@
   .jpill.sel{border-color:var(--accent);color:var(--text);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent),0 0 20px var(--accent-soft-2);}
   .jtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
   .jpill.ro{cursor:default;pointer-events:none;}
+  .hg-card{background:#12141C;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 18px;margin-top:14px;}
+  .hg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .hg-h b{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#EAB308;}
+  .hg-day{font-size:11px;color:var(--text-dim);border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:2px 10px;text-transform:capitalize;}
+  .hg-task{font-size:20px;font-weight:600;margin:10px 0 4px;line-height:1.3;}
+  .hg-task small{font-size:12px;color:var(--text-dim);font-weight:400;}
+  .hg-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+  .hg-row .lbl{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;margin-right:2px;}
+  .hg-pill{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text-dim);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit;min-height:36px;transition:.15s;}
+  .hg-pill:hover{color:var(--text);border-color:var(--text-faint);}
+  .hg-pill.sel{border-color:#EAB308;color:#EAB308;background:rgba(234,179,8,.10);}
+  .hg-steps{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+  .hg-step{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit;font-size:13.5px;min-height:46px;transition:.15s;}
+  .hg-step:hover{border-color:var(--text-faint);}
+  .hg-step .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-dim);}
+  .hg-step .tm{flex:none;font-size:12px;font-weight:700;color:#EAB308;min-width:44px;}
+  .hg-step .lb{flex:1;line-height:1.35;}
+  .hg-step.next{border-color:rgba(234,179,8,.6);background:rgba(234,179,8,.06);}
+  .hg-step.on{opacity:.65;}
+  .hg-step.on .ck{background:#EAB308;border-color:#EAB308;color:#0A0B0E;}
+  .hg-step.on .lb{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3);}
+  .hg-arrow{text-align:center;color:var(--text-faint);font-size:11px;line-height:1;margin:-2px 0;}
+  .hg-note{font-size:12px;color:var(--text-dim);margin-top:8px;}
+  .fr-badge{font-size:11px;font-weight:600;color:#EAB308;border:1px solid rgba(234,179,8,.5);background:rgba(234,179,8,.08);border-radius:999px;padding:2px 10px;}
+  .hg-done{width:100%;margin-top:14px;background:transparent;border:1px solid rgba(234,179,8,.5);color:#EAB308;border-radius:12px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;}
+  .hg-done.on{background:#EAB308;color:#0A0B0E;}
+  .hg-badge{display:inline-block;margin-top:10px;background:rgba(234,179,8,.12);border:1px solid #EAB308;color:#EAB308;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;}
+  .hg-week{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);}
+  .hg-week .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-dim);flex-wrap:wrap;}
+  .hg-week .top b{color:#EAB308;}
+  .hg-bar{height:6px;border-radius:99px;background:rgba(255,255,255,0.07);margin:8px 0 6px;overflow:hidden;}
+  .hg-bar i{display:block;height:100%;background:#EAB308;border-radius:99px;transition:width .3s;}
+  .hg-dots{display:flex;gap:6px;}
+  .hg-dots span{flex:1;text-align:center;font-size:10.5px;color:var(--text-faint);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:4px 0;}
+  .hg-dots span.on{border-color:#EAB308;color:#0A0B0E;background:#EAB308;font-weight:700;}
+  .hg-dots span.cur{border-color:rgba(234,179,8,.6);}
+  .fr-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .fr-h:first-child{margin-top:2px;}
+  .fr-h b{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#EAB308;}
+  .fr-h span{font-size:11.5px;color:var(--text-dim);}
+  .fr-empty{font-size:12px;color:var(--text-faint);padding:6px 2px 2px;}
+  .rk-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);}
+  .rk-pill{background:transparent;border:1px dashed rgba(234,179,8,.45);color:#EAB308;border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;min-height:34px;}
+  .rk-pill:hover{background:rgba(234,179,8,.10);}
+  .rk-pill.used{opacity:.4;border-style:solid;cursor:default;}
+  .hab-sync{display:none;margin:0 0 12px;background:#12141C;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--text-dim);gap:8px 14px;flex-wrap:wrap;align-items:center;}
+  .hab-sync b{color:#EAB308;}
   .jmood{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;}
   .jmchip{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text-dim);border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;min-height:40px;}
   .jmchip:hover{color:var(--text);border-color:var(--text-faint);}
@@ -1117,6 +1164,7 @@
     </div>
 
     <div id="dayOffBanner" class="dayoff-banner" style="display:none;"></div>
+    <div class="hab-sync" id="habSync"></div>
 
     <div class="habit-list" id="habitList"></div>
 
@@ -1227,11 +1275,14 @@
         <button class="today-btn" id="gotoToday">Hoy</button>
       </div>
 
+      <div id="hogarCard"></div>
+
       <div class="kpi-grid" id="agendaKpiGrid" style="margin-top:14px;"></div>
 
       <div class="rocks-card">
         <div class="rocks-title">🎯 Las 3 victorias del día <span>Must-wins · si se cumplen, el día es un éxito</span></div>
         <div id="rocksList"></div>
+        <div class="rk-pills" id="rockPills"></div>
       </div>
 
       <div class="panel-box" style="margin-top:16px;">
@@ -1240,13 +1291,12 @@
         <div class="timeline" id="timelineList"></div>
         <div class="quick-row">
           <button class="quick-btn" data-quick="carlos">+ Reunión Carlos <small>45 min</small></button>
-          <button class="quick-btn" data-quick="prospeccion">+ Llamada Prospección</button>
           <button class="quick-btn" data-quick="tramite">+ Trámite Personal</button>
           <button class="quick-btn ghost" id="toggleExtraBtn">+ Agregar tarea excepcional</button>
         </div>
         <div class="add-inline" id="extraForm" style="display:none;">
           <input type="time" id="newActTime" style="width:88px;">
-          <input type="text" id="newActTitle" placeholder="Reunión puntual, llamada médica..." style="flex:1;">
+          <input type="text" id="newActTitle" placeholder="Reunión puntual, trámite, cita médica..." style="flex:1;">
           <select id="newActType">
             <option value="trabajo">Trabajo</option>
             <option value="marca">Marca Personal</option>
@@ -1705,13 +1755,15 @@
       disabledDays: {},
       diagnostics: {},
       bigRocks: {},
+      hogarMis: {},
+      hogarStart: null,
       blockLog: {},
       routineBlocks: [
         {id:"b1", start:"05:30", end:"08:00", icon:"🟢", title:"Rutina AM & Gimnasio"},
         {id:"b2", start:"08:15", end:"08:45", icon:"📘", title:"Desayuno + Estudio PNL/Ventas"},
         {id:"b3", start:"09:00", end:"10:20", icon:"🐕", title:"Parque con Luna & Meditación Cuadrada"},
-        {id:"b4", start:"10:30", end:"19:00", icon:"💼", title:"Turno Operativo & Prospección", op:true},
-        {id:"b5", start:"19:00", end:"19:15", icon:"🧹", title:"Cierre de Estación + Respiración 4-7-8"}
+        {id:"b4", start:"11:30", end:"21:00", icon:"💼", title:"Turno Laboral · Trabajo remoto", op:true},
+        {id:"b5", start:"21:30", end:"21:45", icon:"🧹", title:"Cierre de Estación + Respiración 4-7-8"}
       ]
     };
   }
@@ -1754,6 +1806,12 @@
           return fixed;
         });
       });
+      // migración: horario real (turno laboral 11:30–21:00, cierre PM) sin tocar bloques que ya personalizaste
+      (merged.routineBlocks||[]).forEach(b=>{
+        if(/prospecci/i.test(b.title||"")) b.title = "Turno Laboral · Trabajo remoto";
+        if(b.id==="b4" && b.start==="10:30" && b.end==="19:00"){ b.start = "11:30"; b.end = "21:00"; }
+        if(b.id==="b5" && b.start==="19:00" && b.end==="19:15"){ b.start = "21:30"; b.end = "21:45"; }
+      });
       return merged;
     }catch(e){ return defaultState(); }
   }
@@ -1789,6 +1847,8 @@
       btn.classList.add("active");
       document.getElementById("view-"+btn.dataset.view).classList.add("active");
       if(btn.dataset.view==="journal") journalOnShow();
+      if(btn.dataset.view==="habitos") try{ renderHabSync(); }catch(_){}
+      if(btn.dataset.view==="agenda") try{ renderHogarMis(); renderRockPills(); }catch(_){}
     });
   });
 
@@ -3137,6 +3197,7 @@
 
   function renderHabits(){
     renderKPIs();
+    try{ renderHabSync(); }catch(_){}
 
     const tKey = todayKey();
     const banner = document.getElementById("dayOffBanner");
@@ -3517,10 +3578,14 @@
     const wrap = document.getElementById("timelineList");
     document.getElementById("agendaRangeLabel").textContent = blocks.length ? `${blocks.length} bloques fijos` : "";
 
+    const FR = [{n:"Bloque AM", r:"05:30 – 11:15 AM", sub:"Rutina personal · ventana hogar pre-turno 10:15 – 11:20 AM"},{n:"Bloque Turno Laboral", r:"11:30 AM – 09:00 PM", sub:"Trabajo remoto protegido", badge:"En turno · No agendar pendientes domésticos"},{n:"Bloque Cierre PM", r:"09:00 – 10:30 PM", sub:"Ventana hogar post-turno 09:05 – 09:25 PM · descanso"}];
+    const frOf = (t, op)=>{ if(op) return 1; const m = toMin(t); return m<11*60+30 ? 0 : (m<21*60 ? 1 : 2); };
     const merged = [
-      ...blocks.map(b=>({kind:"block", time:b.start, b})),
-      ...items.map(i=>({kind:"item", time:i.time, i}))
-    ].sort((a,b)=> a.time.localeCompare(b.time) || (a.kind==="block"?-1:1));
+      ...blocks.map(b=>({kind:"block", time:b.start, b, fr:frOf(b.start, b.op)})),
+      ...items.map(i=>({kind:"item", time:i.time, i, fr:frOf(i.time,false)}))
+    ];
+    if(!isDayDisabled(key) && HOGAR_DAYS[hogarDow(key)]) HOGAR_DAYS[hogarDow(key)].steps.forEach(st=>merged.push({kind:"hogar", time:st.time, st, fr:frOf(st.time,false)}));
+    merged.sort((a,b)=> a.fr-b.fr || a.time.localeCompare(b.time) || (a.kind==="item"?1:-1));
 
     const summaryEl = document.getElementById("agendaStatusSummary");
     if(merged.length===0){
@@ -3537,9 +3602,23 @@
 
     wrap.innerHTML = "";
     const nm = nowMin();
+    let lastFr = -1;
+    const frHead = i => { const h = document.createElement("div"); h.className = "fr-h"; h.innerHTML = `<b>${FR[i].n} · ${FR[i].r}</b><span>${FR[i].sub}</span>${FR[i].badge?`<em class="fr-badge" style="font-style:normal;">${FR[i].badge}</em>`:""}`; wrap.appendChild(h); };
     merged.forEach(m=>{
+      while(lastFr < m.fr){ lastFr++; frHead(lastFr); }
       const el = document.createElement("div");
-      if(m.kind==="block"){
+      if(m.kind==="hogar"){
+        const hm = hmGet(key,false)||{}, st = m.st, done = hogarStepOn(hm, st.id), hh = HOGAR_DAYS[hogarDow(key)];
+        el.className = "tl-item fixed" + (done?" respected":"");
+        el.style.setProperty("--tcolor", done ? "#10b981" : "#EAB308");
+        el.innerHTML = `<div class="tl-card"><div class="tl-range">${st.time}${st.end?"<br>"+st.end:""}</div><div class="tl-body"><span class="tl-title">${hh.ic} ${escHtml(st.l)}</span>
+          <div><span class="tl-tag">Misión Hogar · ${escHtml(hm.who||"Juntos")}</span></div></div>
+          <div class="tl-actions"><button class="blk-check ${done?"on":""}" title="Paso cumplido">${done?"✓":""}</button></div></div>`;
+        el.querySelector(".blk-check").addEventListener("click", ()=>{
+          if(key>todayKey(new Date())){ toast("No puedes registrar días futuros"); return; }
+          hogarToggleStep(key, st.id); hogarRefresh();
+        });
+      } else if(m.kind==="block"){
         const b = m.b, done = !!log[b.id];
         const live = isToday && nm>=toMin(b.start) && nm<toMin(b.end);
         el.className = "tl-item fixed" + (done?" respected":"") + (live?" now":"");
@@ -3589,6 +3668,7 @@
       }
       wrap.appendChild(el);
     });
+    while(lastFr < 2){ lastFr++; frHead(lastFr); if(lastFr===2){ const d = document.createElement("div"); d.className="fr-empty"; d.textContent="Sin pendientes: tiempo de desconexión protegido."; wrap.appendChild(d); } }
   }
   function escHtml(t){ return String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
@@ -3616,7 +3696,6 @@
   // Captura rápida en 1 clic
   const QUICK = {
     carlos:{title:"Reunión con Carlos", type:"marca", dur:45},
-    prospeccion:{title:"Llamada de prospección", type:"trabajo", dur:30, op:true},
     tramite:{title:"Trámite personal", type:"personal", dur:30}
   };
   document.querySelectorAll("[data-quick]").forEach(btn=>{
@@ -3901,12 +3980,113 @@
     const eisen = state.eisenhower[dateKey] || {q1:[],q2:[],q3:[],q4:[]};
     const legacy = [...eisen.q1,...eisen.q2,...eisen.q3,...eisen.q4];
     const rocks = (state.bigRocks[dateKey]||[]).filter(r=>String(r.text||"").trim());
-    const eisenTotal = legacy.length + rocks.length;
-    const eisenDone = legacy.filter(t=>t.done).length + rocks.filter(r=>r.done).length;
+    const hg = hogarCounts(dateKey);
+    const eisenTotal = legacy.length + rocks.length + (hg.has?1:0);
+    const eisenDone = legacy.filter(t=>t.done).length + rocks.filter(r=>r.done).length + (hg.done?1:0);
 
     const totalItems = habitsTotal + eisenTotal, doneItems = habitsDone + eisenDone;
     const pct = totalItems ? Math.round((doneItems/totalItems)*100) : null;
     return {habitsTotal, habitsDone, eisenTotal, eisenDone, pct};
+  }
+
+  /* ---- Misión Hogar del día: procesos secuenciales con hora exacta ---- */
+  const HOGAR_DAYS = {
+    1:{t:"Orden express + Cocina a fondo", ic:"🍳", steps:[
+      {id:"s1", time:"10:45", end:"11:05", l:"Orden express sala / escritorio"},
+      {id:"s2", time:"21:05", end:"21:25", l:"Cocina a fondo (despejar, hornillas / microondas, basura)"}]},
+    2:{t:"Lavandería Ronda 1 · ropa diaria", ic:"🧺", steps:[
+      {id:"s1", time:"10:15", end:"10:25", l:"Paso A: Iniciar lavadora (ropa diaria)"},
+      {id:"s2", time:"11:15", end:"11:20", l:"Paso B: Colgar / tender ropa antes de ingresar"}]},
+    3:{t:"Baño rápido + ropa + pisos", ic:"🧹", steps:[
+      {id:"s1", time:"10:45", end:"11:00", l:"Repaso rápido baño"},
+      {id:"s2", time:"21:05", end:"21:25", l:"Paso C+D: Descolgar, doblar y guardar ropa + Barrer y trapear pisos"}]},
+    4:{t:"Lavandería Ronda 2 · sábanas / toallas", ic:"🛏️", steps:[
+      {id:"s1", time:"10:15", end:"10:25", l:"Paso A: Iniciar lavadora (sábanas / toallas)"},
+      {id:"s2", time:"11:15", end:"11:20", l:"Paso B: Colgar / tender antes de ingresar"}]},
+    5:{t:"Baño a fondo + sábanas / toallas", ic:"🚿", steps:[
+      {id:"s1", time:"10:45", end:"11:15", l:"Baño a fondo + basura general"},
+      {id:"s2", time:"21:05", end:"21:25", l:"Paso C+D: Descolgar, doblar y guardar sábanas / toallas"}]},
+    6:{t:"Mercado semanal", ic:"🛒", note:"Tarde / Noche libre", steps:[
+      {id:"s1", time:"09:30", end:"", l:"Mercado semanal y reposición"}]}
+  };
+  const HOGAR_WHO = ["Sandro","Caramelo","Juntos"];
+  const HOGAR_Q = [{id:"ventanas", label:"🪟 Ventanas"}, {id:"refri", label:"🧊 Interior refri"}];
+  function hogarDow(key){ return new Date(key+"T00:00:00").getDay(); }
+  function hmGet(key, create){
+    if(!state.hogarMis) state.hogarMis = {};
+    let e = state.hogarMis[key];
+    if(!e && create) e = state.hogarMis[key] = {done:false, who:"Juntos", q:{}};
+    if(e && !e.q) e.q = {};
+    return e || null;
+  }
+  function hogarSteps(key){
+    const h = HOGAR_DAYS[hogarDow(key)]; if(!h) return [];
+    const e = hmGet(key,false), q = (e&&e.q)||{}, last = h.steps[h.steps.length-1];
+    return h.steps.concat(HOGAR_Q.filter(x=>q[x.id]).map(x=>({id:"q_"+x.id, time:last.time, end:"", l:x.label+" (quincenal)", extra:true})));
+  }
+  function hogarStepOn(e, id){ return !!(e && ((e.steps && e.steps[id]) || (e.done && !e.steps))); }
+  function hogarSync(key, e){ const st = hogarSteps(key); e.done = st.length>0 && st.every(x=>hogarStepOn(e,x.id)); }
+  function hogarToggleStep(key, id){
+    const e = hmGet(key,true);
+    if(!e.steps){ e.steps = {}; if(e.done) (HOGAR_DAYS[hogarDow(key)].steps||[]).forEach(x=>{ e.steps[x.id] = true; }); }
+    e.steps[id] = !e.steps[id]; hogarSync(key, e);
+  }
+  function hogarCounts(key){
+    if(isDayDisabled(key) || !HOGAR_DAYS[hogarDow(key)]) return {has:false, done:false};
+    const e = hmGet(key,false);
+    const has = !!e || (state.hogarStart && key>=state.hogarStart);
+    return {has:!!has, done:!!(e && e.done)};
+  }
+  function hogarWeek(key){
+    const mon = getWeekStart(new Date(key+"T00:00:00")); let n = 0; const days = [];
+    for(let i=0;i<5;i++){ const d = new Date(mon); d.setDate(d.getDate()+i); const k = todayKey(d); const e = hmGet(k,false); const on = !!(e && e.done); if(on) n++; days.push({k, on}); }
+    return {n, days, pct:Math.round(n/5*100)};
+  }
+  function hogarLabel(key){ const h = HOGAR_DAYS[hogarDow(key)]; return h ? h.t : ""; }
+  function renderHogarMis(){
+    const box = document.getElementById("hogarCard"); if(!box) return;
+    if(!state.hogarStart){ state.hogarStart = todayKey(new Date()); try{ save(); }catch(_){} }
+    const key = todayKey(currentDate), dow = hogarDow(key), h = HOGAR_DAYS[dow], e = hmGet(key,false)||{};
+    const wk = hogarWeek(key), unlocked = wk.n>=5;
+    const dayName = new Date(key+"T00:00:00").toLocaleDateString("es-PE",{weekday:"long"});
+    const letters = ["L","M","X","J","V"];
+    const week = `<div class="hg-week"><div class="top"><span>Semana · <b>${wk.n}/5</b> días L–V</span><span>${unlocked?"🔓 <b>Domingo Libre Desbloqueado</b>":"<b>"+wk.pct+"%</b> Domingo Libre Desbloqueado"}</span></div>
+      <div class="hg-bar"><i style="width:${wk.pct}%"></i></div>
+      <div class="hg-dots">${wk.days.map((d,i)=>`<span class="${d.on?"on":""} ${d.k===key?"cur":""}">${letters[i]}</span>`).join("")}</div></div>`;
+    if(!h){
+      box.innerHTML = `<div class="hg-card"><div class="hg-h"><b>🏠 Misión Hogar del día</b><span class="hg-day">${dayName}</span></div>
+        <span class="hg-badge">🌴 Domingo Libre Protegido · Cero procesos domésticos</span>${week}</div>`;
+      return;
+    }
+    const q = e.q||{}, who = e.who||"Juntos", steps = hogarSteps(key), nextId = (steps.find(x=>!hogarStepOn(e,x.id))||{}).id, nDone = steps.filter(x=>hogarStepOn(e,x.id)).length;
+    const stepsHtml = steps.map((x,i)=>`${i>0?'<div class="hg-arrow">↓</div>':""}<button type="button" class="hg-step ${hogarStepOn(e,x.id)?"on":""} ${x.id===nextId?"next":""}" data-step="${x.id}"><span class="ck">${hogarStepOn(e,x.id)?"✓":i+1}</span><span class="tm">${x.time}</span><span class="lb">${escHtml(x.l)}</span></button>`).join("");
+    box.innerHTML = `<div class="hg-card"><div class="hg-h"><b>🏠 Misión Hogar del día</b><span class="hg-day">${dayName} · ${nDone}/${steps.length} pasos</span></div>
+      <div class="hg-task">${h.ic} ${escHtml(h.t)}</div>${h.note?`<div class="hg-note">${escHtml(h.note)}</div>`:""}
+      <div class="hg-steps">${stepsHtml}</div>
+      <div class="hg-row"><span class="lbl">Responsable</span>${HOGAR_WHO.map(w=>`<button type="button" class="hg-pill ${who===w?"sel":""}" data-who="${w}">${w}</button>`).join("")}</div>
+      <div class="hg-row"><span class="lbl">Quincenal</span>${HOGAR_Q.map(x=>`<button type="button" class="hg-pill ${q[x.id]?"sel":""}" data-q="${x.id}">${x.label}</button>`).join("")}</div>${week}</div>`;
+  }
+  function hogarRefresh(){ save(); renderHogarMis(); renderTimeline(); renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); }catch(_){} }
+  document.getElementById("hogarCard").addEventListener("click", ev=>{
+    const key = todayKey(currentDate);
+    if(!HOGAR_DAYS[hogarDow(key)]) return;
+    const w = ev.target.closest("[data-who]"), q = ev.target.closest("[data-q]"), d = ev.target.closest("[data-step]");
+    if(!w && !q && !d) return;
+    if(key>todayKey(new Date())){ toast("No puedes registrar días futuros"); return; }
+    const e = hmGet(key,true);
+    if(w) e.who = w.dataset.who;
+    else if(q){ e.q[q.dataset.q] = !e.q[q.dataset.q]; hogarSync(key,e); }
+    else hogarToggleStep(key, d.dataset.step);
+    hogarRefresh();
+  });
+  function renderHabSync(){
+    const el = document.getElementById("habSync"); if(!el) return;
+    const key = todayKey(new Date()), rocks = (state.bigRocks[key]||[]).filter(r=>String(r.text||"").trim()), rd = rocks.filter(r=>r.done).length, hg = hogarCounts(key);
+    if(isDayDisabled(key) || (!rocks.length && !HOGAR_DAYS[hogarDow(key)])){ el.style.display="none"; return; }
+    el.style.display = "flex";
+    el.innerHTML = `<span>Suma al estado del día:</span><span>🎯 Victorias <b>${rd}/${rocks.length||3}</b></span>`+
+      (HOGAR_DAYS[hogarDow(key)] ? `<span>🏠 Misión Hogar <b>${hg.done?"✓":"pendiente"}</b></span>` : `<span>🌴 Domingo libre</span>`)+
+      `<span style="color:var(--text-faint)">3/3 victorias y misión cumplida dan +5 pts cada una al estado ejecutivo</span>`;
   }
 
   /* ---- Las 3 victorias del día ---- */
@@ -3917,7 +4097,7 @@
   }
   const ROCK_HINTS = [
     "Ej. Enviar audio de alineación de marca a Carlos",
-    "Ej. Cumplir el bloque operativo con la regla de 45 s post-llamada",
+    "Ej. Cumplir el turno laboral completo sin pendientes domésticos",
     "Ej. Definir la compra de la laptop"
   ];
   function renderRocks(){
@@ -3935,18 +4115,32 @@
         if(!arr[i].text.trim() && e.target.checked){ e.target.checked=false; toast("Escribe primero la victoria"); return; }
         arr[i].done = e.target.checked; save();
         row.classList.toggle("done", arr[i].done);
-        renderAgendaKPIs(); renderProdTrend();
+        renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); }catch(_){}
       });
       inp.addEventListener("input", ()=>{
         const arr = getRocks(key,true); arr[i].text = inp.value;
         if(!inp.value.trim()) arr[i].done = false;
-        save(); renderAgendaKPIs();
+        save(); renderAgendaKPIs(); renderRockPills();
       });
       inp.addEventListener("keydown", e=>{ if(e.key==="Enter") inp.blur(); });
       wrap.appendChild(row);
     });
   }
 
+  function renderRockPills(){
+    const box = document.getElementById("rockPills"); if(!box) return;
+    const key = todayKey(currentDate), arr = getRocks(key,false), has = t => arr.some(r=>r.text.toLowerCase().indexOf(t.toLowerCase())===0);
+    const hg = HOGAR_DAYS[hogarDow(key)];
+    const defs = [{t:"Bloque Estudio", l:"+ Bloque Estudio"}, {t:"Entrenamiento", l:"+ Entrenamiento"}, {t:"Paseo Luna", l:"+ Paseo Luna"}, {t:"Misión Hogar"+(hg?": "+hg.t:""), l:"+ Misión Hogar", m:"Misión Hogar"}, {t:"Control Finanzas", l:"+ Control Finanzas"}];
+    box.innerHTML = defs.map((d,i)=>`<button type="button" class="rk-pill ${has(d.m||d.t)?"used":""}" data-rp="${i}">${d.l}</button>`).join("");
+    box.onclick = ev=>{
+      const b = ev.target.closest("[data-rp]"); if(!b) return; const d = defs[+b.dataset.rp];
+      if(has(d.m||d.t)){ toast("Ya está en tus victorias"); return; }
+      const a = getRocks(key,true), i = a.findIndex(r=>!r.text.trim());
+      if(i<0){ toast("Ya tienes tus 3 victorias definidas"); return; }
+      a[i].text = d.t; save(); renderRocks(); renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); }catch(_){}
+    };
+  }
   function renderAgendaKPIs(){
     try{ renderRuleBanner(); }catch(e){}
     const key = todayKey(currentDate);
@@ -3965,7 +4159,7 @@
     const bPct = blocks.length ? Math.round(bDone/blocks.length*100) : null;
 
     const ob = blocksForDay(key).length ? opBlock() : null;
-    let opVal="—", opSub="sin bloque operativo";
+    let opVal="—", opSub="sin bloque de turno";
     if(ob){
       const s0=toMin(ob.start), e0=toMin(ob.end), nm=nowMin();
       if(!isToday){ opVal = fmtDur(e0-s0); opSub = "turno planificado"; }
@@ -3981,7 +4175,7 @@
       <div class="kpi-card" data-tip="Bloques fijos respetados\nMarca cada bloque con ✓ al cumplirlo">
         <div class="label">Bloques fijos respetados</div><div class="value" style="color:${bPct===null?"var(--text)":progressColor(bPct)};">${bPct===null?"—":bPct+"%"}</div><div class="sub">${blocks.length?`${bDone}/${blocks.length} bloques`:"sin bloques este día"}</div></div>
       <div class="kpi-card">
-        <div class="label">Tiempo operativo restante</div><div class="value" style="font-size:22px;">${opVal}</div><div class="sub">${opSub}</div></div>
+        <div class="label">Turno laboral restante</div><div class="value" style="font-size:22px;">${opVal}</div><div class="sub">${opSub}</div></div>
     `;
   }
 
@@ -4495,8 +4689,10 @@
 
   function renderAgenda(){
     document.getElementById("dateLabel").textContent = fmtDateLabel(currentDate);
+    renderHogarMis();
     renderTimeline();
     renderRocks();
+    renderRockPills();
     renderAgendaKPIs();
     renderProdTrend();
   }
@@ -4525,7 +4721,7 @@
   /* ---- clústeres de palabras clave (análisis local, sin APIs) ---- */
   function jClusters(){ return [
     {id:"rel",  tag:"#Relación", label:"Relación / Pareja",   icon:"💬", w:["pele","discusi","discut","pareja","molest","tension","distanci","reclam","novia","novio","esposa","esposo"], ph:[]},
-    {id:"trab", tag:"#Trabajo",  label:"Carga Laboral",       icon:"💼", w:["estres","llamada","turno","saturad","cliente","presion","jefe","reunion"], ph:[]},
+    {id:"trab", tag:"#Trabajo",  label:"Carga Laboral",       icon:"💼", w:["estres","turno","saturad","cliente","presion","jefe","reunion"], ph:[]},
     {id:"fis",  tag:"#Físico",   label:"Físico / Biología",   icon:"🫀", w:["dolor","enferm","agotad","pesad","insomni","cansad","migrana","fiebre"], ph:["mal dormid","dormi mal","no dormi","poco sueno"]},
     {id:"ent",  tag:"#Entorno",  label:"Entorno / Desorden",  icon:"🌀", w:["visita","sali","desorden","celular","redes","ruido","tiktok","instagram"], ph:[]}
   ]; }
@@ -4585,10 +4781,11 @@
     const p23 = pillars.length===0 || pDone/pillars.length >= 2/3 - 1e-9;
     const rocks = (state.bigRocks[key]||[]).filter(r=>String(r.text||"").trim()), rDone = rocks.filter(r=>r.done).length;
     // estado
+    const hgc = hogarCounts(key), bonus = (rocks.length>=3 && rDone>=3 ? 5 : 0) + (hgc.has && hgc.done ? 5 : 0), eff = Math.min(100, pct+bonus);
     let status;
     if(pct<50 || (est && abs && !est.logs[key] && !abs.logs[key] && !isRest(est,key) && !isRest(abs,key))) status = "fuga";
-    else if(pct>=80) status = "flujo";
-    else if(pct>=60) status = "operativo";
+    else if(eff>=80) status = "flujo";
+    else if(eff>=60) status = "operativo";
     else status = "disperso";
     // fugas
     const tags = [];
@@ -4600,7 +4797,7 @@
     // logros para sugerir en "lo que movió la aguja"
     const wins = rocks.filter(r=>r.done).map(r=>String(r.text).trim()).concat(pillars.filter(h=>h.logs[key]).map(h=>h.name+" ✓"));
     return { status, tags, wins,
-      why: `${pct}% hábitos${pillars.length?` · ${pDone}/${pillars.length} pilares`:""} · ${rDone}/${rocks.length} victorias` };
+      why: `${pct}% hábitos${pillars.length?` · ${pDone}/${pillars.length} pilares`:""} · ${rDone}/${rocks.length} victorias${hgc.has?` · misión hogar ${hgc.done?"✓":"✗"}`:""}${bonus?` · +${bonus} pts bonus`:""}` };
   }
 
   function journalKey(){ return todayKey(journalDate); }
@@ -4672,6 +4869,7 @@
     if(est) parts.push(`<span class="sep">·</span><span>Estudio: ${mark(est)}</span>`);
     if(des) parts.push(`<span class="sep">·</span><span>Descanso: ${mark(des)}</span>`);
     parts.push(`<span class="sep">·</span><span>${rocks.length?`<b>${rocks.filter(r=>r.done).length}/${rocks.length}</b> victorias`:"sin victorias definidas"}</span>`);
+    const hgx = hogarCounts(key); if(hgx.has) parts.push(`<span class="sep">·</span><span>🏠 Misión Hogar: ${hgx.done?`<b style="color:#10b981">✓</b>`:`<b style="color:#ef4444">✗</b>`}</span>`);
     document.getElementById("jContext").innerHTML = parts.join(" ");
   }
 
