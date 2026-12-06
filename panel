@@ -759,6 +759,10 @@
   .hg-pill{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text-dim);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit;min-height:36px;transition:.15s;}
   .hg-pill:hover{color:var(--text);border-color:var(--text-faint);}
   .hg-pill.sel{border-color:#EAB308;color:#EAB308;background:rgba(234,179,8,.10);}
+  .mode-badge{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:14px;}
+  .md-b{font-size:12.5px;font-weight:700;color:#EAB308;border:1px solid rgba(234,179,8,.5);background:rgba(234,179,8,.08);border-radius:999px;padding:6px 14px;}
+  .md-b.we{background:#EAB308;color:#0A0B0E;border-color:#EAB308;}
+  .md-t{font-size:11.5px;color:var(--text-dim);}
   .hg-steps{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
   .hg-step{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:inherit;font-size:13.5px;min-height:46px;transition:.15s;}
   .hg-step:hover{border-color:var(--text-faint);}
@@ -1275,6 +1279,7 @@
         <button class="today-btn" id="gotoToday">Hoy</button>
       </div>
 
+      <div id="modeBadge" class="mode-badge"></div>
       <div id="hogarCard"></div>
 
       <div class="kpi-grid" id="agendaKpiGrid" style="margin-top:14px;"></div>
@@ -1848,7 +1853,7 @@
       document.getElementById("view-"+btn.dataset.view).classList.add("active");
       if(btn.dataset.view==="journal") journalOnShow();
       if(btn.dataset.view==="habitos") try{ renderHabSync(); }catch(_){}
-      if(btn.dataset.view==="agenda") try{ renderHogarMis(); renderRockPills(); }catch(_){}
+      if(btn.dataset.view==="agenda") try{ renderModeBadge(); renderHogarMis(); renderRockPills(); }catch(_){}
     });
   });
 
@@ -3565,7 +3570,30 @@
   function toMin(t){ const [h,m]=String(t||"0:0").split(":").map(Number); return (h||0)*60+(m||0); }
   function fromMin(n){ n=Math.max(0,Math.min(23*60+59,n)); return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0"); }
   function fmtDur(min){ const h=Math.floor(min/60), m=min%60; return h&&m?`${h} h ${m} min`:(h?`${h} h`:`${m} min`); }
-  function blocksForDay(key){ return isDayDisabled(key) ? [] : (state.routineBlocks||[]); }
+  const isWeekendKey = key => { const d = new Date(key+"T00:00:00").getDay(); return d===0 || d===6; };
+  const WEEKEND_BLOCKS = {
+    6:[ {id:"we1", start:"07:30", end:"08:30", icon:"🌤️", title:"Despertar flexible · recuperación real"},
+        {id:"we2", start:"08:30", end:"09:30", icon:"🏋️", title:"Entrenamiento"},
+        {id:"we3", start:"12:30", end:"19:00", icon:"🎨", title:"Bloque abierto · tiempo libre / proyectos personales"},
+        {id:"we4", start:"19:00", end:"22:30", icon:"🌙", title:"Noche libre / salida · sin tareas de cocina ni limpieza"} ],
+    0:[ {id:"wd1", start:"07:30", end:"08:30", icon:"😴", title:"Despertar flexible · descanso extendido"},
+        {id:"wd2", start:"08:30", end:"10:00", icon:"🥐", title:"Desayuno tranquilo"},
+        {id:"wd3", start:"10:00", end:"12:30", icon:"🐕", title:"Paseo con Luna / aire libre"},
+        {id:"wd4", start:"12:30", end:"19:30", icon:"💞", title:"Tiempo libre / salida recreativa en pareja"},
+        {id:"wd5", start:"19:30", end:"21:00", icon:"🍽️", title:"Cena ligera"},
+        {id:"wd6", start:"21:00", end:"21:10", icon:"📋", title:"Revisión rápida de 10 min para arrancar el lunes"} ]
+  };
+  function blocksForDay(key){
+    if(isDayDisabled(key)) return [];
+    return isWeekendKey(key) ? WEEKEND_BLOCKS[new Date(key+"T00:00:00").getDay()] : (state.routineBlocks||[]);
+  }
+  function renderModeBadge(){
+    const box = document.getElementById("modeBadge"); if(!box) return;
+    const key = todayKey(currentDate), we = isWeekendKey(key);
+    box.innerHTML = we
+      ? `<span class="md-b we">🌴 Modo Fin de Semana (Sin trabajo)</span><span class="md-t">Inicio flexible 07:30 – 08:30 AM · sin Bloque Turno Laboral</span>`
+      : `<span class="md-b">⚙️ Modo Operativo (L–V)</span><span class="md-t">Inicio 05:30 AM · Hogar AM 10:15–11:20 · Turno 11:30 AM – 09:00 PM · Hogar PM 09:05–09:25 PM</span>`;
+  }
   function opBlock(){ const bl=state.routineBlocks||[]; return bl.find(b=>b.op) || bl.find(b=>/operativ|turno/i.test(b.title)) || null; }
   function nowMin(){ const n=new Date(); return n.getHours()*60+n.getMinutes(); }
 
@@ -3578,8 +3606,17 @@
     const wrap = document.getElementById("timelineList");
     document.getElementById("agendaRangeLabel").textContent = blocks.length ? `${blocks.length} bloques fijos` : "";
 
-    const FR = [{n:"Bloque AM", r:"05:30 – 11:15 AM", sub:"Rutina personal · ventana hogar pre-turno 10:15 – 11:20 AM"},{n:"Bloque Turno Laboral", r:"11:30 AM – 09:00 PM", sub:"Trabajo remoto protegido", badge:"En turno · No agendar pendientes domésticos"},{n:"Bloque Cierre PM", r:"09:00 – 10:30 PM", sub:"Ventana hogar post-turno 09:05 – 09:25 PM · descanso"}];
-    const frOf = (t, op)=>{ if(op) return 1; const m = toMin(t); return m<11*60+30 ? 0 : (m<21*60 ? 1 : 2); };
+    const wk = isWeekendKey(key), dowK = new Date(key+"T00:00:00").getDay();
+    const FR = wk ? (dowK===6 ? [
+      {n:"Mañana", r:"08:00 AM – 12:30 PM", sub:"Despertar flexible · entrenamiento · cierre logístico express (mercado + guardar ropa seca)"},
+      {n:"Tarde", r:"12:30 – 07:00 PM", sub:"Bloque abierto · tiempo libre / proyectos personales"},
+      {n:"Noche", r:"07:00 PM +", sub:"Noche libre / salida · sin cocina ni limpieza"}] : [
+      {n:"Mañana", r:"08:30 AM – 12:30 PM", sub:"Descanso extendido · desayuno tranquilo · paseo", badge:"Domingo Libre Protegido · Cero limpieza pesada"},
+      {n:"Tarde", r:"12:30 – 07:30 PM", sub:"Tiempo libre / salida recreativa en pareja"},
+      {n:"Noche", r:"07:30 – 10:30 PM", sub:"Cena ligera · revisión rápida de 10 min para arrancar el lunes"}])
+    : [{n:"Bloque AM", r:"05:30 – 11:15 AM", sub:"Rutina personal · ventana hogar pre-turno 10:15 – 11:20 AM"},{n:"Bloque Turno Laboral", r:"11:30 AM – 09:00 PM", sub:"Trabajo remoto protegido", badge:"En turno · No agendar pendientes domésticos"},{n:"Bloque Cierre PM", r:"09:00 – 10:30 PM", sub:"Ventana hogar post-turno 09:05 – 09:25 PM · descanso"}];
+    const frOf = (t, op)=>{ if(wk){ const m = toMin(t); return m<12*60+30 ? 0 : (m<(dowK===6?19*60:19*60+30) ? 1 : 2); }
+      if(op) return 1; const m = toMin(t); return m<11*60+30 ? 0 : (m<21*60 ? 1 : 2); };
     const merged = [
       ...blocks.map(b=>({kind:"block", time:b.start, b, fr:frOf(b.start, b.op)})),
       ...items.map(i=>({kind:"item", time:i.time, i, fr:frOf(i.time,false)}))
@@ -4007,7 +4044,7 @@
       {id:"s1", time:"10:45", end:"11:15", l:"Baño a fondo + basura general"},
       {id:"s2", time:"21:05", end:"21:25", l:"Paso C+D: Descolgar, doblar y guardar sábanas / toallas"}]},
     6:{t:"Mercado semanal", ic:"🛒", note:"Tarde / Noche libre", steps:[
-      {id:"s1", time:"09:30", end:"", l:"Mercado semanal y reposición"}]}
+      {id:"s1", time:"09:30", end:"", l:"Cierre logístico express: mercado semanal + guardar ropa seca"}]}
   };
   const HOGAR_WHO = ["Sandro","Caramelo","Juntos"];
   const HOGAR_Q = [{id:"ventanas", label:"🪟 Ventanas"}, {id:"refri", label:"🧊 Interior refri"}];
@@ -4131,7 +4168,16 @@
     const box = document.getElementById("rockPills"); if(!box) return;
     const key = todayKey(currentDate), arr = getRocks(key,false), has = t => arr.some(r=>r.text.toLowerCase().indexOf(t.toLowerCase())===0);
     const hg = HOGAR_DAYS[hogarDow(key)];
-    const defs = [{t:"Bloque Estudio", l:"+ Bloque Estudio"}, {t:"Entrenamiento", l:"+ Entrenamiento"}, {t:"Paseo Luna", l:"+ Paseo Luna"}, {t:"Misión Hogar"+(hg?": "+hg.t:""), l:"+ Misión Hogar", m:"Misión Hogar"}, {t:"Control Finanzas", l:"+ Control Finanzas"}];
+    const we = isWeekendKey(key), dowR = hogarDow(key);
+    let defs;
+    if(we){
+      defs = [{t:"Entrenamiento", l:"+ Entrenamiento"}, {t:"Compras Mercado", l:"+ Compras Mercado"}, {t:"Salida / Cita", l:"+ Salida / Cita"}, {t:"Paseo / Aire libre", l:"+ Paseo / Aire libre"}];
+      if(dowR===0) defs.push({t:"Planificar Semana", l:"+ Planificar Semana"});
+    } else {
+      const e = hmGet(key,false), st = hogarSteps(key).filter(x=>!x.extra), nx = st.find(x=>!hogarStepOn(e,x.id)) || st[0];
+      const hogT = nx ? "Paso Hogar "+(toMin(nx.time)<12*60?"AM":"PM")+": "+nx.l : "Paso Hogar";
+      defs = [{t:"Bloque Estudio", l:"+ Bloque Estudio"}, {t:"Entrenamiento", l:"+ Entrenamiento"}, {t:hogT, l:"+ Paso Hogar AM/PM", m:"Paso Hogar"}, {t:"Control Finanzas", l:"+ Control Finanzas"}];
+    }
     box.innerHTML = defs.map((d,i)=>`<button type="button" class="rk-pill ${has(d.m||d.t)?"used":""}" data-rp="${i}">${d.l}</button>`).join("");
     box.onclick = ev=>{
       const b = ev.target.closest("[data-rp]"); if(!b) return; const d = defs[+b.dataset.rp];
@@ -4158,8 +4204,9 @@
     const bDone = blocks.filter(b=>log[b.id]).length;
     const bPct = blocks.length ? Math.round(bDone/blocks.length*100) : null;
 
-    const ob = blocksForDay(key).length ? opBlock() : null;
+    const ob = (blocksForDay(key).length && !isWeekendKey(key)) ? opBlock() : null;
     let opVal="—", opSub="sin bloque de turno";
+    if(isWeekendKey(key)){ opVal = "Libre"; opSub = "fin de semana · sin trabajo"; }
     if(ob){
       const s0=toMin(ob.start), e0=toMin(ob.end), nm=nowMin();
       if(!isToday){ opVal = fmtDur(e0-s0); opSub = "turno planificado"; }
@@ -4689,6 +4736,7 @@
 
   function renderAgenda(){
     document.getElementById("dateLabel").textContent = fmtDateLabel(currentDate);
+    renderModeBadge();
     renderHogarMis();
     renderTimeline();
     renderRocks();
