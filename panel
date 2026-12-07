@@ -857,6 +857,36 @@
   .rk-pill.used{opacity:.4;border-style:solid;cursor:default;}
   .hab-sync{display:none;margin:0 0 12px;background:#12141C;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--text-dim);gap:8px 14px;flex-wrap:wrap;align-items:center;}
   .hab-sync b{color:#EAB308;}
+  .nvl-badge{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#EAB308;border:1px solid rgba(234,179,8,.45);background:rgba(234,179,8,.08);border-radius:999px;padding:4px 9px;white-space:nowrap;cursor:pointer;}
+  .rpg{background:#12141C;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 16px;margin-bottom:14px;}
+  .rpg-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+  .rpg-lv{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:#EAB308;line-height:1;}
+  .rpg-rank{font-size:12px;color:var(--text-dim);}
+  .rpg-rank b{color:var(--text);font-size:14px;}
+  .rpg-tot{margin-left:auto;font-size:11.5px;color:var(--text-faint);text-align:right;}
+  .rpg-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+  .rpg-at{background:#0A0B0E;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:9px 10px;min-width:0;}
+  .rpg-at .t{font-size:12px;color:var(--text-dim);display:flex;justify-content:space-between;gap:4px;white-space:nowrap;}
+  .rpg-at .t b{color:#EAB308;font-family:'JetBrains Mono',monospace;}
+  .rpg-bar{height:5px;background:rgba(255,255,255,.08);border-radius:99px;margin:7px 0 4px;overflow:hidden;}
+  .rpg-bar i{display:block;height:100%;background:#EAB308;border-radius:99px;}
+  .rpg-at small{font-size:10.5px;color:var(--text-faint);}
+  @media(max-width:760px){.rpg-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.rpg-tot{margin-left:0;text-align:left;}}
+  .mt-card{background:#12141C;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 16px;margin-top:14px;}
+  .mt-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .mt-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;}
+  .mt-tabs button{background:#0A0B0E;border:1px solid rgba(255,255,255,0.08);color:var(--text-dim);border-radius:999px;font-size:12px;padding:5px 12px;cursor:pointer;font-family:inherit;}
+  .mt-tabs button.on{border-color:#EAB308;color:#EAB308;background:rgba(234,179,8,.08);}
+  .mt-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid rgba(255,255,255,0.06);cursor:pointer;font-size:13px;}
+  .mt-row:first-of-type{border-top:none;}
+  .mt-ck{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;color:#0A0B0E;}
+  .mt-row.on .mt-ck{background:#EAB308;border-color:#EAB308;}
+  .mt-row.on .mt-t{color:var(--text-faint);text-decoration:line-through;}
+  .mt-row.today .mt-t{color:#EAB308;}
+  .mt-t{flex:1;min-width:0;}
+  .mt-n{font-size:11px;color:var(--text-faint);white-space:nowrap;}
+  .mt-gold{display:inline-block;background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.5);color:#EAB308;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;}
+  .mt-note{font-size:11px;color:var(--text-faint);margin-top:8px;}
   .jmood{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;}
   .jmchip{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text-dim);border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;min-height:40px;}
   .jmchip:hover{color:var(--text);border-color:var(--text-faint);}
@@ -1199,6 +1229,7 @@
     <button class="tab-btn" data-view="finanzas"><span class="ti">💰</span><span class="tl">Finanzas</span></button>
   </div>
   <div class="topbar-right">
+    <button class="nvl-badge" id="nvlBadge" title="Nivel global · toca para ver atributos">NVL 1</button>
     <div class="today-pill mono" id="clockPill">—</div>
     <button class="sync-pill" id="syncPill" title="Estado de sincronización"><i class="dot" id="syncDot" style="--c:#8f8f8f;"></i><span id="syncText">Solo este dispositivo</span></button>
     <button class="icon-btn" id="backupBtn" title="Respaldo e importación">💾</button>
@@ -1255,6 +1286,7 @@
 
   <!-- ============ VISTA HÁBITOS ============ -->
   <section class="view active" id="view-habitos">
+    <div id="rpgBox"></div>
     <div class="kpi-grid" id="kpiGrid"></div>
 
     <div class="habits-toolbar">
@@ -1320,7 +1352,7 @@
       <span class="hint">cuándo rindes y por qué fallas</span>
     </div>
     <div class="insights-grid" id="insightsGrid" style="display:none;">
-      <div class="panel-box"><h3>Eficiencia por franja <span class="hint">promedio 30 días</span></h3><div id="slotBox"></div></div>
+      <div class="panel-box"><h3>Eficiencia por hábito <span class="hint">promedio 30 días</span></h3><div id="slotBox"></div></div>
       <div class="panel-box"><h3>Causas de fricción <span class="hint">últimos 90 días</span></h3><div id="frictionBox"></div></div>
     </div>
 
@@ -1378,6 +1410,7 @@
 
       <div id="modeBadge" class="mode-badge"></div>
       <div id="hogarCard"></div>
+      <div id="maintCard"></div>
 
       <div class="kpi-grid" id="agendaKpiGrid" style="margin-top:14px;"></div>
 
@@ -1881,6 +1914,7 @@
       pillars: {},
       hogarMis: {},
       hogarStart: null,
+      maint: {done:{}},
       blockLog: {},
       routineBlocks: [
         {id:"b1", start:"05:30", end:"08:00", icon:"🟢", title:"Rutina AM & Gimnasio"},
@@ -1902,6 +1936,7 @@
       merged.settings = Object.assign({}, defaultState().settings, parsed.settings||{});
       // migración: nivel de pipeline y hábito pilar (valores sugeridos por nombre, editables en el hábito)
       (merged.habits||[]).forEach(h=>{
+        if(h.id==='h_orden' || /^orden\b/i.test(h.name||'')){ if(!/Cama AM/.test(h.name)){ h.name = 'Orden base (Cama AM + Escritorio PM)'; h.timeframe = '24h'; } }
         if(!h.tier) h.tier = guessTier(h.name);
         if(h.pillar===undefined) h.pillar = guessPillar(h.name);
         if(!h.timeframe) h.timeframe = guessTimeframe(h.name);
@@ -1954,6 +1989,7 @@
     try{ jSync(); }catch(_){}
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     cloudTouch();
+    try{ rpgSoon(); }catch(_){}
   }
 
   function toast(msg){
@@ -1983,7 +2019,7 @@
       document.getElementById("view-"+btn.dataset.view).classList.add("active");
       if(btn.dataset.view==="journal") journalOnShow();
       if(btn.dataset.view==="habitos") try{ renderHabSync(); }catch(_){}
-      if(btn.dataset.view==="agenda") try{ renderModeBadge(); renderHogarMis(); renderRockPills(); }catch(_){}
+      if(btn.dataset.view==="agenda") try{ renderModeBadge(); renderHogarMis(); renderMaint(); renderRockPills(); }catch(_){}
     });
   });
 
@@ -2540,38 +2576,11 @@
     if(!state.habits.length){ sec.style.display="none"; grid.style.display="none"; return; }
     sec.style.display="flex"; grid.style.display="grid";
 
-    // Franja: solo hábitos AM / PM / 24H según su naturaleza (los 24H no entran en AM vs PM)
-    const tf = h=>h.timeframe||guessTimeframe(h.name);
-    const grp = (fn)=>{ const hs=state.habits.filter(fn); const rs=hs.map(h=>({h, r:rateLastDays(h,30)})).filter(x=>x.r!==null);
-      return {hs, rows:rs, rate: rs.length ? Math.round(avg(rs.map(x=>x.r))) : null}; };
-    const views = {
-      ampm:{name:"AM vs PM", A:{t:"AM · Ejecución mañanera", g:grp(h=>tf(h)==="am")}, B:{t:"PM · Cierre nocturno", g:grp(h=>tf(h)==="pm")},
-            note:"Los hábitos 24H no entran en esta comparativa."},
-      fases:{name:"Fase 1 vs 2", A:{t:"Fase 1 · 5:30–7:30", g:grp(h=>tf(h)==="am" && h.phase==="1")}, B:{t:"Fase 2 · 8:00–10:20", g:grp(h=>tf(h)==="am" && h.phase==="2")},
-            note:"Solo hábitos AM con bloque asignado (✎ en el hábito)."},
-      activa:{name:"Activa vs 24H", A:{t:"Ejecución activa (AM)", g:grp(h=>tf(h)==="am")}, B:{t:"Resistencia de estado (24H)", g:grp(h=>tf(h)==="24h")},
-            note:"Acciones matutinas frente a disciplina pasiva del día."}
-    };
-    if(!slotView) slotView = views.ampm.B.g.hs.length===0 ? "activa" : "ampm";
-    const v = views[slotView];
-    const card = (side,color)=>`<div data-tip="${escAttr(side.t+"\n"+(side.g.hs.length)+" hábito(s) · promedio 30 días")}"><div class="k">${side.t}</div>
-      <div class="v" style="color:${side.g.rate===null?"var(--text-faint)":progressColor(side.g.rate)};">${side.g.rate===null?"—":side.g.rate+"%"}</div></div>`;
-    const rowsHtml = (side)=> side.g.rows.length ? side.g.rows.map(x=>`<div class="grp-row" data-tip="${escAttr(x.h.name+"\n30 días: "+x.r+"%")}">
-        <span class="nm">${x.h.icon} ${x.h.name.split("(")[0].trim()}</span><div class="bar"><i style="width:${Math.max(x.r,3)}%;background:${progressColor(x.r)};"></i></div><b>${x.r}%</b></div>`).join("")
-      : `<div class="empty-note">Sin hábitos en esta franja. Asígnalos con ✎.</div>`;
-    let insight = "";
-    if(v.A.g.rate!==null && v.B.g.rate!==null){
-      const diff = v.A.g.rate - v.B.g.rate;
-      insight = diff===0 ? "Ambos bloques rinden igual." : (diff>0
-        ? `${v.A.t.split(" · ")[0]} rinde ${diff} puntos más que ${v.B.t.split(" · ")[0]}.`
-        : `${v.B.t.split(" · ")[0]} rinde ${-diff} puntos más que ${v.A.t.split(" · ")[0]}.`);
-    }
-    document.getElementById("slotBox").innerHTML = `
-      <div class="slot-view">${Object.keys(views).map(k=>`<button data-view="${k}" class="${k===slotView?"on":""}">${views[k].name}</button>`).join("")}</div>
-      <div class="slot-big">${card(v.A)}${card(v.B)}</div>
-      <div class="so-sec" style="margin-top:6px;">${v.A.t}</div>${rowsHtml(v.A)}
-      <div class="so-sec">${v.B.t}</div>${rowsHtml(v.B)}
-      <div class="so-note">${insight?insight+" ":""}${v.note}</div>`;
+    // Eficiencia unificada: una sola lista, sin separar Mañana / Noche
+    const allRows = state.habits.map(h=>({h, r:rateLastDays(h,30)})).filter(x=>x.r!==null).sort((x,y)=>y.r-x.r);
+    const gAvg = allRows.length ? Math.round(avg(allRows.map(x=>x.r))) : null;
+    document.getElementById("slotBox").innerHTML = `<div class="slot-big"><div><div class="k">Promedio de todos los hábitos</div><div class="v" style="color:${gAvg===null?"var(--text-faint)":progressColor(gAvg)};">${gAvg===null?"—":gAvg+"%"}</div></div></div>`+
+      (allRows.length ? allRows.map(x=>`<div class="grp-row" data-tip="${escAttr(x.h.name+"\n30 días: "+x.r+"%")}"><span class="nm">${x.h.icon} ${x.h.name.split("(")[0].trim()}</span><div class="bar"><i style="width:${Math.max(x.r,3)}%;background:${progressColor(x.r)};"></i></div><b>${x.r}%</b></div>`).join("") : `<div class="empty-note">Sin datos todavía.</div>`);
 
     // Fricción
     const ct = causeTotals(state.habits, 90);
@@ -3331,6 +3340,7 @@
   }
 
   function renderHabits(){
+    try{ rpgRender(); }catch(e){ console.error(e); }
     renderKPIs();
     try{ renderHabSync(); }catch(_){}
 
@@ -3407,21 +3417,8 @@
       });
       list.appendChild(row);
     };
-    TIER_ORDER.forEach(tier=>{
-      const hs = state.habits.filter(h=>tierOf(h)===tier);
-      if(!hs.length) return;
-      const meta = TIER_META[tier];
-      const tAvg = avg(hs.map(h=>rateLastDays(h,30)).filter(r=>r!==null));
-      const tPct = tAvg===null ? null : Math.round(tAvg);
-      const head = document.createElement("div");
-      head.className = "tier-head";
-      head.innerHTML = `<span class="tier-dot" style="background:#3a3a3a;"></span>
-        <span class="tier-title" style="color:${meta.color};">${meta.label}</span>
-        <span class="tier-sub">${meta.sub}</span>
-        <span class="tier-avg" style="color:${tPct===null?"var(--text-faint)":progressColor(tPct)};">${tPct===null?"—":tPct+"% · 30d"}</span>`;
-      list.appendChild(head);
-      hs.forEach(renderRow);
-    });
+    // lista única, sin separar por franja (Mañana/Noche)
+    TIER_ORDER.forEach(tier=>{ state.habits.filter(h=>tierOf(h)===tier).forEach(renderRow); });
     renderHeatmap();
     renderStatsTable();
     renderHabitComparison();
@@ -4212,10 +4209,99 @@
   }
   function hogarWeek(key){
     const mon = getWeekStart(new Date(key+"T00:00:00")); let n = 0; const days = [];
-    for(let i=0;i<5;i++){ const d = new Date(mon); d.setDate(d.getDate()+i); const k = todayKey(d); const e = hmGet(k,false); const on = !!(e && e.done); if(on) n++; days.push({k, on}); }
+    for(let i=0;i<5;i++){ const d = new Date(mon); d.setDate(d.getDate()+i); const k = todayKey(d); const e = hmGet(k,false); const on = !!(e && e.done) || maintDailyAllDone(k); if(on) n++; days.push({k, on}); }
     return {n, days, pct:Math.round(n/5*100)};
   }
   function hogarLabel(key){ const h = HOGAR_DAYS[hogarDow(key)]; return h ? h.t : ""; }
+  /* ============ MOTOR RPG (XP retroactivo, calculado desde el historial; no modifica datos) ============ */
+  const RPG_ATTRS = [
+    {id:"fis", ic:"💪", n:"Físico", d:"Ejercicios · Hidratación · Descanso · Ducha fría"},
+    {id:"int", ic:"🧠", n:"Intelectual", d:"Estudio · Lectura"},
+    {id:"esp", ic:"🧘", n:"Espiritual / Control", d:"Meditación · Abstinencia · Móvil · Cuaderno"},
+    {id:"fin", ic:"💰", n:"Financiero", d:"Día sin gasto hormiga · fijos pagados · ahorro"},
+    {id:"ord", ic:"🏠", n:"Orden & Ejecución", d:"Orden base · Misión Hogar · Mantenimiento · Big Rocks"}];
+  const rpgReq = L => Math.round(200*Math.pow(L,1.65));
+  function rpgLevel(xp){ let L=1, rem=xp; while(rem>=rpgReq(L)){ rem -= rpgReq(L); L++; } return {L, rem, need:rpgReq(L)}; }
+  function rpgRank(L){ return L>=25?"Élite":L>=17?"Disciplinado":L>=10?"Constante":L>=5?"Operativo":"Iniciado"; }
+  function rpgCompute(){
+    const xp = {fis:0,int:0,esp:0,fin:0,ord:0}, src = {};
+    const add = (a,n,why)=>{ xp[a]+=n; src[why] = (src[why]||0)+n; };
+    (state.habits||[]).forEach(h=>{
+      const n = Object.keys(h.logs||{}).filter(k=>h.logs[k]).length, nm = h.name||"";
+      if(/ejercic|hidrat|descans|duch/i.test(nm)) add("fis", n*15, nm);
+      else if(/estudi|lectur/i.test(nm)) add("int", n*20, nm);
+      else if(/meditaci|abstin|m[oó]vil|cuaderno/i.test(nm)) add("esp", n*15, nm);
+      else if(/^orden/i.test(nm)) add("ord", n*15, nm);
+    });
+    let rocks = 0; Object.keys(state.bigRocks||{}).forEach(k=>(state.bigRocks[k]||[]).forEach(r=>{ if(r && r.done && String(r.text||"").trim()) rocks++; }));
+    add("ord", rocks*15, "Big Rocks");
+    let mis = 0; Object.keys(state.hogarMis||{}).forEach(k=>{ if(state.hogarMis[k] && state.hogarMis[k].done) mis++; });
+    add("ord", mis*15, "Misión Hogar");
+    add("ord", Object.keys((state.maint&&state.maint.done)||{}).length*15, "Mantenimiento");
+    try{
+      const tx = fin.tx||[], mine = tx.filter(t=>t.space!=="hogar");
+      add("fin", mine.filter(t=>t.fixedId||t.src==="fijo").length*50 + tx.filter(t=>t.space==="hogar" && (t.fixedId||t.src==="fijo")).length*50, "Fijos confirmados");
+      add("fin", mine.filter(t=>t.type==="ahorro").length*50, "Ahorros");
+      const vd = new Set(mine.filter(t=>t.type==="gasto" && finIsSalary(t) && !finIsFixedTx(t)).map(t=>t.date));
+      const ds = mine.map(t=>t.date).filter(Boolean).sort(); 
+      if(ds.length){ const end = todayKey(new Date()); let n=0; const d = new Date(ds[0]+"T00:00:00"); for(let i=0;i<800;i++){ const k = todayKey(d); if(k>=end) break; if(!vd.has(k)) n++; d.setDate(d.getDate()+1); } add("fin", n*15, "Días sin gasto hormiga"); }
+    }catch(e){}
+    const tot = Object.values(xp).reduce((a,b)=>a+b,0);
+    return {xp, tot, lv:rpgLevel(tot), at:RPG_ATTRS.map(a=>Object.assign({}, a, {xp:xp[a.id]}, rpgLevel(xp[a.id])))};
+  }
+  let rpgT = null;
+  function rpgBadge(){ try{ const r = rpgCompute(), b = document.getElementById("nvlBadge"); if(b){ b.textContent = "NVL "+r.lv.L; b.title = rpgRank(r.lv.L)+" · "+r.tot.toLocaleString("en-US")+" XP"; } }catch(e){} }
+  function rpgSoon(){ clearTimeout(rpgT); rpgT = setTimeout(rpgBadge, 400); }
+  function rpgRender(){
+    const box = document.getElementById("rpgBox"); if(!box) return;
+    const r = rpgCompute(); rpgBadge();
+    box.innerHTML = `<div class="rpg"><div class="rpg-h"><span class="rpg-lv">NVL ${r.lv.L}</span><span class="rpg-rank"><b>${rpgRank(r.lv.L)}</b><br>${r.lv.rem.toLocaleString("en-US")} / ${r.lv.need.toLocaleString("en-US")} XP al siguiente nivel</span>
+      <span class="rpg-tot">${r.tot.toLocaleString("en-US")} XP acumulados<br>Iniciado 1–4 · Operativo 5–9 · Constante 10–16 · Disciplinado 17–24 · Élite 25+</span></div>
+      <div class="rpg-grid">${r.at.map(a=>`<div class="rpg-at" title="${escAttr(a.d)}"><div class="t"><span>${a.ic} ${a.n}</span><b>${a.L}</b></div><div class="rpg-bar"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><small>${a.rem.toLocaleString("en-US")}/${a.need.toLocaleString("en-US")} XP · ${rpgRank(a.L)}</small></div>`).join("")}</div></div>`;
+  }
+  document.addEventListener("click", e=>{ if(e.target.closest("#nvlBadge")){ const t = document.querySelector('.tab-btn[data-view="habitos"]'); if(t) t.click(); const b = document.getElementById("rpgBox"); if(b) b.scrollIntoView({behavior:"smooth",block:"start"}); } });
+
+  /* ============ SISTEMA DE MANTENIMIENTO DEL HOGAR ============ */
+  const MAINT = {
+    d:[{id:"d1",t:"Tender cama al despertar"},{id:"d2",t:"Platos al día (cero loza sucia)"},{id:"d3",t:"Ordenar escritorio y espacio de trabajo al cerrar turno (9:05 PM)"}],
+    i:[{id:"i1",t:"Barrer/trapear zonas de tránsito"},{id:"i2",t:"Repaso rápido de baño (lavamanos/inodoro)"},{id:"i3",t:"Ciclo de lavandería (poner/colgar o descolgar/doblar)"}],
+    w:[{id:"w1",dow:1,t:"Lunes · Cocina a fondo"},{id:"w2",dow:2,t:"Martes · Lavandería ropa + tender"},{id:"w3",dow:3,t:"Miércoles · Pisos completos + doblar ropa"},{id:"w4",dow:4,t:"Jueves · Lavandería sábanas/toallas"},{id:"w5",dow:5,t:"Viernes · Baño a fondo + basura general + doblar sábanas"},{id:"w6",dow:6,t:"Sábado AM · Mercado y reposición"}],
+    q:[{id:"q1",t:"Limpiar interior de refrigeradora y alacena"},{id:"q2",t:"Vidrios y ventanas"},{id:"q3",t:"Desinfectar tachos y lavar alfombras/zapatillas"}]};
+  const MAINT_TABS = [["d","Diario"],["i","Interdiario"],["w","Semanal"],["q","Quincenal"]];
+  let maintTab = "d";
+  function mDone(){ if(!state.maint) state.maint = {done:{}}; if(!state.maint.done) state.maint.done = {}; return state.maint.done; }
+  function mActiveKey(cad, it, now){
+    const D = mDone(), today = todayKey(new Date(now));
+    if(cad==="d") return D[it.id+"|"+today] ? it.id+"|"+today : null;
+    if(cad==="w"){ const k = it.id+"|"+getWeekKey(new Date(now)); return D[k] ? k : null; }
+    const win = cad==="i" ? 48*3600e3 : 14*86400e3;
+    return Object.keys(D).find(k=>k.indexOf(it.id+"|")===0 && now-D[k]<win) || null;
+  }
+  function maintDailyAllDone(key){ const D = mDone(); return MAINT.d.every(it=>D[it.id+"|"+key]); }
+  function renderMaint(){
+    const box = document.getElementById("maintCard"); if(!box) return;
+    const now = Date.now(), dow = new Date().getDay(), D = mDone();
+    const tabs = `<div class="mt-tabs">${MAINT_TABS.map(t=>`<button type="button" data-mt="${t[0]}" class="${maintTab===t[0]?"on":""}">${t[1]}</button>`).join("")}</div>`;
+    const lbl = {d:"Se reinicia cada día (24 h)", i:"Se reinicia 48 h después de marcarlo", w:"Lunes a sábado · el domingo queda libre", q:"Se reinicia 14 días después de marcarlo"}[maintTab];
+    const items = MAINT[maintTab].map(it=>{
+      const k = mActiveKey(maintTab, it, now), on = !!k;
+      let note = "";
+      if(on && (maintTab==="i"||maintTab==="q")){ const left = (maintTab==="i"?48*3600e3:14*86400e3) - (now-D[k]); note = left>=86400e3 ? "reinicia en "+Math.ceil(left/86400e3)+" d" : "reinicia en "+Math.max(1,Math.ceil(left/3600e3))+" h"; }
+      return `<div class="mt-row ${on?"on":""} ${it.dow===dow?"today":""}" data-mid="${it.id}"><span class="mt-ck">${on?"✓":""}</span><span class="mt-t">${escHtml(it.t)}</span><span class="mt-n">${it.dow===dow&&!on?"hoy":note}</span></div>`;
+    }).join("");
+    const sun = maintTab==="w" ? `<div class="mt-row" style="cursor:default;"><span class="mt-t">Domingo</span><span class="mt-gold">🌴 Domingo Libre Protegido</span></div>` : "";
+    const all = MAINT[maintTab], dn = all.filter(it=>mActiveKey(maintTab,it,now)).length;
+    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🧹 Sistema de Mantenimiento del Hogar</b><span class="mt-n">${dn}/${all.length} · +15 XP Orden &amp; Ejecución por check</span></div>${tabs}${items}${sun}<div class="mt-note">${lbl}</div></div>`;
+  }
+  document.getElementById("maintCard").addEventListener("click", ev=>{
+    const t = ev.target.closest("[data-mt]"); if(t){ maintTab = t.dataset.mt; renderMaint(); return; }
+    const r = ev.target.closest("[data-mid]"); if(!r) return;
+    const it = [].concat(MAINT.d,MAINT.i,MAINT.w,MAINT.q).find(x=>x.id===r.dataset.mid); if(!it) return;
+    const cad = it.id[0], now = Date.now(), D = mDone(), k = mActiveKey(cad, it, now);
+    if(k) delete D[k]; else D[it.id+"|"+(cad==="w"?getWeekKey(new Date(now)):todayKey(new Date(now)))] = now;
+    save(); renderMaint(); try{ renderHogarMis(); renderHabSync(); renderAgendaKPIs(); }catch(_){}
+  });
+
   function renderHogarMis(){
     const box = document.getElementById("hogarCard"); if(!box) return;
     if(!state.hogarStart){ state.hogarStart = todayKey(new Date()); try{ save(); }catch(_){} }
@@ -4239,7 +4325,7 @@
       <div class="hg-row"><span class="lbl">Responsable</span>${HOGAR_WHO.map(w=>`<button type="button" class="hg-pill ${who===w?"sel":""}" data-who="${w}">${w}</button>`).join("")}</div>
       <div class="hg-row"><span class="lbl">Quincenal</span>${HOGAR_Q.map(x=>`<button type="button" class="hg-pill ${q[x.id]?"sel":""}" data-q="${x.id}">${x.label}</button>`).join("")}</div>${week}</div>`;
   }
-  function hogarRefresh(){ save(); renderHogarMis(); renderTimeline(); renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); }catch(_){} }
+  function hogarRefresh(){ save(); renderHogarMis(); renderMaint(); renderTimeline(); renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); }catch(_){} }
   document.getElementById("hogarCard").addEventListener("click", ev=>{
     const key = todayKey(currentDate);
     if(!HOGAR_DAYS[hogarDow(key)]) return;
@@ -6493,7 +6579,7 @@
   const HC_LEGACY = {"Compras casa":"Mercado","Mantenimiento":"Mantenimiento / Otros","Otros":"Mantenimiento / Otros","Hogar":"Limpieza / Hogar"};
   const hcCat = t => HC_CATS.indexOf(t.cat)>=0 ? t.cat : (HC_LEGACY[t.cat] || "Mantenimiento / Otros");
   const hcMeName = () => fin.cfg.hogarName || "Sandro";
-  const hcPartnerName = () => fin.cfg.hogarPartner || "Pareja";
+  const hcPartnerName = () => fin.cfg.hogarPartner || "Caramelo";
   function hcWho(t){ if(t.space!=="hogar") return "me"; const p = t.payer; return (!p || p==="Yo" || p===hcMeName() || p===(fin.cfg.hogarName||"Yo")) ? "me" : "p"; }
   const hcWhoName = w => w==="me" ? hcMeName() : hcPartnerName();
   let hgKind = "gasto", hgMember = "me", hgSearch = "", hgCatF = "todas", hgWhoF = "todos";
@@ -6510,7 +6596,7 @@
     const sum = l=>l.reduce((a,t)=>a+t.amount,0);
     const isAp = t => t.space!=="hogar" || t.type==="ingreso";
     const aportes = mine.concat(hs.filter(t=>t.type==="ingreso")), gastos = hs.filter(t=>t.type==="gasto");
-    const gComun = t => t.hfund!=="bolsillo";
+    const gComun = t => true;   // fondo común único: todo gasto del hogar se descuenta del fondo
     const fundM = sum(aportes.filter(inM)), spentM = sum(gastos.filter(inM)), spentComunM = sum(gastos.filter(inM).filter(gComun));
     const saldoBase = sum(aportes.filter(upto)) - sum(gastos.filter(upto).filter(gComun)), adj = Number(fin.cfg.hogarAdj)||0;
     const mem = {me:{ap:0,ej:0}, p:{ap:0,ej:0}};
@@ -6534,7 +6620,7 @@
       return `<div class="hl-day"><span>${parseInt(d.slice(8,10))} ${MES[parseInt(d.slice(5,7))-1]}</span>${tot>0?`<span>Gasto del día <b>${finMoney(tot)}</b></span>`:""}</div>`+days[d].map(t=>{
         const inflow = t.space!=="hogar" || t.type==="ingreso", w = hcWho(t);
         const cat = inflow ? `<span class="hl-badge">Aporte</span>` : `<select class="hl-cat" data-hlcat="${t.id}" title="Cambiar categoría">${HC_CATS.map(k=>`<option ${hcCat(t)===k?"selected":""}>${escHtml(k)}</option>`).join("")}</select>`;
-        const who = hcWhoName(w) + (!inflow && t.hfund==="bolsillo" ? " · bolsillo" : "");
+        const who = hcWhoName(w) + "";
         return `<div class="hl-row">${cat}<span class="hl-ds">${escHtml(t.desc || (inflow?"Aporte al fondo":hcCat(t)))}</span><span class="hl-who">${escHtml(who)}</span><span class="hl-am ${inflow?"gold":""}">${inflow?"↗ +":"−"}${finMoney(t.amount)}</span><button class="hl-x" data-act="tx-edit" data-id="${t.id}" title="Editar">✎</button><button class="hl-x" data-act="tx-del" data-id="${t.id}" title="Eliminar">✕</button></div>`;
       }).join("");
     }).join("");
@@ -6544,7 +6630,7 @@
     f.querySelectorAll("[data-hgk]").forEach(b=>b.classList.toggle("on", b.dataset.hgk===hgKind));
     f.querySelectorAll("[data-hgm]").forEach(b=>b.classList.toggle("on", b.dataset.hgm===hgMember));
     f.querySelectorAll(".hg-gonly").forEach(el=>{ el.style.display = hgKind==="gasto" ? "" : "none"; });
-    const o = document.getElementById("hgFund"); if(o) o.options[1].textContent = "Pagó "+hcWhoName(hgMember)+" (de su bolsillo)";
+    f.querySelectorAll(".hg-ionly").forEach(el=>{ el.style.display = hgKind==="ingreso" ? "" : "none"; });
   }
   function renderHogar(){
     const root = document.getElementById("finBody"), c = fin.cfg;
@@ -6556,7 +6642,7 @@
     const sm = n => "S/ "+(Math.abs(n-Math.round(n))<0.005 ? Math.round(n).toLocaleString("en-US") : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}));
     const hFixed = c.hogarFixed||[], hRows = hFixed.map(f=>({f, paid:finFixedPaid(f, finMonth)})), hPend = hRows.filter(r=>!r.paid).reduce((a,r)=>a+(Number(r.f.amount)||0),0);
     const hFixedHtml = hFixed.length ? hRows.map(r=>fxItemHtml(r.f, !!r.paid, true)).join("") : `<div class="fin-empty" style="padding:4px 0;">Crea la plantilla de gastos fijos del hogar (alquiler, luz, agua, internet…) y cada mes solo los confirmas con un clic.</div>`;
-    const hFixLine = hPend>0 ? `<br>Fijos por pagar: <b>${finMoney(hPend)}</b> · Libre tras fijos: <b>${finMoney(D.saldo-hPend)}</b>` : (hFixed.length ? `<br>Todos los fijos del mes pagados` : "");
+    const hFixLine = hPend>0 ? `<br>Fijos pendientes: <b>${finMoney(hPend)}</b> · Libre tras fijos: <b>${finMoney(D.saldo-hPend)}</b>` : (hFixed.length ? `<br>Todos los fijos del mes pagados` : "");
     // tiles
     const tiles = HC_CATS.map(k=>{
       const v = D.byCat[k]||0, cap = Number(hb[k])||0;
@@ -6589,23 +6675,23 @@
       <form class="hgf" id="hogarForm">
         <div class="hgf-r1">
           <span class="fin-seg"><button type="button" data-act="hg-kind" data-hgk="gasto">🏠 Gasto del Hogar</button><button type="button" data-act="hg-kind" data-hgk="ingreso">↗ Aporte al Fondo (Ingreso)</button></span>
-          <span class="fin-seg"><button type="button" data-act="hg-mem" data-hgm="me">${escHtml(meN)}</button><button type="button" data-act="hg-mem" data-hgm="p">${escHtml(paN)}</button><button type="button" class="ed" data-act="hg-partner" title="Editar nombre de la pareja" aria-label="Editar nombre de la pareja">✎</button></span>
+          <span class="fin-seg hg-ionly"><button type="button" data-act="hg-mem" data-hgm="me">${escHtml(meN)}</button><button type="button" data-act="hg-mem" data-hgm="p">${escHtml(paN)}</button><button type="button" class="ed" data-act="hg-partner" title="Editar nombre de la pareja" aria-label="Editar nombre de la pareja">✎</button></span>
         </div>
         <div class="hgf-r2">
           <input type="number" step="0.01" min="0" id="hgAmt" placeholder="Monto" required>
           <input type="text" id="hgDesc" placeholder="Descripción (alquiler, gas, mercado…)">
           <select id="hgCat" class="hg-gonly">${HC_CATS.map(k=>`<option>${escHtml(k)}</option>`).join("")}</select>
-          <select id="hgFund" class="hg-gonly"><option value="comun">Descontado del Fondo Común</option><option value="bolsillo">Pagó (de su bolsillo)</option></select>
+          <span class="hg-gonly" style="font-size:11.5px;color:var(--text-faint);align-self:center;">Se descuenta del Fondo Común</span>
           <input type="date" id="hgDate" value="${todayKey()}">
           <button class="btn" type="submit">Registrar</button>
         </div>
       </form>
       <div style="margin-top:10px;font-size:12px;color:var(--text-faint);">${hc.on ? `☁️ Sala <b>${escHtml(hc.room)}</b> · ${escHtml(hcState)}` : `☁️ Sin nube · <a href="#" data-act="hc-open" style="color:#EAB308">Configurar Nube</a> para sincronizar en tiempo real`}</div>
       <div class="fin-kpis" style="margin-top:14px;">
-        <div class="kpi-card"><div class="label">Fondo ingresado · mes</div><div class="value">${finMoney(D.fundM)}</div><div class="sub">${escHtml(meN)} ${finMoney(mn.me.ap)} · ${escHtml(paN)} ${finMoney(mn.p.ap)}</div></div>
-        <div class="kpi-card"><div class="label">Gastado en la casa · mes</div><div class="value">${finMoney(D.spentM)}</div><div class="sub">Del fondo ${finMoney(D.spentComunM)} · de bolsillo ${finMoney(D.spentM-D.spentComunM)}</div></div>
-        <div class="kpi-card"><div class="label">Saldo común acumulado</div><div class="value" style="color:${D.saldo<0?"#f87171":"#EAB308"} !important;">${finMoney(D.saldo)}</div><div class="sub">Aportado − gastado del fondo${D.adj?` · ajuste ${finMoney(D.adj)}`:""}${hFixLine}</div></div>
-        <div class="kpi-card"><div class="label">Presupuesto del hogar</div>${capTot>0 ? `<div class="value">${finMoney(capTot-D.spentM)}</div><div class="sub">${D.spentM>capTot?"<b class=\"bd\">excedido</b> · ":""}tope ${finMoney(capTot)} · ${Math.round(D.spentM/capTot*100)}% usado</div>` : `<div class="value dim">—</div><div class="sub">Asigna topes por categoría</div>`}</div>
+        <div class="kpi-card"><div class="label">Balance restante del fondo</div><div class="value" style="color:${D.saldo<0?"#f87171":"#EAB308"} !important;">${finMoney(D.saldo)}</div><div class="sub">Aportes totales − gastos ejecutados${D.adj?` · ajuste ${finMoney(D.adj)}`:""}${hFixLine}</div></div>
+        <div class="kpi-card"><div class="label">Burn rate diario del hogar</div>${daysEl>0&&D.spentM>0?`<div class="value">${finMoney(D.spentM/daysEl)}<small> /día</small></div><div class="sub">${finMoney(D.spentM)} en ${daysEl} días${isCur?` · proyección mes ${finMoney(D.spentM/daysEl*N)}`:""}</div>`:`<div class="value dim">—</div><div class="sub">Sin gastos registrados este mes</div>`}</div>
+        <div class="kpi-card"><div class="label">Aportes del mes</div><div class="value">${finMoney(D.fundM)}</div><div class="sub">${escHtml(meN)} ${finMoney(mn.me.ap)} · ${escHtml(paN)} ${finMoney(mn.p.ap)}</div></div>
+        <div class="kpi-card"><div class="label">Fuga principal del hogar</div>${cats.length&&D.spentM>0?`<div class="value" style="font-size:20px;">${HC_ICONS[cats[0]]||""} ${escHtml(cats[0])}</div><div class="sub">${finMoney(D.byCat[cats[0]])} · ${Math.round(D.byCat[cats[0]]/D.spentM*100)}% del gasto del mes</div>`:`<div class="value dim">—</div><div class="sub">Aún sin gastos este mes</div>`}</div>
       </div>
       ${deck}
       <div class="fin-sec" style="margin-top:14px;"><div class="fin-sec-h"><h3>Categorías del Hogar</h3><span class="fin-asg"><span class="a">Asignado: <b>${finMoney(capTot)}</b></span><i class="sep"></i><span class="a">Gastado: <b>${finMoney(D.spentM)}</b></span></span><span style="font-size:11px;color:var(--text-faint)">Clic en una card para filtrar · ✎ para fijar su tope</span></div><div class="fin-cats">${tiles}</div></div>
@@ -6617,7 +6703,7 @@
         <input type="search" class="fin-filter" id="hgSearch" placeholder="🔎 Buscar…" value="${escAttr(hgSearch)}" style="min-width:130px;">
         <select class="fin-filter" id="hgCatSel"><option value="todas">Todas las categorías</option>${HC_CATS.map(k=>`<option value="${escAttr(k)}" ${hgCatF===k?"selected":""}>${escHtml(k)}</option>`).join("")}</select>
         <select class="fin-filter" id="hgWhoSel"><option value="todos">Todos los integrantes</option><option value="me" ${hgWhoF==="me"?"selected":""}>${escHtml(meN)}</option><option value="p" ${hgWhoF==="p"?"selected":""}>${escHtml(paN)}</option></select></span></div>
-        <div class="hl-led" id="hgLedger">${hogarLedgerHtml(D)}</div></div>`;
+        <div class="fin-movgrid"><div class="hl-led" id="hgLedger">${hogarLedgerHtml(D)}</div><aside class="fin-side">${finSideHtml(D.gastos.filter(D.inM), N, daysEl, capTot, isCur)}</aside></div></div>`;
     hgFormSync();
   }
   function hogarTxEdit(id){
@@ -6627,13 +6713,13 @@
     finModal("Editar movimiento del hogar", `<div class="field-row"><div class="field"><label>Tipo</label><select id="heKind"><option value="gasto" ${t.type==="gasto"?"selected":""}>Gasto del Hogar</option><option value="ingreso" ${t.type==="ingreso"?"selected":""}>Aporte al Fondo</option></select></div><div class="field"><label>Integrante</label><select id="heWho"><option value="me" ${w==="me"?"selected":""}>${escHtml(hcMeName())}</option><option value="p" ${w==="p"?"selected":""}>${escHtml(hcPartnerName())}</option></select></div></div>
       <div class="field-row"><div class="field"><label>Monto (S/)</label><input type="number" step="0.01" min="0" id="heAmt" value="${t.amount}"></div><div class="field"><label>Fecha</label><input type="date" id="heDate" value="${t.date}"></div></div>
       <div class="field"><label>Descripción</label><input type="text" id="heDesc" value="${escAttr(t.desc||"")}"></div>
-      <div class="field-row"><div class="field"><label>Categoría (gastos)</label><select id="heCat">${HC_CATS.map(k=>`<option ${hcCat(t)===k?"selected":""}>${escHtml(k)}</option>`).join("")}</select></div><div class="field"><label>Origen del pago (gastos)</label><select id="heFund"><option value="comun" ${t.hfund!=="bolsillo"?"selected":""}>Descontado del Fondo Común</option><option value="bolsillo" ${t.hfund==="bolsillo"?"selected":""}>Pagó el integrante (bolsillo)</option></select></div></div>`,
+      <div class="field-row"><div class="field"><label>Categoría (gastos)</label><select id="heCat">${HC_CATS.map(k=>`<option ${hcCat(t)===k?"selected":""}>${escHtml(k)}</option>`).join("")}</select></div><div class="field"><label>Origen del pago</label><div style="font-size:12.5px;color:var(--text-dim);padding:9px 0;">Fondo Común (único)</div></div></div>`,
       ov=>{
         const a = finNum(ov.querySelector("#heAmt").value); if(!(a>0)){ toast("Monto inválido"); return false; }
         const kind = ov.querySelector("#heKind").value;
         t.amount = Math.round(a*100)/100; t.date = ov.querySelector("#heDate").value || t.date; t.desc = ov.querySelector("#heDesc").value.trim();
         t.payer = hcWhoName(ov.querySelector("#heWho").value); t.type = kind;
-        if(kind==="gasto"){ t.cat = ov.querySelector("#heCat").value; if(ov.querySelector("#heFund").value==="bolsillo") t.hfund = "bolsillo"; else delete t.hfund; }
+        if(kind==="gasto"){ t.cat = ov.querySelector("#heCat").value; t.hfund = "comun"; }
         else { t.cat = "Fondo"; delete t.hfund; }
         finSaveLocal(); finPushTx(t); hcPush(t); renderFin(); toast("Movimiento actualizado");
       });
@@ -6718,7 +6804,7 @@
     const dispReal = base - exp - sav - inv - hog;   // solo lo ya ejecutado: los fijos pendientes NO se restan hasta confirmarlos
     finAsg = {disp:dispReal - pendFixed, byCat:varByCat};   // para repartir topes se sigue reservando lo que falta pagar de fijos
     const k1 = (base>0 || exp>0)
-      ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"}${pendFixed>0?`<br>Fijos por pagar: <b>${finMoney(pendFixed)}</b> · Libre tras fijos: <b class="${dispReal-pendFixed<0?"bd":"gd"}">${finMoney(dispReal-pendFixed)}</b>`:(fixed.length?`<br>Todos los fijos del mes pagados`:"")}</div>`
+      ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"}${pendFixed>0?`<br>Fijos pendientes: <b>${finMoney(pendFixed)}</b> · Libre tras fijos: <b class="${dispReal-pendFixed<0?"bd":"gd"}">${finMoney(dispReal-pendFixed)}</b>`:(fixed.length?`<br>Todos los fijos del mes pagados`:"")}</div>`
       : `<div class="value dim">—</div><div class="sub">Registra ingresos o define tu presupuesto</div>`;
     // KPI 2 · burn rate
     const burn = daysEl>0 ? exp/daysEl : 0, cap = bud>0 ? bud/N : 0;
@@ -6968,9 +7054,9 @@
   document.getElementById("view-finanzas").addEventListener("submit", e=>{
     if(e.target.id!=="hogarForm") return; e.preventDefault();
     const a = parseFloat(document.getElementById("hgAmt").value); if(!(a>0)){ toast("Escribe un monto mayor a 0"); return; }
-    const kind = hgKind, payer = hcWhoName(hgMember);
+    const kind = hgKind, payer = kind==="ingreso" ? hcWhoName(hgMember) : hcMeName();
     const t = {id:"h"+Date.now().toString(36)+uid(), date:document.getElementById("hgDate").value || todayKey(), amount:Math.round(a*100)/100, type:kind, cat:kind==="gasto"?document.getElementById("hgCat").value:"Fondo", desc:document.getElementById("hgDesc").value.trim(), payer, space:"hogar", src:"panel", createdAt:Date.now(), pending:true};
-    if(kind==="gasto" && document.getElementById("hgFund").value==="bolsillo") t.hfund = "bolsillo";
+    if(kind==="gasto") t.hfund = "comun";
     fin.tx.push(t); finSaveLocal(); finPushTx(t); hcPush(t); if(t.date.slice(0,7)!==finMonth) finMonth = t.date.slice(0,7); renderFin(); toast("Hogar: "+(kind==="gasto"?"gasto":"aporte")+" "+finMoney(t.amount)+" · "+payer);
   });
   document.getElementById("view-finanzas").addEventListener("input", e=>{
