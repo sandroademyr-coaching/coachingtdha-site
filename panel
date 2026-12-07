@@ -887,6 +887,18 @@
   .mt-n{font-size:11px;color:var(--text-faint);white-space:nowrap;}
   .mt-gold{display:inline-block;background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.5);color:#EAB308;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;}
   .mt-note{font-size:11px;color:var(--text-faint);margin-top:8px;}
+  .mt-xp{font-family:'JetBrains Mono',monospace;font-size:10.5px;border-radius:999px;padding:1px 7px;border:1px solid rgba(255,255,255,0.12);color:var(--text-dim);white-space:nowrap;}
+  .mt-xp.deep{border-color:rgba(234,179,8,.5);color:#EAB308;background:rgba(234,179,8,.08);}
+  .lec-pills{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+  .lec-pills button{background:#0A0B0E;border:1px solid rgba(255,255,255,0.1);color:var(--text-dim);border-radius:999px;font-size:11.5px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+  .lec-pills button small{color:var(--text-faint);margin-left:4px;font-family:'JetBrains Mono',monospace;font-size:10px;}
+  .lec-pills button.on{border-color:#EAB308;color:#EAB308;background:rgba(234,179,8,.1);}
+  .ord-badge{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid;}
+  .ord-badge.run{color:var(--text-dim);border-color:rgba(255,255,255,.2);}
+  .ord-badge.par{color:#f5b042;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.12);}
+  .ord-badge.full{color:#EAB308;border-color:rgba(234,179,8,.55);background:rgba(234,179,8,.12);}
+  .rpg-mult{margin-top:10px;font-size:11.5px;color:var(--text-faint);}
+  .rpg-mult b{color:#EAB308;}
   .jmood{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;}
   .jmchip{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text-dim);border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;min-height:40px;}
   .jmchip:hover{color:var(--text);border-color:var(--text-faint);}
@@ -1915,6 +1927,7 @@
       hogarMis: {},
       hogarStart: null,
       maint: {done:{}},
+      maintStart: null,
       blockLog: {},
       routineBlocks: [
         {id:"b1", start:"05:30", end:"08:00", icon:"🟢", title:"Rutina AM & Gimnasio"},
@@ -2265,7 +2278,7 @@
   }
   function weeklyRate(habit){
     const days = last7Dates().filter(d=>!isOffFor(habit,todayKey(d)));
-    const done = days.filter(d=>habit.logs[todayKey(d)]).length;
+    const done = days.reduce((a,d)=>a+hv(habit,todayKey(d)),0);
     const denom = Math.max(1, Math.min(habit.target, days.length || habit.target));
     return Math.min(100, Math.round((done / denom) * 100));
   }
@@ -2350,6 +2363,8 @@
   }
 
   // % de cumplimiento de un hábito en un rango de días (excluye días libres y días previos al inicio del hábito)
+  // valor del hábito en un día: 1 = cumplido, fracción = parcial (Orden automático, Lectura 2–5 págs)
+  function hv(h,k){ const f = h.frac ? h.frac[k] : undefined; if(h.logs[k]) return (f!==undefined && f<1) ? f : 1; return f!==undefined ? f : 0; }
   function rangeRate(habit, start, end){
     const hs = getHabitStart(habit);
     const from = start > hs ? start : hs;
@@ -2358,7 +2373,7 @@
       const key = todayKey(d);
       if(isOffFor(habit,key)) continue;
       total++;
-      if(habit.logs[key]) done++;
+      done += hv(habit,key);
     }
     return total ? Math.round(done/total*100) : null;
   }
@@ -3340,6 +3355,7 @@
   }
 
   function renderHabits(){
+    try{ if(ordenSync()) save(); }catch(e){ console.error(e); }
     try{ rpgRender(); }catch(e){ console.error(e); }
     renderKPIs();
     try{ renderHabSync(); }catch(_){}
@@ -3386,11 +3402,17 @@
         return `<div class="week-dot ${done?"done":""} ${isToday?"today":""} ${off?"off":""}" data-date="${key}" title="${title}"></div>`;
       }).join("");
 
+      const isOrd = /^orden/i.test(h.name), isLec = /lectur/i.test(h.name);
+      const fT = h.frac ? h.frac[tKey] : undefined, partialT = doneToday && fT!==undefined && fT<1;
+      let extra = "";
+      if(isOrd && state.maintStart){ const ms = maintSched(tKey), pc = ms.total ? ms.done/ms.total : 0, fr = ms.done+"/"+ms.total;
+        extra = pc>=0.999 ? `<span class="ord-badge full">✓ Completado ${fr} · +15 XP bono</span>` : pc>=0.5 ? `<span class="ord-badge par">Parcial (${fr}) · racha activa</span>` : `<span class="ord-badge run">En curso (${fr})</span>`; }
+      if(isLec){ const cur = h.lvl ? h.lvl[tKey] : undefined; extra = `<div class="lec-pills">${[["1","2–5 págs","+8"],["2","10–14 págs","+20"],["3","15+ págs","+35"]].map(x=>`<button type="button" data-lec="${x[0]}" class="${String(cur)===x[0]?"on":""}">${x[1]}<small>${x[2]}</small></button>`).join("")}</div>`; }
       row.innerHTML = `
-        <div class="habit-check ${doneToday?"done":""}" data-action="toggle-today">${doneToday?"✓":""}</div>
+        <div class="habit-check ${doneToday?"done":""}" data-action="toggle-today">${doneToday?(partialT?"½":"✓"):""}</div>
         <div class="habit-name">
           <div class="n"><span class="emoji">${h.icon}</span>${h.name}${h.pillar?'<span class="pillar-mark" title="Hábito pilar">◆</span>':''}</div>
-          <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>
+          <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>${extra}
         </div>
         <div class="week-dots">${dotsHtml}</div>
         <div class="ring-wrap">${ringSVG(pct, progressColor(pct))}<span class="ring-label">${pct}%</span></div>
@@ -3400,10 +3422,18 @@
         </div>
       `;
       row.querySelector('[data-action="toggle-today"]').addEventListener("click", ()=>{
+        if(isOrd && state.maintStart){ toast("Se marca solo según el Mantenimiento del Hogar (Agenda)"); return; }
+        if(isLec){ toast("Elige una intensidad: 2–5, 10–14 o 15+ págs"); return; }
         h.logs[tKey] = !h.logs[tKey]; save(); renderHabits();
       });
+      row.querySelectorAll("[data-lec]").forEach(b=>b.addEventListener("click", e=>{
+        e.stopPropagation(); const v = b.dataset.lec; if(!h.lvl) h.lvl = {}; if(!h.frac) h.frac = {};
+        if(String(h.lvl[tKey])===v){ delete h.lvl[tKey]; delete h.frac[tKey]; delete h.logs[tKey]; }
+        else { h.lvl[tKey] = Number(v); h.frac[tKey] = v==="1" ? 0.5 : 1; h.logs[tKey] = true; }
+        save(); renderHabits();
+      }));
       row.addEventListener("click", (e)=>{
-        if(e.target.closest("[data-action],.week-dot,.row-actions")) return;
+        if(e.target.closest("[data-action],[data-lec],.week-dot,.row-actions")) return;
         openSlide(h);
       });
       row.querySelector('[data-action="edit"]').addEventListener("click", ()=>openHabitModal(h));
@@ -3411,7 +3441,7 @@
         dot.addEventListener("click", (e)=>{
           const key = dot.dataset.date;
           const was = !!h.logs[key];
-          h.logs[key] = !was; save(); renderHabits();
+          h.logs[key] = !was; if(h.frac) delete h.frac[key]; if(h.lvl) delete h.lvl[key]; save(); renderHabits();
           if(was) askCause(h, key, e);
         });
       });
@@ -3610,7 +3640,7 @@
       if(!isFuture){
         el.addEventListener("click", (e)=>{
           const was = !!habit.logs[key];
-          habit.logs[key] = !was; save(); renderCalendar(); renderHabits();
+          habit.logs[key] = !was; if(habit.frac) delete habit.frac[key]; if(habit.lvl) delete habit.lvl[key]; save(); renderCalendar(); renderHabits();
           if(was) askCause(habit, key, e);
         });
       }
@@ -4138,7 +4168,7 @@
     const dayOff = isDayDisabled(dateKey);
     const trackedHabits = dayOff ? [] : state.habits.filter(h=>!isRest(h,dateKey));
     const habitsTotal = trackedHabits.length;
-    const habitsDone = trackedHabits.filter(h=>h.logs[dateKey]).length;
+    const habitsDone = Math.round(trackedHabits.reduce((a,h)=>a+hv(h,dateKey),0)*100)/100;
 
     // tareas: victorias del día + (histórico) tareas Eisenhower que ya existían
     const eisen = state.eisenhower[dateKey] || {q1:[],q2:[],q3:[],q4:[]};
@@ -4223,31 +4253,47 @@
   const rpgReq = L => Math.round(200*Math.pow(L,1.65));
   function rpgLevel(xp){ let L=1, rem=xp; while(rem>=rpgReq(L)){ rem -= rpgReq(L); L++; } return {L, rem, need:rpgReq(L)}; }
   function rpgRank(L){ return L>=25?"Élite":L>=17?"Disciplinado":L>=10?"Constante":L>=5?"Operativo":"Iniciado"; }
+  const rpgMult = L => L>=25?1.35 : L>=17?1.25 : L>=10?1.15 : L>=5?1.1 : 1;
   function rpgCompute(){
-    const xp = {fis:0,int:0,esp:0,fin:0,ord:0}, src = {};
-    const add = (a,n,why)=>{ xp[a]+=n; src[why] = (src[why]||0)+n; };
+    const base = {fis:0,int:0,esp:0,fin:0,ord:0}, elig = {fis:0,int:0,esp:0,fin:0,ord:0};
+    const add = (a,n,hi)=>{ base[a]+=n; if(hi) elig[a]+=n; };
     (state.habits||[]).forEach(h=>{
-      const n = Object.keys(h.logs||{}).filter(k=>h.logs[k]).length, nm = h.name||"";
-      if(/ejercic|hidrat|descans|duch/i.test(nm)) add("fis", n*15, nm);
-      else if(/estudi|lectur/i.test(nm)) add("int", n*20, nm);
-      else if(/meditaci|abstin|m[oó]vil|cuaderno/i.test(nm)) add("esp", n*15, nm);
-      else if(/^orden/i.test(nm)) add("ord", n*15, nm);
+      const ks = Object.keys(h.logs||{}).filter(k=>h.logs[k]), nm = h.name||"";
+      if(/ejercic|hidrat|descans|duch/i.test(nm)) add("fis", ks.length*15);
+      else if(/estudi/i.test(nm)) add("int", ks.length*20);
+      else if(/lectur/i.test(nm)) ks.forEach(k=>{ const v = h.lvl ? h.lvl[k] : undefined; if(v===1) add("int",8); else if(v===3) add("int",35,true); else add("int",20); });
+      else if(/meditaci|abstin|m[oó]vil|cuaderno/i.test(nm)) add("esp", ks.length*15);
+      else if(/^orden/i.test(nm)){ ks.forEach(k=>{ if(!h.frac || h.frac[k]===undefined) add("ord",15); });
+        Object.keys(h.frac||{}).forEach(k=>{ if(h.frac[k]>=0.999) add("ord",15); }); }   // bono +15 por cierre completo del día
     });
     let rocks = 0; Object.keys(state.bigRocks||{}).forEach(k=>(state.bigRocks[k]||[]).forEach(r=>{ if(r && r.done && String(r.text||"").trim()) rocks++; }));
-    add("ord", rocks*15, "Big Rocks");
+    add("ord", rocks*15);
     let mis = 0; Object.keys(state.hogarMis||{}).forEach(k=>{ if(state.hogarMis[k] && state.hogarMis[k].done) mis++; });
-    add("ord", mis*15, "Misión Hogar");
-    add("ord", Object.keys((state.maint&&state.maint.done)||{}).length*15, "Mantenimiento");
+    add("ord", mis*15);
+    Object.keys((state.maint&&state.maint.done)||{}).forEach(k=>{ const id = k.split("|")[0]; add("ord", MXP[id]||15, !!MDEEP[id]); });
+    // días de alto cumplimiento (≥85% de hábitos): +20 XP
+    try{
+      let first = null; (state.habits||[]).forEach(h=>Object.keys(h.logs||{}).forEach(k=>{ if(h.logs[k] && (first===null||k<first)) first = k; }));
+      if(first){ const end = todayKey(new Date()), d = new Date(first+"T00:00:00");
+        for(let i=0;i<1500;i++){ const k = todayKey(d); if(k>end) break; const p = computeDayProductivity(k); if(p.habitsTotal && p.habitsDone/p.habitsTotal>=0.85) add("ord",20,true); d.setDate(d.getDate()+1); } }
+    }catch(e){}
     try{
       const tx = fin.tx||[], mine = tx.filter(t=>t.space!=="hogar");
-      add("fin", mine.filter(t=>t.fixedId||t.src==="fijo").length*50 + tx.filter(t=>t.space==="hogar" && (t.fixedId||t.src==="fijo")).length*50, "Fijos confirmados");
-      add("fin", mine.filter(t=>t.type==="ahorro").length*50, "Ahorros");
+      add("fin", tx.filter(t=>t.fixedId||t.src==="fijo").length*50);
+      add("fin", mine.filter(t=>t.type==="ahorro").length*50);
       const vd = new Set(mine.filter(t=>t.type==="gasto" && finIsSalary(t) && !finIsFixedTx(t)).map(t=>t.date));
-      const ds = mine.map(t=>t.date).filter(Boolean).sort(); 
-      if(ds.length){ const end = todayKey(new Date()); let n=0; const d = new Date(ds[0]+"T00:00:00"); for(let i=0;i<800;i++){ const k = todayKey(d); if(k>=end) break; if(!vd.has(k)) n++; d.setDate(d.getDate()+1); } add("fin", n*15, "Días sin gasto hormiga"); }
+      const ds = mine.map(t=>t.date).filter(Boolean).sort();
+      if(ds.length){ const end = todayKey(new Date()); let n=0; const d = new Date(ds[0]+"T00:00:00"); for(let i=0;i<800;i++){ const k = todayKey(d); if(k>=end) break; if(!vd.has(k)) n++; d.setDate(d.getDate()+1); } add("fin", n*15); }
     }catch(e){}
-    const tot = Object.values(xp).reduce((a,b)=>a+b,0);
-    return {xp, tot, lv:rpgLevel(tot), at:RPG_ATTRS.map(a=>Object.assign({}, a, {xp:xp[a.id]}, rpgLevel(xp[a.id])))};
+    // multiplicador del rango actual: solo sobre acciones de alta intensidad
+    const sum = o => Object.values(o).reduce((a,b)=>a+b,0);
+    let m = 1, xp = Object.assign({}, base);
+    for(let i=0;i<3;i++){
+      xp = {}; Object.keys(base).forEach(k=>{ xp[k] = Math.round(base[k] + elig[k]*(m-1)); });
+      const nm = rpgMult(rpgLevel(sum(xp)).L); if(nm===m) break; m = nm;
+    }
+    const tot = sum(xp), bonus = tot - sum(base);
+    return {xp, tot, m, bonus, lv:rpgLevel(tot), at:RPG_ATTRS.map(a=>Object.assign({}, a, {xp:xp[a.id]}, rpgLevel(xp[a.id])))};
   }
   let rpgT = null;
   function rpgBadge(){ try{ const r = rpgCompute(), b = document.getElementById("nvlBadge"); if(b){ b.textContent = "NVL "+r.lv.L; b.title = rpgRank(r.lv.L)+" · "+r.tot.toLocaleString("en-US")+" XP"; } }catch(e){} }
@@ -4257,7 +4303,7 @@
     const r = rpgCompute(); rpgBadge();
     box.innerHTML = `<div class="rpg"><div class="rpg-h"><span class="rpg-lv">NVL ${r.lv.L}</span><span class="rpg-rank"><b>${rpgRank(r.lv.L)}</b><br>${r.lv.rem.toLocaleString("en-US")} / ${r.lv.need.toLocaleString("en-US")} XP al siguiente nivel</span>
       <span class="rpg-tot">${r.tot.toLocaleString("en-US")} XP acumulados<br>Iniciado 1–4 · Operativo 5–9 · Constante 10–16 · Disciplinado 17–24 · Élite 25+</span></div>
-      <div class="rpg-grid">${r.at.map(a=>`<div class="rpg-at" title="${escAttr(a.d)}"><div class="t"><span>${a.ic} ${a.n}</span><b>${a.L}</b></div><div class="rpg-bar"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><small>${a.rem.toLocaleString("en-US")}/${a.need.toLocaleString("en-US")} XP · ${rpgRank(a.L)}</small></div>`).join("")}</div></div>`;
+      <div class="rpg-grid">${r.at.map(a=>`<div class="rpg-at" title="${escAttr(a.d)}"><div class="t"><span>${a.ic} ${a.n}</span><b>${a.L}</b></div><div class="rpg-bar"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><small>${a.rem.toLocaleString("en-US")}/${a.need.toLocaleString("en-US")} XP · ${rpgRank(a.L)}</small></div>`).join("")}</div><div class="rpg-mult">Multiplicador de rango <b>×${r.m.toFixed(2).replace(/0$/,"")}</b> solo en acciones intensas (Lectura 15+ págs, limpieza profunda ⭐, días ≥85% de hábitos)${r.bonus>0?` · +${r.bonus.toLocaleString("en-US")} XP por multiplicador`:""}. Las micro-tareas conservan su XP fijo.</div></div>`;
   }
   document.addEventListener("click", e=>{ if(e.target.closest("#nvlBadge")){ const t = document.querySelector('.tab-btn[data-view="habitos"]'); if(t) t.click(); const b = document.getElementById("rpgBox"); if(b) b.scrollIntoView({behavior:"smooth",block:"start"}); } });
 
@@ -4267,6 +4313,8 @@
     i:[{id:"i1",t:"Barrer/trapear zonas de tránsito"},{id:"i2",t:"Repaso rápido de baño (lavamanos/inodoro)"},{id:"i3",t:"Ciclo de lavandería (poner/colgar o descolgar/doblar)"}],
     w:[{id:"w1",dow:1,t:"Lunes · Cocina a fondo"},{id:"w2",dow:2,t:"Martes · Lavandería ropa + tender"},{id:"w3",dow:3,t:"Miércoles · Pisos completos + doblar ropa"},{id:"w4",dow:4,t:"Jueves · Lavandería sábanas/toallas"},{id:"w5",dow:5,t:"Viernes · Baño a fondo + basura general + doblar sábanas"},{id:"w6",dow:6,t:"Sábado AM · Mercado y reposición"}],
     q:[{id:"q1",t:"Limpiar interior de refrigeradora y alacena"},{id:"q2",t:"Vidrios y ventanas"},{id:"q3",t:"Desinfectar tachos y lavar alfombras/zapatillas"}]};
+  const MXP = {d1:8,d2:15,d3:8,i1:15,i2:15,i3:15,w1:30,w2:15,w3:30,w4:15,w5:30,w6:15,q1:30,q2:30,q3:30};
+  const MDEEP = {w1:1,w3:1,w5:1,q1:1,q2:1,q3:1};
   const MAINT_TABS = [["d","Diario"],["i","Interdiario"],["w","Semanal"],["q","Quincenal"]];
   let maintTab = "d";
   function mDone(){ if(!state.maint) state.maint = {done:{}}; if(!state.maint.done) state.maint.done = {}; return state.maint.done; }
@@ -4276,6 +4324,28 @@
     if(cad==="w"){ const k = it.id+"|"+getWeekKey(new Date(now)); return D[k] ? k : null; }
     const win = cad==="i" ? 48*3600e3 : 14*86400e3;
     return Object.keys(D).find(k=>k.indexOf(it.id+"|")===0 && now-D[k]<win) || null;
+  }
+  function maintSched(key){
+    const D = mDone(), now = Date.now(), today = todayKey(new Date(now)), dd = new Date(key+"T00:00:00"), dow = dd.getDay();
+    const doneOn = id => Object.keys(D).some(k=>k.indexOf(id+"|")===0 && todayKey(new Date(D[k]))===key);
+    let tot = 0, dn = 0;
+    MAINT.d.forEach(it=>{ tot++; if(D[it.id+"|"+key]) dn++; });
+    MAINT.i.forEach(it=>{ const d = doneOn(it.id); if(d || (key===today && !mActiveKey("i", it, now))){ tot++; if(d) dn++; } });
+    MAINT.w.forEach(it=>{ const d = doneOn(it.id) || (it.dow===dow && !!D[it.id+"|"+getWeekKey(dd)]); if(it.dow===dow || d){ tot++; if(d) dn++; } });
+    MAINT.q.forEach(it=>{ if(doneOn(it.id)){ tot++; dn++; } });
+    return {done:dn, total:tot};
+  }
+  function ordenSync(){
+    const h = state.habits.find(x=>/^orden/i.test(x.name||"")); if(!h) return false;
+    const today = todayKey(new Date()); if(!state.maintStart) state.maintStart = today;
+    const D = mDone(), keys = new Set([today]); Object.keys(D).forEach(k=>keys.add(todayKey(new Date(D[k]))));
+    let ch = false; if(!h.frac) h.frac = {};
+    keys.forEach(k=>{
+      if(k<state.maintStart || isDayDisabled(k)) return;
+      const ms = maintSched(k), f = ms.total ? Math.round(ms.done/ms.total*10000)/10000 : 0, on = f>=0.5;
+      if(h.frac[k]!==f || !!h.logs[k]!==on){ h.frac[k] = f; if(on) h.logs[k] = true; else delete h.logs[k]; ch = true; }
+    });
+    return ch;
   }
   function maintDailyAllDone(key){ const D = mDone(); return MAINT.d.every(it=>D[it.id+"|"+key]); }
   function renderMaint(){
@@ -4287,11 +4357,11 @@
       const k = mActiveKey(maintTab, it, now), on = !!k;
       let note = "";
       if(on && (maintTab==="i"||maintTab==="q")){ const left = (maintTab==="i"?48*3600e3:14*86400e3) - (now-D[k]); note = left>=86400e3 ? "reinicia en "+Math.ceil(left/86400e3)+" d" : "reinicia en "+Math.max(1,Math.ceil(left/3600e3))+" h"; }
-      return `<div class="mt-row ${on?"on":""} ${it.dow===dow?"today":""}" data-mid="${it.id}"><span class="mt-ck">${on?"✓":""}</span><span class="mt-t">${escHtml(it.t)}</span><span class="mt-n">${it.dow===dow&&!on?"hoy":note}</span></div>`;
+      return `<div class="mt-row ${on?"on":""} ${it.dow===dow?"today":""}" data-mid="${it.id}"><span class="mt-ck">${on?"✓":""}</span><span class="mt-t">${escHtml(it.t)}</span><span class="mt-n">${it.dow===dow&&!on?"hoy":note}</span><span class="mt-xp ${MDEEP[it.id]?"deep":""}">+${MXP[it.id]}${MDEEP[it.id]?" ⭐":""}</span></div>`;
     }).join("");
     const sun = maintTab==="w" ? `<div class="mt-row" style="cursor:default;"><span class="mt-t">Domingo</span><span class="mt-gold">🌴 Domingo Libre Protegido</span></div>` : "";
     const all = MAINT[maintTab], dn = all.filter(it=>mActiveKey(maintTab,it,now)).length;
-    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🧹 Sistema de Mantenimiento del Hogar</b><span class="mt-n">${dn}/${all.length} · +15 XP Orden &amp; Ejecución por check</span></div>${tabs}${items}${sun}<div class="mt-note">${lbl}</div></div>`;
+    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🧹 Sistema de Mantenimiento del Hogar</b><span class="mt-n">${dn}/${all.length} · Ligeras +8 · Medias +15 · Profundas ⭐ +30 XP</span></div>${tabs}${items}${sun}<div class="mt-note">${lbl}</div></div>`;
   }
   document.getElementById("maintCard").addEventListener("click", ev=>{
     const t = ev.target.closest("[data-mt]"); if(t){ maintTab = t.dataset.mt; renderMaint(); return; }
@@ -4299,7 +4369,8 @@
     const it = [].concat(MAINT.d,MAINT.i,MAINT.w,MAINT.q).find(x=>x.id===r.dataset.mid); if(!it) return;
     const cad = it.id[0], now = Date.now(), D = mDone(), k = mActiveKey(cad, it, now);
     if(k) delete D[k]; else D[it.id+"|"+(cad==="w"?getWeekKey(new Date(now)):todayKey(new Date(now)))] = now;
-    save(); renderMaint(); try{ renderHogarMis(); renderHabSync(); renderAgendaKPIs(); }catch(_){}
+    try{ ordenSync(); }catch(_){}
+    save(); renderMaint(); try{ renderHogarMis(); renderHabSync(); renderAgendaKPIs(); renderHabits(); }catch(_){}
   });
 
   function renderHogarMis(){
@@ -5538,7 +5609,7 @@
       <div class="so-head"><div><div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.03em;text-transform:capitalize;">${new Date(key+"T00:00:00").toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long"})}</div>
         <div style="margin-top:4px;color:${s?s.col:"var(--text-dim)"};font-weight:600;">${s?s.icon+" "+s.label:"📝 Nota anterior"}</div></div>
         <button class="fin-mini" id="jDrawerClose">✕</button></div>
-      <div class="aar-context"><span><b style="color:${pct===null?"var(--text-faint)":progressColor(pct)}">${pct===null?"—":pct+"%"}</b> hábitos (${p.habitsDone}/${p.habitsTotal})</span>
+      <div class="aar-context"><span><b style="color:${pct===null?"var(--text-faint)":progressColor(pct)}">${pct===null?"—":pct+"%"}</b> hábitos (${Math.round(p.habitsDone*10)/10}/${p.habitsTotal})</span>
         ${rocks.length?`<span class="sep">·</span><span><b>${rocks.filter(r=>r.done).length}/${rocks.length}</b> victorias</span>`:""}</div>
       ${((e.moodTags&&e.moodTags.length)||e.notebook)?`<div class="jd-sec"><div class="k">Check-in del día</div><div class="jtags">${(e.moodTags||[]).map(t=>jMood(t)?`<span class="jtag sel">${jMood(t).label}</span>`:"").join("")}${e.notebook?`<span class="jtag sel">📓 Escrito en cuaderno físico</span>`:""}</div></div>`:""}
       ${(e.leakTags&&e.leakTags.length)?`<div class="jd-sec"><div class="k">Fugas marcadas</div><div class="jtags">${e.leakTags.map(t=>`<span class="jtag sel">${escHtml(t)}</span>`).join("")}</div></div>`:""}
