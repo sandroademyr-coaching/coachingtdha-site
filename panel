@@ -1001,6 +1001,19 @@
   .fin-table .x{background:transparent;border:none;color:var(--text-faint);cursor:pointer;} .fin-table .x:hover{color:#f87171;}
   .fx-row{display:grid;grid-template-columns:1.4fr .8fr .9fr 1fr 60px 28px;gap:6px;margin-top:8px;} .fx-row input,.fx-row select{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px;font-size:13px;min-width:0;width:100%;font-family:inherit;}
   .fx-row .x{background:transparent;border:none;color:var(--text-faint);cursor:pointer;}
+  .fx-row{grid-template-columns:1.4fr .8fr .9fr 1fr 1.15fr 28px;align-items:start;}
+  .fx-row .fc{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .fx-row .fc small{font-size:10.5px;color:var(--text-faint);line-height:1.2;}
+  .fx-row .fc em{font-style:normal;font-size:10px;color:var(--text-faint);line-height:1.25;}
+  .fx-row.nt{grid-template-columns:1.5fr .9fr 1.2fr 1.15fr 28px;}
+  @media(max-width:920px){.fx-row,.fx-row.nt{grid-template-columns:1fr 1fr;}}
+  .fx-badge{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap;}
+  .fx-badge.pend{background:rgba(245,158,11,.14);color:#f5b042;border:1px solid rgba(245,158,11,.4);}
+  .fx-badge.ok{background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.4);}
+  .fin-fx.paid .n,.fin-fx.paid .a{opacity:.7;text-decoration:none;}
+  .fin-fx .fx-st{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+  .fin-fx .fx-undo{background:transparent;border:none;color:var(--text-faint);font-size:11px;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0;}
+  .fin-fx .fx-undo:hover{color:var(--text);}
   @media(max-width:920px){.fin-quick{grid-template-columns:1fr 1fr !important;} .fin-kpis{grid-template-columns:repeat(2,1fr) !important;} .fq-pill.fx{margin-left:0;} .fx-row{grid-template-columns:1fr 1fr;}}
   @media(max-width:920px){.jpills{grid-template-columns:repeat(2,1fr);}}
 
@@ -6168,29 +6181,47 @@
       });
   }
   document.addEventListener("change", e=>{ const i = e.target && e.target.closest && e.target.closest("[data-ess]"); if(i) i.parentElement.classList.toggle("sel", i.checked); });
-  function finFixedModal(){
-    const c = fin.cfg;
-    const catSel = v => `<select data-f="cat">${c.cats.map(k=>`<option ${k===v?"selected":""}>${escHtml(k)}</option>`).join("")}</select>`;
-    const rowHtml = f => `<div class="fx-row" data-id="${f.id||""}"><input type="text" data-f="name" placeholder="Nombre" value="${escAttr(f.name||"")}"><input type="number" data-f="amount" min="0" step="0.01" placeholder="S/" value="${f.amount||""}"><select data-f="type"><option value="gasto" ${(f.type||"gasto")==="gasto"?"selected":""}>Gasto</option><option value="ahorro" ${f.type==="ahorro"?"selected":""}>Ahorro</option><option value="inversion" ${f.type==="inversion"?"selected":""}>Inversión</option></select>${catSel(f.cat)}<input type="number" data-f="day" min="1" max="31" placeholder="Día" value="${f.day||""}"><button type="button" class="x" data-rm>✕</button></div>`;
-    const sugg = [["Alquiler","Vivienda"],["Luz y agua","Servicios"],["Internet","Servicios"],["Celular","Servicios"],["Suscripciones","Servicios"],["Aporte ahorro","Ahorro","ahorro"],["Aporte inversión","Inversión","inversion"]];
-    const ov = finModal("Plantilla de gastos fijos", `<div style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Se muestran cada mes listos para confirmar con un clic. Toca una sugerencia para añadirla.</div>
+  function finFixedModal(scope){
+    const H = scope==="hogar", c = fin.cfg;
+    const cats = H ? HC_CATS : c.cats;
+    const list = H ? (c.hogarFixed||[]) : (c.fixed||[]);
+    const catSel = v => `<select data-f="cat">${cats.map(k=>`<option ${k===v?"selected":""}>${escHtml(k)}</option>`).join("")}</select>`;
+    const fc = (lbl, inner, help) => `<label class="fc"><small>${lbl}</small>${inner}${help?`<em>${help}</em>`:""}</label>`;
+    const rowHtml = f => `<div class="fx-row ${H?"nt":""}" data-id="${f.id||""}">${fc("Nombre",`<input type="text" data-f="name" placeholder="Nombre" value="${escAttr(f.name||"")}">`)}${fc("Monto (S/)",`<input type="number" data-f="amount" min="0" step="0.01" placeholder="S/" value="${f.amount||""}">`)}${H?"":fc("Tipo",`<select data-f="type"><option value="gasto" ${(f.type||"gasto")==="gasto"?"selected":""}>Gasto</option><option value="ahorro" ${f.type==="ahorro"?"selected":""}>Ahorro</option><option value="inversion" ${f.type==="inversion"?"selected":""}>Inversión</option></select>`)}${fc("Categoría",catSel(f.cat))}${fc("Día de vencimiento (1–31)",`<input type="number" data-f="day" min="1" max="31" placeholder="Ej. 4" value="${f.day||""}" title="Día del mes en que se repite este recibo">`,"Día del mes en que se repite este recibo")}<button type="button" class="x" data-rm title="Quitar">✕</button></div>`;
+    const sugg = H ? [["Alquiler","Alquiler"],["Luz","Servicios"],["Agua","Servicios"],["Internet","Servicios"],["Gas","Servicios"],["Limpieza","Limpieza / Hogar"],["Mascota","Mascota"]]
+      : [["Alquiler","Vivienda"],["Luz y agua","Servicios"],["Internet","Servicios"],["Celular","Servicios"],["Suscripciones","Servicios"],["Aporte ahorro","Ahorro","ahorro"],["Aporte inversión","Inversión","inversion"]];
+    const ov = finModal(H?"Plantilla de gastos fijos del hogar":"Plantilla de gastos fijos", `<div style="font-size:12px;color:var(--text-dim);margin-bottom:10px;">Se muestran cada mes como <b>Pendiente</b> y solo cuentan cuando los confirmas como pagados. Toca una sugerencia para añadirla.</div>
       <div class="jtags" id="fxSugg">${sugg.map((x,i)=>`<button type="button" class="jchip" data-s="${i}">+ ${x[0]}</button>`).join("")}</div>
-      <div id="fxRows">${(c.fixed||[]).map(rowHtml).join("")}</div>
+      <div id="fxRows">${list.map(rowHtml).join("")}</div>
       <button type="button" class="btn secondary small" id="fxAdd" style="margin-top:8px;">+ Añadir fila</button>`,
       ov=>{
         const out = [];
         ov.querySelectorAll(".fx-row").forEach(r=>{
-          const g = k => r.querySelector('[data-f="'+k+'"]').value;
+          const g = k => { const el = r.querySelector('[data-f="'+k+'"]'); return el ? el.value : ""; };
           const name = g("name").trim(), amount = finNum(g("amount")); if(!name || !amount) return;
-          const type = g("type");
-          out.push({id:r.dataset.id||("x"+uid()), name, amount, type, cat: type==="gasto"?g("cat"):(type==="ahorro"?"Ahorro":"Inversión"), day:Math.min(31,Math.max(1,parseInt(g("day"))||1))});
+          const type = H ? "gasto" : g("type");
+          out.push({id:r.dataset.id||((H?"hx":"x")+uid()), name, amount, type, cat: type==="gasto"?g("cat"):(type==="ahorro"?"Ahorro":"Inversión"), day:Math.min(31,Math.max(1,parseInt(g("day"))||1))});
         });
-        c.fixed = out; finCfgChanged(); renderFin(); toast("Plantilla guardada");
+        if(H) c.hogarFixed = out; else c.fixed = out;
+        finCfgChanged(); renderFin(); toast("Plantilla guardada");
       });
     const rows = ov.querySelector("#fxRows");
     ov.querySelector("#fxAdd").onclick = ()=>{ rows.insertAdjacentHTML("beforeend", rowHtml({})); };
     ov.querySelector("#fxSugg").onclick = e=>{ const b = e.target.closest("[data-s]"); if(!b) return; const x = sugg[b.dataset.s]; rows.insertAdjacentHTML("beforeend", rowHtml({name:x[0], cat:x[1], type:x[2]||"gasto"})); };
     ov.addEventListener("click", e=>{ if(e.target.hasAttribute("data-rm")) e.target.closest(".fx-row").remove(); });
+  }
+  /* ítem de la plantilla: estado claro (Pendiente / Pagado) */
+  function fxItemHtml(f, paid, H){
+    const gasto = H || (f.type||"gasto")==="gasto";
+    const sub = gasto ? escHtml(f.cat||"Otros") : FIN_TYPES[f.type];
+    return `<div class="fin-fx ${paid?"paid":""}"><div class="n">${escHtml(f.name)}<small>${sub}</small></div><div class="a mono">${finMoney(f.amount)}</div>
+      <div class="fx-st">${paid ? `<span class="fx-badge ok">✅ Pagado</span><button class="fx-undo" data-act="fixed-undo" data-id="${f.id}" ${H?'data-scope="hogar"':""}>Deshacer</button>` : `<span class="fx-badge pend">⏳ Pendiente · Día ${f.day||1}</span><button class="fin-mini gold" data-act="fixed-pay" data-id="${f.id}" ${H?'data-scope="hogar"':""}>✓ Confirmar pago</button>`}</div></div>`;
+  }
+  function finConfirmFixedHogar(f){
+    const [y,mo] = finMonth.split("-").map(Number), N = new Date(y,mo,0).getDate();
+    const date = finMonth === todayKey().slice(0,7) ? todayKey() : finMonth+"-"+String(Math.min(N, f.day||1)).padStart(2,"0");
+    const t = {id:"h"+Date.now().toString(36)+uid(), date, amount:Number(f.amount)||0, type:"gasto", cat:f.cat||"Mantenimiento / Otros", desc:f.name, payer:hcMeName(), space:"hogar", src:"fijo", fixedId:f.id, hfund:"comun", createdAt:Date.now(), pending:true};
+    fin.tx.push(t); finPushTx(t); hcPush(t); return t;
   }
   function finGoalModal(id){
     const g = fin.goals.find(x=>x.id===id) || {name:"", target:"", deadline:""};
@@ -6245,6 +6276,7 @@
           if(typeof d.cfg.hogarPartner==="string") c.hogarPartner = d.cfg.hogarPartner;
           if(d.cfg.hogarBudgets && typeof d.cfg.hogarBudgets==="object") c.hogarBudgets = Object.assign({}, d.cfg.hogarBudgets);
           if(typeof d.cfg.hogarAdj==="number") c.hogarAdj = d.cfg.hogarAdj;
+          if(Array.isArray(d.cfg.hogarFixed)) c.hogarFixed = d.cfg.hogarFixed.map(f=>Object.assign({}, f));
           if(Array.isArray(d.cfg.fixed)){ c.fixed = d.cfg.fixed.map(f=>Object.assign({}, f)); cfgMsg += " Gastos fijos: "+c.fixed.length+"."; }
           finCfgChanged(); try{ finFillQuick(); finPillsUi(); }catch(e){}
         }
@@ -6522,6 +6554,9 @@
     const nowM = todayKey().slice(0,7), isCur = finMonth===nowM, todayD = parseInt(todayKey().slice(8,10));
     const daysEl = isCur ? todayD : (finMonth<nowM ? N : 0);
     const sm = n => "S/ "+(Math.abs(n-Math.round(n))<0.005 ? Math.round(n).toLocaleString("en-US") : n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}));
+    const hFixed = c.hogarFixed||[], hRows = hFixed.map(f=>({f, paid:finFixedPaid(f, finMonth)})), hPend = hRows.filter(r=>!r.paid).reduce((a,r)=>a+(Number(r.f.amount)||0),0);
+    const hFixedHtml = hFixed.length ? hRows.map(r=>fxItemHtml(r.f, !!r.paid, true)).join("") : `<div class="fin-empty" style="padding:4px 0;">Crea la plantilla de gastos fijos del hogar (alquiler, luz, agua, internet…) y cada mes solo los confirmas con un clic.</div>`;
+    const hFixLine = hPend>0 ? `<br>Fijos por pagar: <b>${finMoney(hPend)}</b> · Libre tras fijos: <b>${finMoney(D.saldo-hPend)}</b>` : (hFixed.length ? `<br>Todos los fijos del mes pagados` : "");
     // tiles
     const tiles = HC_CATS.map(k=>{
       const v = D.byCat[k]||0, cap = Number(hb[k])||0;
@@ -6569,11 +6604,12 @@
       <div class="fin-kpis" style="margin-top:14px;">
         <div class="kpi-card"><div class="label">Fondo ingresado · mes</div><div class="value">${finMoney(D.fundM)}</div><div class="sub">${escHtml(meN)} ${finMoney(mn.me.ap)} · ${escHtml(paN)} ${finMoney(mn.p.ap)}</div></div>
         <div class="kpi-card"><div class="label">Gastado en la casa · mes</div><div class="value">${finMoney(D.spentM)}</div><div class="sub">Del fondo ${finMoney(D.spentComunM)} · de bolsillo ${finMoney(D.spentM-D.spentComunM)}</div></div>
-        <div class="kpi-card"><div class="label">Saldo común acumulado</div><div class="value" style="color:${D.saldo<0?"#f87171":"#EAB308"} !important;">${finMoney(D.saldo)}</div><div class="sub">Aportado − gastado del fondo${D.adj?` · ajuste ${finMoney(D.adj)}`:""}</div></div>
+        <div class="kpi-card"><div class="label">Saldo común acumulado</div><div class="value" style="color:${D.saldo<0?"#f87171":"#EAB308"} !important;">${finMoney(D.saldo)}</div><div class="sub">Aportado − gastado del fondo${D.adj?` · ajuste ${finMoney(D.adj)}`:""}${hFixLine}</div></div>
         <div class="kpi-card"><div class="label">Presupuesto del hogar</div>${capTot>0 ? `<div class="value">${finMoney(capTot-D.spentM)}</div><div class="sub">${D.spentM>capTot?"<b class=\"bd\">excedido</b> · ":""}tope ${finMoney(capTot)} · ${Math.round(D.spentM/capTot*100)}% usado</div>` : `<div class="value dim">—</div><div class="sub">Asigna topes por categoría</div>`}</div>
       </div>
       ${deck}
       <div class="fin-sec" style="margin-top:14px;"><div class="fin-sec-h"><h3>Categorías del Hogar</h3><span class="fin-asg"><span class="a">Asignado: <b>${finMoney(capTot)}</b></span><i class="sep"></i><span class="a">Gastado: <b>${finMoney(D.spentM)}</b></span></span><span style="font-size:11px;color:var(--text-faint)">Clic en una card para filtrar · ✎ para fijar su tope</span></div><div class="fin-cats">${tiles}</div></div>
+      <div class="fin-card" style="margin-top:14px;"><div class="fin-card-h"><b>Gastos fijos del hogar</b><span><button class="fin-mini" data-act="fixed-edit" data-scope="hogar">✎ Plantilla</button></span></div>${hFixedHtml}</div>
       <div class="fin-card" style="margin-top:14px;"><div class="fin-card-h"><b>Balance de Aportes del Mes</b><span><button class="fin-mini" data-act="hg-adjust">⚖ Ajustar saldo acumulado</button></span></div>
         ${["me","p"].map(w=>`<div class="hb-row"><div class="hb-n"><b>${escHtml(hcWhoName(w))}</b><small>aportó ${finMoney(mn[w].ap)} · ejecutó ${finMoney(mn[w].ej)}</small></div><div class="mono" style="font-size:13px;color:${mn[w].ap-mn[w].ej>=0?"#34d399":"#f87171"};">${mn[w].ap-mn[w].ej>=0?"+":"−"}${finMoney(Math.abs(mn[w].ap-mn[w].ej))} <small style="color:var(--text-dim);font-family:inherit;">neto</small></div></div>`).join("")}
         <div class="fin-note" style="margin-top:6px;">${difAp===0?"Aportes parejos este mes.":`${escHtml(difAp>0?meN:paN)} aportó ${finMoney(Math.abs(difAp))} más al fondo este mes.`} Saldo común acumulado: <b>${finMoney(D.saldo)}</b>${D.adj?` (incluye ajuste de ${finMoney(D.adj)})`:""}.</div></div>
@@ -6679,10 +6715,10 @@
     const pendFixedGasto = fixedRows.filter(r=>!r.paid && (r.f.type||"gasto")==="gasto").reduce((a,r)=>a+(Number(r.f.amount)||0),0);
     // KPI 1 · disponible real
     const base = baseM;
-    const dispReal = base - exp - sav - inv - hog - pendFixed;
-    finAsg = {disp:dispReal, byCat:varByCat};
+    const dispReal = base - exp - sav - inv - hog;   // solo lo ya ejecutado: los fijos pendientes NO se restan hasta confirmarlos
+    finAsg = {disp:dispReal - pendFixed, byCat:varByCat};   // para repartir topes se sigue reservando lo que falta pagar de fijos
     const k1 = (base>0 || exp>0)
-      ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"} · ${pendFixed>0?"descuenta "+finMoney(pendFixed)+" de fijos pendientes":"sin fijos pendientes"}</div>`
+      ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"}${pendFixed>0?`<br>Fijos por pagar: <b>${finMoney(pendFixed)}</b> · Libre tras fijos: <b class="${dispReal-pendFixed<0?"bd":"gd"}">${finMoney(dispReal-pendFixed)}</b>`:(fixed.length?`<br>Todos los fijos del mes pagados`:"")}</div>`
       : `<div class="value dim">—</div><div class="sub">Registra ingresos o define tu presupuesto</div>`;
     // KPI 2 · burn rate
     const burn = daysEl>0 ? exp/daysEl : 0, cap = bud>0 ? bud/N : 0;
@@ -6743,7 +6779,7 @@
     const legend = entries.map((e,i)=>{ const lim = c.catBudgets[e.k], pct = lim>0 ? e.v/lim*100 : 0;
       return `<div class="fin-leg"><i style="background:${FIN_PAL[i%FIN_PAL.length]}"></i><span class="n">${escHtml(e.k)}</span><span class="v mono">${finMoney(e.v)}</span><span class="p mono">${Math.round(e.v/exp*100)}%</span>${lim>0?`<div class="lim" data-tip="${escAttr("Límite "+finMoney(lim)+"\n"+Math.round(pct)+"% usado")}"><i style="width:${Math.min(100,pct)}%;${pct>100.4?"background:#f87171":""}"></i></div>`:""}</div>`; }).join("");
     // fijos card
-    const fixedHtml = fixed.length ? fixedRows.map(({f,paid})=>`<div class="fin-fx ${paid?"paid":""}"><div class="n">${escHtml(f.name)}<small>${(f.type||"gasto")==="gasto"?escHtml(f.cat||"Otros"):FIN_TYPES[f.type]} · día ${f.day||1}</small></div><div class="a mono">${finMoney(f.amount)}</div>${paid?`<span class="ok">✓ Pagado</span>`:`<button class="fin-mini gold" data-act="fixed-pay" data-id="${f.id}">✓ Pagar</button>`}</div>`).join("")
+    const fixedHtml = fixed.length ? fixedRows.map(({f,paid})=>fxItemHtml(f, !!paid, false)).join("")
       : `<div class="fin-empty" style="padding:4px 0;">Crea tu plantilla de gastos fijos (alquiler, servicios, internet, suscripciones, aportes) y cada mes solo los confirmas con un clic.</div>`;
     // metas
     const goalsHtml = fin.goals.length ? fin.goals.map(g=>{
@@ -7001,7 +7037,16 @@
     }
     else if(act==="tx-edit"){ const tt = fin.tx.find(x=>x.id===id); if(tt && tt.space==="hogar") hogarTxEdit(id); else finTxEdit(id); }
     else if(act==="goal-exec"){ const g = fin.goals.find(x=>x.id===id); if(g){ g.executed = !g.executed; finCfgChanged(); renderFin(); toast(g.executed?"Meta marcada como ejecutada: su ahorro sigue en tu histórico":"Meta reactivada"); } }
-    else if(act==="fixed-edit") finFixedModal();
+    else if(act==="fixed-edit") finFixedModal(b.dataset.scope);
+    else if(act==="fixed-undo"){
+      const H = b.dataset.scope==="hogar", f = (H?(fin.cfg.hogarFixed||[]):(fin.cfg.fixed||[])).find(x=>x.id===id); if(!f) return;
+      const t = finFixedPaid(f, finMonth); if(!t) return;
+      if(t.space==="hogar") hcRemove(t.id);
+      fin.tx = fin.tx.filter(x=>x.id!==t.id); finSaveLocal();
+      if(cloud.user && cloud.db) cloud.db.doc(`users/${cloud.user.uid}/fin_tx/${t.id}`).delete().catch(e=>console.error(e));
+      renderFin(); toast("Pago deshecho: "+f.name);
+    }
+    else if(act==="fixed-pay" && b.dataset.scope==="hogar"){ const f = (fin.cfg.hogarFixed||[]).find(x=>x.id===id); if(f && !finFixedPaid(f, finMonth)){ finConfirmFixedHogar(f); finSaveLocal(); renderFin(); toast("Pagado: "+f.name+" "+finMoney(f.amount)); } }
     else if(act==="fixed-pay"){ const f = (fin.cfg.fixed||[]).find(x=>x.id===id); if(f && !finFixedPaid(f, finMonth)){ finConfirmFixed(f); finSaveLocal(); renderFin(); toast("Pagado: "+f.name+" "+finMoney(f.amount)); } }
     else if(act==="fixed-all") finPayAllFixed();
     else if(act==="goal-new") finGoalModal();
