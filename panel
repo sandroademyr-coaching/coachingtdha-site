@@ -2386,7 +2386,7 @@
 
   // % de cumplimiento de un hábito en un rango de días (excluye días libres y días previos al inicio del hábito)
   // valor del hábito en un día: 1 = cumplido, fracción = parcial (Orden automático, Lectura 2–5 págs)
-  function hv(h,k){ const f = h.frac ? h.frac[k] : undefined; if(h.logs[k]) return (f!==undefined && f<1) ? f : 1; return f!==undefined ? f : 0; }
+  function hv(h,k){ if(h.logs[k] && h.lvl && h.lvl[k]) return 1; const f = h.frac ? h.frac[k] : undefined; if(h.logs[k]) return (f!==undefined && f<1) ? f : 1; return f!==undefined ? f : 0; }
   function rangeRate(habit, start, end){
     const hs = getHabitStart(habit);
     const from = start > hs ? start : hs;
@@ -3421,12 +3421,12 @@
         const done = !!h.logs[key];
         const off = isOffFor(h,key);
         const title = off ? `${d.toLocaleDateString('es-PE',{weekday:'short',day:'numeric'})} · ${isDayDisabled(key)?"día libre":"descanso"}` : d.toLocaleDateString('es-PE',{weekday:'short',day:'numeric'});
-        const lc = (done && /lectur/i.test(h.name)) ? ` style="--hcolor:${(h.lvl&&h.lvl[key]===1)?"#EAB308":"#10b981"}"` : "";
+        const lc = (done && /lectur/i.test(h.name)) ? ` style="--hcolor:${"#10b981"}"` : "";
         return `<div class="week-dot ${done?"done":""} ${isToday?"today":""} ${off?"off":""}" data-date="${key}" title="${title}"${lc}></div>`;
       }).join("");
 
       const isOrd = /^orden/i.test(h.name), isLec = /lectur/i.test(h.name);
-      let ext = "", chkCls = doneToday ? "done" : "";
+      let ext = "", chkStyle = "", chkCls = doneToday ? "done" : "";
       if(isOrd && state.maintStart){
         const ms = maintSched(tKey), pc = ms.total ? ms.done/ms.total : 0, miss = ms.tasks.filter(it=>!maintTaskDone(it,tKey)).map(it=>"• "+it.t);
         const tip = "Orden y limpieza · "+ms.done+"/"+ms.total+(miss.length ? "\nFaltan hoy:\n"+miss.join("\n") : "\n¡Todo completado! +15 XP de bono");
@@ -3434,11 +3434,11 @@
       }
       if(isLec){
         const cur = h.lvl ? h.lvl[tKey] : undefined;
-        ext = `<div class="lec-mini">${[["1","2–5p","g"],["2","10–14p","e"],["3","15+p","e"]].map(x=>`<button type="button" data-lec="${x[0]}" class="${String(cur)===x[0]?"on "+x[2]:""}">${x[1]}</button>`).join("")}</div>`;
-        if(doneToday) chkCls += cur===1 ? " lec-g" : " lec-e";
+        ext = `<div class="lec-mini">${[["1","2–5p","e"],["2","10–14p","e"],["3","15+p","e"]].map(x=>`<button type="button" data-lec="${x[0]}" class="${String(cur)===x[0]?"on "+x[2]:""}">${x[1]}</button>`).join("")}</div>`;
+        if(doneToday) chkStyle = ' style="--hcolor:#10b981"';
       }
       row.innerHTML = `
-        <div class="habit-check ${chkCls}" data-action="toggle-today">${doneToday?"✓":""}</div>
+        <div class="habit-check ${chkCls}"${chkStyle} data-action="toggle-today">${doneToday?"✓":""}</div>
         <div class="habit-name">
           <div class="n"><span class="emoji">${h.icon}</span>${h.name}${h.pillar?'<span class="pillar-mark" title="Hábito pilar">◆</span>':''}</div>
           <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>
@@ -3460,7 +3460,7 @@
       row.querySelectorAll("[data-lec]").forEach(b=>b.addEventListener("click", e=>{
         e.stopPropagation(); const v = b.dataset.lec; if(!h.lvl) h.lvl = {}; if(!h.frac) h.frac = {};
         if(String(h.lvl[tKey])===v){ delete h.lvl[tKey]; delete h.frac[tKey]; delete h.logs[tKey]; }
-        else { h.lvl[tKey] = Number(v); h.frac[tKey] = v==="1" ? 0.5 : 1; h.logs[tKey] = true; }
+        else { h.lvl[tKey] = Number(v); h.frac[tKey] = 1; h.logs[tKey] = true; }
         save(); renderHabits();
       }));
       row.addEventListener("click", (e)=>{
