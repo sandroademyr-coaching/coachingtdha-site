@@ -887,6 +887,29 @@
   .mt-n{font-size:11px;color:var(--text-faint);white-space:nowrap;}
   .mt-gold{display:inline-block;background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.5);color:#EAB308;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;}
   .mt-note{font-size:11px;color:var(--text-faint);margin-top:8px;}
+  /* --- Hábitos: filas uniformes de 56px, una sola línea --- */
+  .habit-row{height:56px;padding:0 14px;grid-template-columns:34px minmax(0,1.4fr) 138px auto auto auto auto;gap:14px;box-sizing:border-box;}
+  .habit-check{width:32px;height:32px;border-radius:9px;font-size:15px;}
+  .habit-name{min-width:0;}
+  .habit-name .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;display:block;}
+  .habit-name .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;}
+  .habit-ext{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0;}
+  .ring-wrap svg{width:32px;height:32px;}
+  .habit-check.done.lec-g{background:rgba(234,179,8,.14);border-color:#EAB308;color:#EAB308;}
+  .habit-check.done.lec-e{background:rgba(16,185,129,.14);border-color:#10b981;color:#10b981;}
+  .lec-mini{display:flex;gap:4px;}
+  .lec-mini button{background:#0A0B0E;border:1px solid rgba(255,255,255,0.1);color:var(--text-dim);border-radius:999px;font-size:10.5px;padding:3px 7px;cursor:pointer;font-family:'JetBrains Mono',monospace;white-space:nowrap;line-height:1.2;}
+  .lec-mini button.on.g{border-color:#EAB308;color:#EAB308;background:rgba(234,179,8,.12);}
+  .lec-mini button.on.e{border-color:#10b981;color:#10b981;background:rgba(16,185,129,.12);}
+  .ord-mini{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid;cursor:help;}
+  .ord-mini.run{color:var(--text-dim);border-color:rgba(255,255,255,.2);}
+  .ord-mini.par{color:#f5b042;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.12);}
+  .ord-mini.full{color:#10b981;border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.12);}
+  @media(max-width:920px){
+    .habit-row{height:auto;min-height:56px;padding:10px 12px;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:none;row-gap:8px;column-gap:10px;}
+    .habit-row>.habit-check{grid-row:1 / span 5;align-self:start;margin-top:2px;}
+    .habit-row>.week-dots,.habit-row>.ring-wrap,.habit-row>.streak-chip,.habit-row>.row-actions{grid-column:2 / -1;}
+  }
   .mt-xp{font-family:'JetBrains Mono',monospace;font-size:10.5px;border-radius:999px;padding:1px 7px;border:1px solid rgba(255,255,255,0.12);color:var(--text-dim);white-space:nowrap;}
   .mt-xp.deep{border-color:rgba(234,179,8,.5);color:#EAB308;background:rgba(234,179,8,.08);}
   .lec-pills{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
@@ -1422,7 +1445,6 @@
 
       <div id="modeBadge" class="mode-badge"></div>
       <div id="hogarCard"></div>
-      <div id="maintCard"></div>
 
       <div class="kpi-grid" id="agendaKpiGrid" style="margin-top:14px;"></div>
 
@@ -3399,21 +3421,29 @@
         const done = !!h.logs[key];
         const off = isOffFor(h,key);
         const title = off ? `${d.toLocaleDateString('es-PE',{weekday:'short',day:'numeric'})} · ${isDayDisabled(key)?"día libre":"descanso"}` : d.toLocaleDateString('es-PE',{weekday:'short',day:'numeric'});
-        return `<div class="week-dot ${done?"done":""} ${isToday?"today":""} ${off?"off":""}" data-date="${key}" title="${title}"></div>`;
+        const lc = (done && /lectur/i.test(h.name)) ? ` style="--hcolor:${(h.lvl&&h.lvl[key]===1)?"#EAB308":"#10b981"}"` : "";
+        return `<div class="week-dot ${done?"done":""} ${isToday?"today":""} ${off?"off":""}" data-date="${key}" title="${title}"${lc}></div>`;
       }).join("");
 
       const isOrd = /^orden/i.test(h.name), isLec = /lectur/i.test(h.name);
-      const fT = h.frac ? h.frac[tKey] : undefined, partialT = doneToday && fT!==undefined && fT<1;
-      let extra = "";
-      if(isOrd && state.maintStart){ const ms = maintSched(tKey), pc = ms.total ? ms.done/ms.total : 0, fr = ms.done+"/"+ms.total;
-        extra = pc>=0.999 ? `<span class="ord-badge full">✓ Completado ${fr} · +15 XP bono</span>` : pc>=0.5 ? `<span class="ord-badge par">Parcial (${fr}) · racha activa</span>` : `<span class="ord-badge run">En curso (${fr})</span>`; }
-      if(isLec){ const cur = h.lvl ? h.lvl[tKey] : undefined; extra = `<div class="lec-pills">${[["1","2–5 págs","+8"],["2","10–14 págs","+20"],["3","15+ págs","+35"]].map(x=>`<button type="button" data-lec="${x[0]}" class="${String(cur)===x[0]?"on":""}">${x[1]}<small>${x[2]}</small></button>`).join("")}</div>`; }
+      let ext = "", chkCls = doneToday ? "done" : "";
+      if(isOrd && state.maintStart){
+        const ms = maintSched(tKey), pc = ms.total ? ms.done/ms.total : 0, miss = ms.tasks.filter(it=>!maintTaskDone(it,tKey)).map(it=>"• "+it.t);
+        const tip = "Orden y limpieza · "+ms.done+"/"+ms.total+(miss.length ? "\nFaltan hoy:\n"+miss.join("\n") : "\n¡Todo completado! +15 XP de bono");
+        ext = `<span class="ord-mini ${pc>=0.999?"full":pc>=0.5?"par":"run"}" data-ordtip="1" data-tip="${escAttr(tip)}">${ms.done}/${ms.total}</span>`;
+      }
+      if(isLec){
+        const cur = h.lvl ? h.lvl[tKey] : undefined;
+        ext = `<div class="lec-mini">${[["1","2–5p","g"],["2","10–14p","e"],["3","15+p","e"]].map(x=>`<button type="button" data-lec="${x[0]}" class="${String(cur)===x[0]?"on "+x[2]:""}">${x[1]}</button>`).join("")}</div>`;
+        if(doneToday) chkCls += cur===1 ? " lec-g" : " lec-e";
+      }
       row.innerHTML = `
-        <div class="habit-check ${doneToday?"done":""}" data-action="toggle-today">${doneToday?(partialT?"½":"✓"):""}</div>
+        <div class="habit-check ${chkCls}" data-action="toggle-today">${doneToday?"✓":""}</div>
         <div class="habit-name">
           <div class="n"><span class="emoji">${h.icon}</span>${h.name}${h.pillar?'<span class="pillar-mark" title="Hábito pilar">◆</span>':''}</div>
-          <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>${extra}
+          <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>
         </div>
+        <div class="habit-ext">${ext}</div>
         <div class="week-dots">${dotsHtml}</div>
         <div class="ring-wrap">${ringSVG(pct, progressColor(pct))}<span class="ring-label">${pct}%</span></div>
         <div class="streak-chip">🔥 ${streak}d</div>
@@ -3426,6 +3456,7 @@
         if(isLec){ toast("Elige una intensidad: 2–5, 10–14 o 15+ págs"); return; }
         h.logs[tKey] = !h.logs[tKey]; save(); renderHabits();
       });
+      const ordB = row.querySelector("[data-ordtip]"); if(ordB) ordB.addEventListener("click", e=>{ e.stopPropagation(); toast(ordB.dataset.tip.replace(/\n/g," · ")); });
       row.querySelectorAll("[data-lec]").forEach(b=>b.addEventListener("click", e=>{
         e.stopPropagation(); const v = b.dataset.lec; if(!h.lvl) h.lvl = {}; if(!h.frac) h.frac = {};
         if(String(h.lvl[tKey])===v){ delete h.lvl[tKey]; delete h.frac[tKey]; delete h.logs[tKey]; }
@@ -3433,7 +3464,7 @@
         save(); renderHabits();
       }));
       row.addEventListener("click", (e)=>{
-        if(e.target.closest("[data-action],[data-lec],.week-dot,.row-actions")) return;
+        if(e.target.closest("[data-action],[data-lec],[data-ordtip],.week-dot,.row-actions")) return;
         openSlide(h);
       });
       row.querySelector('[data-action="edit"]').addEventListener("click", ()=>openHabitModal(h));
@@ -3802,7 +3833,7 @@
       while(lastFr < m.fr){ lastFr++; frHead(lastFr); }
       const el = document.createElement("div");
       if(m.kind==="hogar"){
-        const hm = hmGet(key,false)||{}, st = m.st, done = hogarStepOn(hm, st.id), hh = HOGAR_DAYS[hogarDow(key)];
+        const hm = hmGet(key,false)||{}, st = m.st, done = hStepDone(key), hh = HOGAR_DAYS[hogarDow(key)];
         el.className = "tl-item fixed" + (done?" respected":"");
         el.style.setProperty("--tcolor", done ? "#10b981" : "#EAB308");
         el.innerHTML = `<div class="tl-card"><div class="tl-range">${st.time}${st.end?"<br>"+st.end:""}</div><div class="tl-body"><span class="tl-title">${hh.ic} ${escHtml(st.l)}</span>
@@ -4226,20 +4257,17 @@
   }
   function hogarStepOn(e, id){ return !!(e && ((e.steps && e.steps[id]) || (e.done && !e.steps))); }
   function hogarSync(key, e){ const st = hogarSteps(key); e.done = st.length>0 && st.every(x=>hogarStepOn(e,x.id)); }
-  function hogarToggleStep(key, id){
-    const e = hmGet(key,true);
-    if(!e.steps){ e.steps = {}; if(e.done) (HOGAR_DAYS[hogarDow(key)].steps||[]).forEach(x=>{ e.steps[x.id] = true; }); }
-    e.steps[id] = !e.steps[id]; hogarSync(key, e);
-  }
+  function hogarToggleStep(key, id){ const v = maintTasks(key)[3]; if(v) maintToggle(v, key); }
   function hogarCounts(key){
     if(isDayDisabled(key) || !HOGAR_DAYS[hogarDow(key)]) return {has:false, done:false};
+    if(state.maintStart && key>=state.maintStart){ const m = maintSched(key); return {has:true, done:m.total>0 && m.done===m.total}; }
     const e = hmGet(key,false);
     const has = !!e || (state.hogarStart && key>=state.hogarStart);
     return {has:!!has, done:!!(e && e.done)};
   }
   function hogarWeek(key){
     const mon = getWeekStart(new Date(key+"T00:00:00")); let n = 0; const days = [];
-    for(let i=0;i<5;i++){ const d = new Date(mon); d.setDate(d.getDate()+i); const k = todayKey(d); const e = hmGet(k,false); const on = !!(e && e.done) || maintDailyAllDone(k); if(on) n++; days.push({k, on}); }
+    for(let i=0;i<5;i++){ const d = new Date(mon); d.setDate(d.getDate()+i); const k = todayKey(d); const e = hmGet(k,false); const on = (state.maintStart && k>=state.maintStart) ? maintDayComplete(k) : !!(e && e.done); if(on) n++; days.push({k, on}); }
     return {n, days, pct:Math.round(n/5*100)};
   }
   function hogarLabel(key){ const h = HOGAR_DAYS[hogarDow(key)]; return h ? h.t : ""; }
@@ -4325,16 +4353,18 @@
     const win = cad==="i" ? 48*3600e3 : 14*86400e3;
     return Object.keys(D).find(k=>k.indexOf(it.id+"|")===0 && now-D[k]<win) || null;
   }
-  function maintSched(key){
-    const D = mDone(), now = Date.now(), today = todayKey(new Date(now)), dd = new Date(key+"T00:00:00"), dow = dd.getDay();
-    const doneOn = id => Object.keys(D).some(k=>k.indexOf(id+"|")===0 && todayKey(new Date(D[k]))===key);
-    let tot = 0, dn = 0;
-    MAINT.d.forEach(it=>{ tot++; if(D[it.id+"|"+key]) dn++; });
-    MAINT.i.forEach(it=>{ const d = doneOn(it.id); if(d || (key===today && !mActiveKey("i", it, now))){ tot++; if(d) dn++; } });
-    MAINT.w.forEach(it=>{ const d = doneOn(it.id) || (it.dow===dow && !!D[it.id+"|"+getWeekKey(dd)]); if(it.dow===dow || d){ tot++; if(d) dn++; } });
-    MAINT.q.forEach(it=>{ if(doneOn(it.id)){ tot++; dn++; } });
-    return {done:dn, total:tot};
+  // tareas visibles del día: 3 fijas diarias + la tarea variable del calendario semanal (lun–sáb)
+  function maintTasks(key){ const dow = new Date(key+"T00:00:00").getDay(), v = MAINT.w.find(x=>x.dow===dow); return MAINT.d.concat(v?[v]:[]); }
+  function maintTaskDone(it, key){ const D = mDone(); return it.id[0]==="d" ? !!D[it.id+"|"+key] : !!D[it.id+"|"+getWeekKey(new Date(key+"T00:00:00"))]; }
+  function maintSched(key){ const ts = maintTasks(key), dn = ts.filter(it=>maintTaskDone(it,key)).length; return {done:dn, total:ts.length, tasks:ts}; }
+  function maintDayComplete(key){ if(!state.maintStart || key<state.maintStart) return false; const m = maintSched(key); return m.total>0 && m.done===m.total; }
+  function maintToggle(it, key){
+    const D = mDone(), stamp = it.id[0]==="w" ? getWeekKey(new Date(key+"T00:00:00")) : key, k = it.id+"|"+stamp;
+    if(D[k]) delete D[k]; else D[k] = key===todayKey(new Date()) ? Date.now() : new Date(key+"T12:00:00").getTime();
+    const e = hmGet(key,true), m = maintSched(key); e.done = m.total>0 && m.done===m.total;
+    ordenSync();
   }
+  function hStepDone(key){ const v = maintTasks(key)[3]; return v ? maintTaskDone(v,key) : false; }
   function ordenSync(){
     const h = state.habits.find(x=>/^orden/i.test(x.name||"")); if(!h) return false;
     const today = todayKey(new Date()); if(!state.maintStart) state.maintStart = today;
@@ -4347,66 +4377,33 @@
     });
     return ch;
   }
-  function maintDailyAllDone(key){ const D = mDone(); return MAINT.d.every(it=>D[it.id+"|"+key]); }
-  function renderMaint(){
-    const box = document.getElementById("maintCard"); if(!box) return;
-    const now = Date.now(), dow = new Date().getDay(), D = mDone();
-    const tabs = `<div class="mt-tabs">${MAINT_TABS.map(t=>`<button type="button" data-mt="${t[0]}" class="${maintTab===t[0]?"on":""}">${t[1]}</button>`).join("")}</div>`;
-    const lbl = {d:"Se reinicia cada día (24 h)", i:"Se reinicia 48 h después de marcarlo", w:"Lunes a sábado · el domingo queda libre", q:"Se reinicia 14 días después de marcarlo"}[maintTab];
-    const items = MAINT[maintTab].map(it=>{
-      const k = mActiveKey(maintTab, it, now), on = !!k;
-      let note = "";
-      if(on && (maintTab==="i"||maintTab==="q")){ const left = (maintTab==="i"?48*3600e3:14*86400e3) - (now-D[k]); note = left>=86400e3 ? "reinicia en "+Math.ceil(left/86400e3)+" d" : "reinicia en "+Math.max(1,Math.ceil(left/3600e3))+" h"; }
-      return `<div class="mt-row ${on?"on":""} ${it.dow===dow?"today":""}" data-mid="${it.id}"><span class="mt-ck">${on?"✓":""}</span><span class="mt-t">${escHtml(it.t)}</span><span class="mt-n">${it.dow===dow&&!on?"hoy":note}</span><span class="mt-xp ${MDEEP[it.id]?"deep":""}">+${MXP[it.id]}${MDEEP[it.id]?" ⭐":""}</span></div>`;
-    }).join("");
-    const sun = maintTab==="w" ? `<div class="mt-row" style="cursor:default;"><span class="mt-t">Domingo</span><span class="mt-gold">🌴 Domingo Libre Protegido</span></div>` : "";
-    const all = MAINT[maintTab], dn = all.filter(it=>mActiveKey(maintTab,it,now)).length;
-    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🧹 Sistema de Mantenimiento del Hogar</b><span class="mt-n">${dn}/${all.length} · Ligeras +8 · Medias +15 · Profundas ⭐ +30 XP</span></div>${tabs}${items}${sun}<div class="mt-note">${lbl}</div></div>`;
-  }
-  document.getElementById("maintCard").addEventListener("click", ev=>{
-    const t = ev.target.closest("[data-mt]"); if(t){ maintTab = t.dataset.mt; renderMaint(); return; }
-    const r = ev.target.closest("[data-mid]"); if(!r) return;
-    const it = [].concat(MAINT.d,MAINT.i,MAINT.w,MAINT.q).find(x=>x.id===r.dataset.mid); if(!it) return;
-    const cad = it.id[0], now = Date.now(), D = mDone(), k = mActiveKey(cad, it, now);
-    if(k) delete D[k]; else D[it.id+"|"+(cad==="w"?getWeekKey(new Date(now)):todayKey(new Date(now)))] = now;
-    try{ ordenSync(); }catch(_){}
-    save(); renderMaint(); try{ renderHogarMis(); renderHabSync(); renderAgendaKPIs(); renderHabits(); }catch(_){}
-  });
+  function maintDailyAllDone(key){ return maintDayComplete(key); }
+  function renderMaint(){}   // fusionado en la tarjeta única «Mantenimiento del Hogar · Hoy»
 
   function renderHogarMis(){
     const box = document.getElementById("hogarCard"); if(!box) return;
     if(!state.hogarStart){ state.hogarStart = todayKey(new Date()); try{ save(); }catch(_){} }
-    const key = todayKey(currentDate), dow = hogarDow(key), h = HOGAR_DAYS[dow], e = hmGet(key,false)||{};
-    const wk = hogarWeek(key), unlocked = wk.n>=5;
-    const dayName = new Date(key+"T00:00:00").toLocaleDateString("es-PE",{weekday:"long"});
-    const letters = ["L","M","X","J","V"];
-    const week = `<div class="hg-week"><div class="top"><span>Semana · <b>${wk.n}/5</b> días L–V</span><span>${unlocked?"🔓 <b>Domingo Libre Desbloqueado</b>":"<b>"+wk.pct+"%</b> Domingo Libre Desbloqueado"}</span></div>
+    if(!state.maintStart){ state.maintStart = todayKey(new Date()); try{ save(); }catch(_){} }
+    const key = todayKey(currentDate), dow = hogarDow(key), e = hmGet(key,false)||{}, who = e.who||"Juntos";
+    const wk = hogarWeek(key), unlocked = wk.n>=5, isToday = key===todayKey(new Date());
+    const dayName = new Date(key+"T00:00:00").toLocaleDateString("es-PE",{weekday:"long"}), letters = ["L","M","X","J","V"];
+    const ms = maintSched(key);
+    const rows = ms.tasks.map(it=>{ const on = maintTaskDone(it,key), deep = MDEEP[it.id];
+      return `<div class="mt-row ${on?"on":""} ${it.id[0]==="w"?"today":""}" data-mid="${it.id}"><span class="mt-ck">${on?"✓":""}</span><span class="mt-t">${escHtml(it.t)}</span><span class="mt-xp ${deep?"deep":""}">+${MXP[it.id]}${deep?" ⭐":""}</span></div>`; }).join("");
+    const sun = dow===0 ? `<div class="mt-row" style="cursor:default;"><span class="mt-t">Domingo</span><span class="mt-gold">🌴 Domingo Libre Protegido</span></div>` : "";
+    const week = `<div class="hg-week"><div class="top"><span>Domingo Libre Desbloqueado (<b>${wk.n}/5</b> L–V)</span><span>${unlocked?"🔓 <b>Desbloqueado</b>":"<b>"+wk.pct+"%</b>"}</span></div>
       <div class="hg-bar"><i style="width:${wk.pct}%"></i></div>
       <div class="hg-dots">${wk.days.map((d,i)=>`<span class="${d.on?"on":""} ${d.k===key?"cur":""}">${letters[i]}</span>`).join("")}</div></div>`;
-    if(!h){
-      box.innerHTML = `<div class="hg-card"><div class="hg-h"><b>🏠 Misión Hogar del día</b><span class="hg-day">${dayName}</span></div>
-        <span class="hg-badge">🌴 Domingo Libre Protegido · Cero procesos domésticos</span>${week}</div>`;
-      return;
-    }
-    const q = e.q||{}, who = e.who||"Juntos", steps = hogarSteps(key), nextId = (steps.find(x=>!hogarStepOn(e,x.id))||{}).id, nDone = steps.filter(x=>hogarStepOn(e,x.id)).length;
-    const stepsHtml = steps.map((x,i)=>`${i>0?'<div class="hg-arrow">↓</div>':""}<button type="button" class="hg-step ${hogarStepOn(e,x.id)?"on":""} ${x.id===nextId?"next":""}" data-step="${x.id}"><span class="ck">${hogarStepOn(e,x.id)?"✓":i+1}</span><span class="tm">${x.time}</span><span class="lb">${escHtml(x.l)}</span></button>`).join("");
-    box.innerHTML = `<div class="hg-card"><div class="hg-h"><b>🏠 Misión Hogar del día</b><span class="hg-day">${dayName} · ${nDone}/${steps.length} pasos</span></div>
-      <div class="hg-task">${h.ic} ${escHtml(h.t)}</div>${h.note?`<div class="hg-note">${escHtml(h.note)}</div>`:""}
-      <div class="hg-steps">${stepsHtml}</div>
-      <div class="hg-row"><span class="lbl">Responsable</span>${HOGAR_WHO.map(w=>`<button type="button" class="hg-pill ${who===w?"sel":""}" data-who="${w}">${w}</button>`).join("")}</div>
-      <div class="hg-row"><span class="lbl">Quincenal</span>${HOGAR_Q.map(x=>`<button type="button" class="hg-pill ${q[x.id]?"sel":""}" data-q="${x.id}">${x.label}</button>`).join("")}</div>${week}</div>`;
+    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🧹 Mantenimiento del Hogar · ${isToday?"Hoy":dayName}</b><span class="mt-n">${isToday?dayName+" · ":""}${ms.done}/${ms.total} · Ligeras +8 · Medias +15 · Profundas ⭐ +30 XP</span></div>${rows}${sun}
+      <div class="hg-row"><span class="lbl">Responsable</span>${HOGAR_WHO.map(w=>`<button type="button" class="hg-pill ${who===w?"sel":""}" data-who="${w}">${w}</button>`).join("")}</div>${week}</div>`;
   }
-  function hogarRefresh(){ save(); renderHogarMis(); renderMaint(); renderTimeline(); renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); }catch(_){} }
+  function hogarRefresh(){ save(); renderHogarMis(); renderTimeline(); renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); renderHabits(); }catch(_){} }
   document.getElementById("hogarCard").addEventListener("click", ev=>{
-    const key = todayKey(currentDate);
-    if(!HOGAR_DAYS[hogarDow(key)]) return;
-    const w = ev.target.closest("[data-who]"), q = ev.target.closest("[data-q]"), d = ev.target.closest("[data-step]");
-    if(!w && !q && !d) return;
+    const key = todayKey(currentDate), w = ev.target.closest("[data-who]"), r = ev.target.closest("[data-mid]");
+    if(!w && !r) return;
     if(key>todayKey(new Date())){ toast("No puedes registrar días futuros"); return; }
-    const e = hmGet(key,true);
-    if(w) e.who = w.dataset.who;
-    else if(q){ e.q[q.dataset.q] = !e.q[q.dataset.q]; hogarSync(key,e); }
-    else hogarToggleStep(key, d.dataset.step);
+    if(w) hmGet(key,true).who = w.dataset.who;
+    else { const it = maintTasks(key).find(x=>x.id===r.dataset.mid); if(it) maintToggle(it, key); }
     hogarRefresh();
   });
   function renderHabSync(){
@@ -4415,7 +4412,7 @@
     if(isDayDisabled(key) || (!rocks.length && !HOGAR_DAYS[hogarDow(key)])){ el.style.display="none"; return; }
     el.style.display = "flex";
     el.innerHTML = `<span>Suma al estado del día:</span><span>🎯 Victorias <b>${rd}/${rocks.length||3}</b></span>`+
-      (HOGAR_DAYS[hogarDow(key)] ? `<span>🏠 Misión Hogar <b>${hg.done?"✓":"pendiente"}</b></span>` : `<span>🌴 Domingo libre</span>`)+
+      (HOGAR_DAYS[hogarDow(key)] ? `<span>🏠 Mantenimiento <b>${hg.done?"✓":"pendiente"}</b></span>` : `<span>🌴 Domingo libre</span>`)+
       `<span style="color:var(--text-faint)">3/3 victorias y misión cumplida dan +5 pts cada una al estado ejecutivo</span>`;
   }
 
@@ -4470,7 +4467,7 @@
       defs = [{t:"Entrenamiento", l:"+ Entrenamiento", p:"p1"}, {t:"Compras Mercado", l:"+ Compras Mercado"}, {t:"Salida / Cita", l:"+ Salida / Cita", p:"p4"}, {t:"Paseo / Aire libre", l:"+ Paseo / Aire libre", p:"p4"}];
       if(dowR===0) defs.push({t:"Planificar Semana", l:"+ Planificar Semana"});
     } else {
-      const e = hmGet(key,false), st = hogarSteps(key).filter(x=>!x.extra), nx = st.find(x=>!hogarStepOn(e,x.id)) || st[0];
+      const e = hmGet(key,false), st = hogarSteps(key).filter(x=>!x.extra), nx = st[0];
       const hogT = nx ? "Paso Hogar "+(toMin(nx.time)<12*60?"AM":"PM")+": "+nx.l : "Paso Hogar";
       defs = [{t:"Bloque Estudio", l:"+ Bloque Estudio", p:"p2"}, {t:"Entrenamiento", l:"+ Entrenamiento", p:"p1"}, {t:hogT, l:"+ Paso Hogar AM/PM", m:"Paso Hogar"}, {t:"Control Finanzas", l:"+ Control Finanzas", p:"p3"}];
     }
@@ -4860,7 +4857,7 @@
       const okW = ob && log[ob.id];
       const work = we ? `<div class="wk-sec off">🌴 Sin trabajo</div>` : `<div class="wk-sec work ${okW?"ok":""}">💼 Turno ${ob?ob.start+"–"+ob.end:"11:30–21:00"}${okW?" ✓":""}<small>En turno · protegido</small></div>`;
       const hog = sun ? `<div class="wk-sunb">🌴 Domingo Libre Protegido${unlocked?" · 🔓":""}</div>`
-        : (steps.length ? `<div class="wk-lbl">Hogar</div>`+steps.map(st=>`<div class="wk-st ${hogarStepOn(hm,st.id)?"on":""}"><b>${st.time}</b> ${escHtml(st.l)}</div>`).join("") : "");
+        : (steps.length ? `<div class="wk-lbl">Hogar</div>`+steps.map(st=>`<div class="wk-st ${hStepDone(k)?"on":""}"><b>${st.time}</b> ${escHtml(st.l)}</div>`).join("") : "");
       const sched = (state.agenda[k]||[]).filter(it=>it.taskId).map(it=>`<div class="wk-r">📌 ${escHtml(it.title)}</div>`).join("");
       const rk = rocks.length ? rocks.map(r=>`<div class="wk-r ${r.done?"on":""}">${r.done?"✓":"○"} ${escHtml(r.text)}</div>`).join("") : `<div class="wk-r none">— sin victorias</div>`;
       html += `<div class="wk-col ${k===todayK?"today":""} ${sun?"sun":""}" data-day="${k}"><div class="wk-h"><span>${names[i]}</span><span>${d.getDate()}</span></div>${work}${hog}<div class="wk-lbl">Big Rocks</div>${rk}${sched}</div>`;
