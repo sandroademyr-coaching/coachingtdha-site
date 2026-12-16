@@ -872,6 +872,43 @@
   .rpg-bar i{display:block;height:100%;background:#EAB308;border-radius:99px;}
   .rpg-at small{font-size:10.5px;color:var(--text-faint);}
   @media(max-width:760px){.rpg-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.rpg-tot{margin-left:0;text-align:left;}}
+  .mt-tm{font-family:'JetBrains Mono',monospace;color:var(--text-faint);font-size:10.5px;}
+  .cy-sub{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-faint);margin:12px 0 4px;}
+  .cy-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid rgba(255,255,255,0.06);font-size:13px;flex-wrap:wrap;}
+  .cy-ck{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,0.25);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#0A0B0E;cursor:pointer;flex:none;}
+  .cy-ck.on{background:#EAB308;border-color:#EAB308;}
+  .cy-xp{margin-left:6px;color:var(--text-faint);font-size:10.5px;}
+  .cy-age{margin-left:auto;font-size:11.5px;font-family:'JetBrains Mono',monospace;color:var(--text-dim);}
+  .cy-age.ok{color:#10b981;} .cy-age.soon{color:#f59e0b;} .cy-age.over{color:#ef4444;} .cy-age.none{color:var(--text-faint);}
+  .cy-btn{background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--text-dim);border-radius:999px;font-size:11px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+  .cy-btn:hover{border-color:#EAB308;color:#EAB308;} .cy-btn.on{border-color:#10b981;color:#10b981;}
+  .wk-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;}
+  .wk-warn{font-size:12px;} .wk-warn.bad{color:#ef4444;} .wk-warn.mid{color:#f59e0b;} .wk-warn.ok{color:#10b981;}
+  .wk-load{font-size:10.5px;border-radius:6px;padding:2px 6px;margin:4px 0;} .wk-load.bad{background:rgba(239,68,68,.15);color:#ef4444;} .wk-load.mid{background:rgba(245,158,11,.14);color:#f59e0b;}
+  .hm-h,.hm-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:420px;} .hm-h span{font-size:10px;color:var(--text-faint);text-align:center;margin-bottom:2px;}
+  .hm-c{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:6px;font-style:normal;font-size:10.5px;color:var(--text-dim);background:rgba(255,255,255,0.04);}
+  .hm-c.e{background:transparent;} .hm-c.f{opacity:.35;} .hm-c.o{background:rgba(234,179,8,.12);color:#EAB308;} .hm-c.n{background:rgba(255,255,255,0.06);}
+  .hm-c.g1{background:rgba(239,68,68,.35);color:#fff;} .hm-c.g2{background:rgba(245,158,11,.38);color:#fff;} .hm-c.g3{background:rgba(234,179,8,.5);color:#0A0B0E;} .hm-c.g4{background:rgba(16,185,129,.6);color:#fff;}
+  .hm-c.now{outline:1px solid #EAB308;}
+  .hm-leg{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-faint);margin-top:10px;flex-wrap:wrap;} .hm-leg .hm-c{width:14px;aspect-ratio:1;display:inline-flex;}
+  .hm-sun{margin-top:12px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;} .hm-sun .sd{border:1px solid rgba(255,255,255,0.1);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--text-dim);} .hm-sun .sd.ok{border-color:#EAB308;color:#EAB308;}
+  .pil-next{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;} .pil-next input{flex:1;min-width:160px;background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text);padding:6px 9px;font-size:12.5px;font-family:inherit;}
+  .mrings{display:flex;gap:22px;flex-wrap:wrap;justify-content:space-around;}
+  .rg{display:flex;align-items:center;gap:12px;} .rg b{display:block;font-size:20px;font-family:'JetBrains Mono',monospace;} .rg span{display:block;font-size:11px;color:var(--text-dim);max-width:110px;line-height:1.25;}
+  .wb{display:grid;grid-template-columns:52px 1fr 44px;align-items:center;gap:10px;padding:5px 0;font-size:12.5px;} .wb-l{color:var(--text-dim);} .wb b{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;}
+  .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;} @media(max-width:700px){.top-grid{grid-template-columns:1fr;}}
+  .yc{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;} .yc-c{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
+  .yc-c b{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-dim);height:12px;} .yc-t{width:100%;height:120px;background:rgba(255,255,255,0.04);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;} .yc-t i{display:block;width:100%;border-radius:6px 6px 0 0;} .yc-c span{font-size:10px;color:var(--text-faint);}
+  .yg-row{display:grid;grid-template-columns:minmax(120px,1.4fr) auto minmax(110px,1fr) 18px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,0.06);} .yg-row:first-child{border-top:none;}
+  .yg-n,.yg-t{background:transparent;border:1px solid transparent;border-radius:8px;color:var(--text);padding:5px 7px;font-size:13px;font-family:inherit;min-width:0;} .yg-n:hover,.yg-t:hover,.yg-n:focus,.yg-t:focus{border-color:rgba(255,255,255,0.14);outline:none;} .yg-t{width:62px;text-align:center;}
+  .yg-c{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:13px;} .yg-b{display:flex;align-items:center;gap:8px;} .yg-b .hg-bar{flex:1;margin:0;} .yg-b b{font-size:11.5px;font-family:'JetBrains Mono',monospace;min-width:34px;text-align:right;}
+  @media(max-width:700px){.yg-row{grid-template-columns:1fr auto;} .yg-b{grid-column:1 / -1;}}
+  .re-box input:not([type=checkbox]),.re-box select,.me-row input:not([type=checkbox]),.me-row select{background:#0A0B0E;border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--text);padding:7px 9px;font-size:12.5px;font-family:inherit;min-width:0;}
+  .re-box input:focus,.me-row input:focus,.re-box select:focus,.me-row select:focus{outline:none;border-color:#EAB308;}
+  .re-box input[data-ef=t],.re-box input[data-rf=name]{flex:1;min-width:150px;} .re-box input[data-ef=note],.re-box input[data-rf=esct]{flex:1;min-width:130px;}
+  .re-box{margin:10px 0;} .rt-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .me-row{display:flex;gap:6px;align-items:center;margin:5px 0;flex-wrap:wrap;} .me-row input[data-f=t]{flex:1;min-width:180px;} .me-row select,.me-row input[type=time],.me-row input[type=number]{width:auto;} .me-row input[type=number]{width:64px;} .me-d{font-size:12px;color:var(--text-dim);}
+  .me-x{background:transparent;border:none;color:var(--text-faint);cursor:pointer;font-size:14px;padding:4px 6px;} .me-x:hover{color:#ef4444;}
   .mt-card{background:#12141C;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 16px;margin-top:14px;}
   .mt-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
   .mt-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;}
@@ -1485,6 +1522,7 @@
 
       <div id="modeBadge" class="mode-badge"></div>
       <div id="hogarCard"></div>
+      <div id="ciclosCard"></div>
 
       <div class="kpi-grid" id="agendaKpiGrid" style="margin-top:14px;"></div>
 
@@ -1499,7 +1537,7 @@
         <div class="hint" id="agendaStatusSummary" style="margin:-6px 0 10px;"></div>
         <div class="timeline" id="timelineList"></div>
         <div class="quick-row">
-          <button class="quick-btn" data-quick="carlos">+ Reunión Carlos <small>45 min</small></button>
+          <button class="quick-btn" data-quick="carlos" id="qkCarlos">+ Reunión Carlos <small>45 min</small></button>
           <button class="quick-btn" data-quick="tramite">+ Trámite Personal</button>
           <button class="quick-btn ghost" id="toggleExtraBtn">+ Agregar tarea excepcional</button>
         </div>
@@ -1553,14 +1591,19 @@
       <!-- MES: resumen automático de solo lectura -->
       <div id="periodMonthView" style="display:none;">
         <div class="hint" style="margin-bottom:10px;">Resumen automático del mes · se calcula solo con tus datos, sin texto manual.</div>
-        <div class="kpi-grid" id="monthKpis"></div>
-        <div class="section-title" style="margin-top:22px;"><h2>Semana a semana</h2></div>
+        <div class="panel-box mrings" id="monthRings"></div>
+        <div class="kpi-grid" id="monthKpis" style="margin-top:12px;"></div>
+        <div id="monthExtra"></div>
+        <div class="section-title" style="margin-top:22px;"><h2>Progreso por semana <span class="hint">% de cumplimiento</span></h2></div>
         <div class="panel-box" id="monthWeeks"></div>
+        <div class="section-title" style="margin-top:22px;"><h2>Top hábitos del mes</h2></div>
+        <div id="monthTop"></div>
       </div>
 
       <!-- VISIÓN: 4 pilares vivos -->
       <div id="periodVisionView" style="display:none;">
         <div class="pt-filters" id="visionScope" style="margin-bottom:12px;"></div>
+        <div id="visionYear"></div>
         <div class="pil-grid" id="visionCards"></div>
         <details class="pil-old" id="visionOld" style="margin-top:16px;"></details>
       </div>
@@ -1972,6 +2015,43 @@
     return /estudi|ejercic|descans/.test(normName(name));
   }
 
+  /* ============ PERFIL: datos privados del propietario vs plantilla limpia ============ */
+  const OWNER_EMAILS = ["sandro.ade31@gmail.com"];
+  const PROFILE_KEY = "panel_profile", OWNER_BK_KEY = "panel_owner_backup_v1";
+  const PRIV_KEYS = [STORAGE_KEY, "panel_fin_v1", "panel_fin_space", "panel_hogar_cloud", "panel_fin_schema", "panel_fin_anchor"];
+  function profileOwner(){
+    try{ const m = localStorage.getItem(PROFILE_KEY); if(m==="owner") return true; if(m==="generic") return false; }catch(e){}
+    try{ const raw = localStorage.getItem(STORAGE_KEY); if(raw){ const p = JSON.parse(raw); if(p && p.habits && p.habits.length) return true; } }catch(e){}
+    return false;
+  }
+  // devuelve true si recargó la página (cambio de cuenta en este navegador)
+  function profileApply(email){
+    const owner = OWNER_EMAILS.indexOf(String(email||"").trim().toLowerCase())>=0, now = owner?"owner":"generic";
+    let explicit = null; try{ explicit = localStorage.getItem(PROFILE_KEY); }catch(e){}
+    try{
+      if(explicit==="owner" && !owner){
+        const bk = {}; PRIV_KEYS.forEach(k=>{ const v = localStorage.getItem(k); if(v!==null) bk[k]=v; });
+        if(Object.keys(bk).length) localStorage.setItem(OWNER_BK_KEY, JSON.stringify(bk));
+        PRIV_KEYS.forEach(k=>localStorage.removeItem(k));
+        localStorage.setItem(PROFILE_KEY, now); location.reload(); return true;
+      }
+      if(explicit!=="owner" && owner){
+        const b = localStorage.getItem(OWNER_BK_KEY); let hasLocal = false;
+        try{ const p = JSON.parse(localStorage.getItem(STORAGE_KEY)||"null"); hasLocal = !!(p && p.habits && p.habits.length); }catch(e){}
+        if(b && !hasLocal){ const o = JSON.parse(b); Object.keys(o).forEach(k=>localStorage.setItem(k,o[k])); localStorage.removeItem(OWNER_BK_KEY); localStorage.setItem(PROFILE_KEY, now); location.reload(); return true; }
+      }
+      localStorage.setItem(PROFILE_KEY, now);
+    }catch(e){}
+    return false;
+  }
+  const P_ME = () => { try{ if(fin && fin.cfg && fin.cfg.hogarName) return fin.cfg.hogarName; }catch(e){} return profileOwner() ? "Sandro" : "Yo"; };
+  const P_PARTNER = () => { try{ if(fin && fin.cfg && fin.cfg.hogarPartner) return fin.cfg.hogarPartner; }catch(e){} return profileOwner() ? "Caramelo" : "Pareja"; };
+  function lecMigrate(st){
+    if(!st || st.lecV2) return;
+    (st.habits||[]).forEach(h=>{ if(/lectur/i.test(h.name||"") && h.lvl) Object.keys(h.lvl).forEach(k=>{ if(h.lvl[k]===3) h.lvl[k] = 4; else if(h.lvl[k]===2) h.lvl[k] = 3; }); });
+    st.lecV2 = true;
+  }
+
   function defaultState(){
     return {
       settings: { accent: "#c9a227", bgColor: "#0a0a0a", dayStart: 17, dayEnd: 23, lastBackup: "" },
@@ -1994,12 +2074,16 @@
       maintStart: null,
       train: {esc:{}, prs:[], last:{}},
       blockLog: {},
-      routineBlocks: [
+      routineBlocks: profileOwner() ? [
         {id:"b1", start:"05:30", end:"08:00", icon:"🟢", title:"Rutina AM & Gimnasio"},
         {id:"b2", start:"08:15", end:"08:45", icon:"📘", title:"Desayuno + Estudio PNL/Ventas"},
         {id:"b3", start:"09:00", end:"10:20", icon:"🐕", title:"Parque con Luna & Meditación Cuadrada"},
         {id:"b4", start:"11:30", end:"21:00", icon:"💼", title:"Turno Laboral · Trabajo remoto", op:true},
         {id:"b5", start:"21:30", end:"21:45", icon:"🧹", title:"Cierre de Estación + Respiración 4-7-8"}
+      ] : [
+        {id:"b1", start:"07:00", end:"08:00", icon:"🟢", title:"Rutina de la mañana"},
+        {id:"b4", start:"09:00", end:"17:00", icon:"💼", title:"Bloque de trabajo", op:true},
+        {id:"b5", start:"21:30", end:"21:45", icon:"🧹", title:"Cierre del día"}
       ]
     };
   }
@@ -2011,6 +2095,7 @@
       if(!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const merged = Object.assign(defaultState(), parsed);
+      lecMigrate(merged);
       merged.settings = Object.assign({}, defaultState().settings, parsed.settings||{});
       // migración: nivel de pipeline y hábito pilar (valores sugeridos por nombre, editables en el hábito)
       (merged.habits||[]).forEach(h=>{
@@ -3438,7 +3523,14 @@
     const list = document.getElementById("habitList");
     if(state.habits.length===0){
       list.innerHTML = `<div class="empty-state"><div class="big">🌱</div><p>Aún no registras hábitos. Crea el primero para empezar tu seguimiento.</p>
-        <button class="btn" onclick="document.getElementById('addHabitBtn').click()">+ Nuevo hábito</button></div>`;
+        <button class="btn" onclick="document.getElementById('addHabitBtn').click()">+ Nuevo hábito</button> <button class="btn ghost" id="habTplBtn">Cargar hábitos sugeridos</button></div>`;
+      const tb = document.getElementById("habTplBtn");
+      if(tb) tb.addEventListener("click", ()=>{
+        [["💪","Ejercicios",5],["📖","Lectura",7],["🏠","Orden base (Cama AM + Escritorio PM)",7],["💧","Hidratación",7],["🧘","Meditación / pausa",7],["🧠","Estudio",5]].forEach(a=>{
+          state.habits.push({id:uid(), name:a[1], icon:a[0], color:"#EAB308", target:a[2], tier:guessTier(a[1]), pillar:false, timeframe:guessTimeframe(a[1]), phase:"", restDays:[], createdAt:todayKey(), logs:{}});
+        });
+        save(); renderHabits(); toast("Hábitos sugeridos cargados · edítalos con ✎ o agrega más con + Nuevo hábito");
+      });
       renderHeatmap();
       renderHabitComparison();
       buildTrendHabitSelect();
@@ -3479,12 +3571,12 @@
       const isEj = /^ejercic/i.test(h.name);
       if(isEj){
         const cur = h.tr ? h.tr[tKey] : undefined, sug = TR_DOW[new Date(tKey+"T00:00:00").getDay()];
-        ext = `<div class="tr-mini">${TR_ORDER.map(k=>`<button type="button" data-tr="${k}" title="+${TR_TYPES[k].xp} XP${sug===k?" · sugerido hoy":""}" class="${cur===k?"on":(sug===k?"sug":"")}">${TR_TYPES[k].n}</button>`).join("")}<button type="button" class="rt" data-rutina="1">Rutina</button></div>`;
+        ext = `<div class="tr-mini">${TR_ORDER.map(k=>`<button type="button" data-tr="${k}" title="+${TRT()[k].xp} XP${sug===k?" · sugerido hoy":""}" class="${cur===k?"on":(sug===k?"sug":"")}">${TRT()[k].n}</button>`).join("")}<button type="button" class="rt" data-rutina="1">Rutina</button></div>`;
         if(doneToday) chkStyle = ' style="--hcolor:#10b981"';
       }
       if(isLec){
         const cur = h.lvl ? h.lvl[tKey] : undefined;
-        ext = `<div class="lec-mini">${[["1","2–5p","e"],["2","10–14p","e"],["3","15+p","e"]].map(x=>`<button type="button" data-lec="${x[0]}" class="${String(cur)===x[0]?"on "+x[2]:""}">${x[1]}</button>`).join("")}</div>`;
+        ext = `<div class="lec-mini">${[["1","1–5p","e"],["2","6–10p","e"],["3","11–15p","e"],["4","16+p","e"]].map(x=>`<button type="button" data-lec="${x[0]}" class="${String(cur)===x[0]?"on "+x[2]:""}">${x[1]}</button>`).join("")}</div>`;
         if(doneToday) chkStyle = ' style="--hcolor:#10b981"';
       }
       row.innerHTML = `
@@ -3823,7 +3915,7 @@
         {id:"we4", start:"19:00", end:"22:30", icon:"🌙", title:"Noche libre / salida · sin tareas de cocina ni limpieza"} ],
     0:[ {id:"wd1", start:"07:30", end:"08:30", icon:"😴", title:"Despertar flexible · descanso extendido"},
         {id:"wd2", start:"08:30", end:"10:00", icon:"🥐", title:"Desayuno tranquilo"},
-        {id:"wd3", start:"10:00", end:"12:30", icon:"🐕", title:"Paseo con Luna / aire libre"},
+        {id:"wd3", start:"10:00", end:"12:30", icon:"🐕", title:(profileOwner()?"Paseo con Luna / aire libre":"Paseo / aire libre")},
         {id:"wd4", start:"12:30", end:"19:30", icon:"💞", title:"Tiempo libre / salida recreativa en pareja"},
         {id:"wd5", start:"19:30", end:"21:00", icon:"🍽️", title:"Cena ligera"},
         {id:"wd6", start:"21:00", end:"21:10", icon:"📋", title:"Revisión rápida de 10 min para arrancar el lunes"} ]
@@ -3866,7 +3958,7 @@
       ...blocks.map(b=>({kind:"block", time:b.start, b, fr:frOf(b.start, b.op)})),
       ...items.map(i=>({kind:"item", time:i.time, i, fr:frOf(i.time,false)}))
     ];
-    if(!isDayDisabled(key) && HOGAR_DAYS[hogarDow(key)]) HOGAR_DAYS[hogarDow(key)].steps.forEach(st=>merged.push({kind:"hogar", time:st.time, st, fr:frOf(st.time,false)}));
+    if(!isDayDisabled(key) && hogarHas(key)) hogarSteps(key).forEach(st=>merged.push({kind:"hogar", time:st.time, st, fr:frOf(st.time,false)}));
     merged.sort((a,b)=> a.fr-b.fr || a.time.localeCompare(b.time) || (a.kind==="item"?1:-1));
 
     const summaryEl = document.getElementById("agendaStatusSummary");
@@ -3890,7 +3982,7 @@
       while(lastFr < m.fr){ lastFr++; frHead(lastFr); }
       const el = document.createElement("div");
       if(m.kind==="hogar"){
-        const hm = hmGet(key,false)||{}, st = m.st, done = hStepDone(key), hh = HOGAR_DAYS[hogarDow(key)];
+        const hm = hmGet(key,false)||{}, st = m.st, done = hStepDone(key, st.id), hh = {ic:"🧹"};
         el.className = "tl-item fixed" + (done?" respected":"");
         el.style.setProperty("--tcolor", done ? "#10b981" : "#EAB308");
         el.innerHTML = `<div class="tl-card"><div class="tl-range">${st.time}${st.end?"<br>"+st.end:""}</div><div class="tl-body"><span class="tl-title">${hh.ic} ${escHtml(st.l)}</span>
@@ -3977,9 +4069,10 @@
 
   // Captura rápida en 1 clic
   const QUICK = {
-    carlos:{title:"Reunión con Carlos", type:"marca", dur:45},
+    carlos:{title:(profileOwner()?"Reunión con Carlos":"Reunión / Llamada"), type:"marca", dur:45},
     tramite:{title:"Trámite personal", type:"personal", dur:30}
   };
+  try{ if(!profileOwner()){ const qb = document.getElementById("qkCarlos"); if(qb) qb.innerHTML = '+ Reunión / Llamada <small>45 min</small>'; } }catch(e){}
   document.querySelectorAll("[data-quick]").forEach(btn=>{
     btn.addEventListener("click", ()=>{
       const q = QUICK[btn.dataset.quick];
@@ -4272,33 +4365,13 @@
   }
 
   /* ---- Misión Hogar del día: procesos secuenciales con hora exacta ---- */
-  const HOGAR_DAYS = {
-    1:{t:"Orden express + Cocina a fondo", ic:"🍳", steps:[
-      {id:"s1", time:"10:45", end:"11:05", l:"Orden express sala / escritorio"},
-      {id:"s2", time:"21:05", end:"21:25", l:"Cocina a fondo (despejar, hornillas / microondas, basura)"}]},
-    2:{t:"Lavandería Ronda 1 · ropa diaria", ic:"🧺", steps:[
-      {id:"s1", time:"10:15", end:"10:25", l:"Paso A: Iniciar lavadora (ropa diaria)"},
-      {id:"s2", time:"11:15", end:"11:20", l:"Paso B: Colgar / tender ropa antes de ingresar"}]},
-    3:{t:"Baño rápido + ropa + pisos", ic:"🧹", steps:[
-      {id:"s1", time:"10:45", end:"11:00", l:"Repaso rápido baño"},
-      {id:"s2", time:"21:05", end:"21:25", l:"Paso C+D: Descolgar, doblar y guardar ropa + Barrer y trapear pisos"}]},
-    4:{t:"Lavandería Ronda 2 · sábanas / toallas", ic:"🛏️", steps:[
-      {id:"s1", time:"10:15", end:"10:25", l:"Paso A: Iniciar lavadora (sábanas / toallas)"},
-      {id:"s2", time:"11:15", end:"11:20", l:"Paso B: Colgar / tender antes de ingresar"}]},
-    5:{t:"Baño a fondo + sábanas / toallas", ic:"🚿", steps:[
-      {id:"s1", time:"10:45", end:"11:15", l:"Baño a fondo + basura general"},
-      {id:"s2", time:"21:05", end:"21:25", l:"Paso C+D: Descolgar, doblar y guardar sábanas / toallas"}]},
-    6:{t:"Mercado semanal", ic:"🛒", note:"Tarde / Noche libre", steps:[
-      {id:"s1", time:"09:30", end:"", l:"Cierre logístico express: mercado semanal + guardar ropa seca"}]}
-  };
   const PILLARS = [
-    {id:"p1", ic:"🏋️", name:"Rendimiento Físico", seed:["Entrenar 4 veces por semana","Cumplir Descanso en 80% de los días"]},
-    {id:"p2", ic:"🎤", name:"Marca Personal & Coaching", seed:["Publicar contenido 3 veces por semana","Realizar las sesiones de coaching planificadas"]},
-    {id:"p3", ic:"💰", name:"Crecimiento Patrimonial", seed:["Mantener el gasto variable dentro del techo neto","Sumar un aporte mensual al Ahorro Activo"]},
-    {id:"p4", ic:"💞", name:"Calidad de Vida & Pareja", seed:["Lograr Domingos Libres (5/5 misiones L–V)","Una salida / cita en pareja por semana"]}
+    {id:"p1", ic:"🏋️", name:"Rendimiento Físico", seed:["Entrenar 4 veces por semana","Cumplir Descanso en 80% de los días"], seedG:["Entrenar de forma constante cada semana","Cuidar el descanso"]},
+    {id:"p2", ic:"🎤", name:"Marca Personal & Coaching", seed:["Publicar contenido 3 veces por semana","Realizar las sesiones de coaching planificadas"], seedG:["Avanzar en tu proyecto o marca personal","Estudiar o leer cada semana"]},
+    {id:"p3", ic:"💰", name:"Crecimiento Patrimonial", seed:["Mantener el gasto variable dentro del techo neto","Sumar un aporte mensual al Ahorro Activo"], seedG:["Mantener el gasto variable dentro del presupuesto","Sumar un aporte mensual de ahorro"]},
+    {id:"p4", ic:"💞", name:"Calidad de Vida & Pareja", seed:["Lograr Domingos Libres (5/5 misiones L–V)","Una salida / cita en pareja por semana"], seedG:["Lograr Domingos Libres (5/5 misiones L–V)","Una salida o tiempo de calidad por semana"]}
   ];
-  const HOGAR_WHO = ["Sandro","Caramelo","Juntos"];
-  const HOGAR_Q = [{id:"ventanas", label:"🪟 Ventanas"}, {id:"refri", label:"🧊 Interior refri"}];
+  const hogarWho = () => [P_ME(), P_PARTNER(), "Juntos"];
   function hogarDow(key){ return new Date(key+"T00:00:00").getDay(); }
   function hmGet(key, create){
     if(!state.hogarMis) state.hogarMis = {};
@@ -4307,16 +4380,13 @@
     if(e && !e.q) e.q = {};
     return e || null;
   }
-  function hogarSteps(key){
-    const h = HOGAR_DAYS[hogarDow(key)]; if(!h) return [];
-    const e = hmGet(key,false), q = (e&&e.q)||{}, last = h.steps[h.steps.length-1];
-    return h.steps.concat(HOGAR_Q.filter(x=>q[x.id]).map(x=>({id:"q_"+x.id, time:last.time, end:"", l:x.label+" (quincenal)", extra:true})));
-  }
-  function hogarStepOn(e, id){ return !!(e && ((e.steps && e.steps[id]) || (e.done && !e.steps))); }
-  function hogarSync(key, e){ const st = hogarSteps(key); e.done = st.length>0 && st.every(x=>hogarStepOn(e,x.id)); }
-  function hogarToggleStep(key, id){ const v = maintTasks(key)[3]; if(v) maintToggle(v, key); }
+  // pasos del día = tareas variables (semanales) del calendario de mantenimiento
+  const hogarVars = key => maintTasks(key).filter(x=>x.cad==="w");
+  const hogarHas = key => hogarDow(key)!==0 && hogarVars(key).length>0;
+  function hogarSteps(key){ return hogarVars(key).map(x=>({id:x.id, time:x.tm||"10:45", end:"", l:x.t})); }
+  function hogarToggleStep(key, id){ const v = maintTasks(key).find(x=>x.id===id); if(v) maintToggle(v, key); }
   function hogarCounts(key){
-    if(isDayDisabled(key) || !HOGAR_DAYS[hogarDow(key)]) return {has:false, done:false};
+    if(isDayDisabled(key) || !hogarHas(key)) return {has:false, done:false};
     if(state.maintStart && key>=state.maintStart){ const m = maintSched(key); return {has:true, done:m.total>0 && m.done===m.total}; }
     const e = hmGet(key,false);
     const has = !!e || (state.hogarStart && key>=state.hogarStart);
@@ -4327,28 +4397,30 @@
     for(let i=0;i<5;i++){ const d = new Date(mon); d.setDate(d.getDate()+i); const k = todayKey(d); const e = hmGet(k,false); const on = (state.maintStart && k>=state.maintStart) ? maintDayComplete(k) : !!(e && e.done); if(on) n++; days.push({k, on}); }
     return {n, days, pct:Math.round(n/5*100)};
   }
-  function hogarLabel(key){ const h = HOGAR_DAYS[hogarDow(key)]; return h ? h.t : ""; }
   /* ============ ENTRENAMIENTO: rutina semanal, XP y PRs ============ */
-  const TR_TYPES = {p:{n:"Piernas",xp:35,hi:1}, r:{n:"Recup. & Core",xp:15}, t:{n:"Tracción",xp:25}, c:{n:"Cardio 10K",xp:35,hi:1}, e:{n:"Empuje",xp:25}};
   const TR_ORDER = ["p","r","t","c","e"], TR_DOW = {1:"p",2:"r",3:"t",4:"c",5:"e"};
-  const TR_ROUTINE = {
-    1:{lbl:"Lun", name:"Piernas", cyc:"low", esc:{ex:"l5", t:"Escalera (2–3x)"}, ex:[
+  const TR_OWNER = {
+    1:{lbl:"Lun", name:"Piernas", pill:"Piernas", xp:35, ekey:"Piernas", cyc:"low", esc:{ex:"l5", t:"Escalera (2–3x)"}, ex:[
       {id:"l1",t:"Sentadilla en máquina Hack Squat (pausado)"},{id:"l2",t:"Peso muerto (pausado)"},{id:"l3",t:"Prensa unilateral (pausado)"},{id:"l4",t:"Extensión de pantorrilla"},
       {id:"l5",t:"Cierre: Extensión de cuádriceps",note:"Curl femoral pausado temporalmente"}]},
-    2:{lbl:"Mar", name:"Recuperación y Core", cyc:"low", noLoad:true, ex:[
+    2:{lbl:"Mar", name:"Recuperación y Core", pill:"Recup. & Core", xp:15, ekey:"Recuperación y Core", cyc:"low", noLoad:true, ex:[
       {id:"m1",t:"Caminata ligera (sin patear pelota)"},{id:"m2",t:"Descarga lateral de glúteo y movilidad suave"},{id:"m3",t:"Bloque de core con espalda apoyada"}]},
-    3:{lbl:"Mié", name:"Tracción", cyc:"high", esc:{ex:"x5", t:"Escalera en Curl de bíceps (2–3x, sustituye biserie)"}, ex:[
+    3:{lbl:"Mié", name:"Tracción", pill:"Tracción", xp:25, ekey:"Tracción", cyc:"high", esc:{ex:"x5", t:"Escalera en Curl de bíceps (2–3x, sustituye biserie)"}, ex:[
       {id:"x1",t:"Dominadas"},{id:"x2",t:"Remo con barra agarre prono"},{id:"x3",t:"Remo en máquina agarre neutro"},{id:"x4",t:"Face pulls"},
       {id:"x5",t:"Cierre: Curl de bíceps martillo + Curl de bíceps"}]},
-    4:{lbl:"Jue", name:"Cardio", cyc:"high", ex:[{id:"j1",t:"Rodaje continuo de 10 km a ritmo controlado",cardio:true}]},
-    5:{lbl:"Vie", name:"Empuje", cyc:"high", esc:{ex:"v5", t:"Escalera (2–3x en Ext. tríceps o Elev. laterales)"}, ex:[
+    4:{lbl:"Jue", name:"Cardio", pill:"Cardio 10K", xp:35, ekey:"Cardio", cyc:"high", ex:[{id:"j1",t:"Rodaje continuo de 10 km a ritmo controlado",cardio:true}]},
+    5:{lbl:"Vie", name:"Empuje", pill:"Empuje", xp:25, ekey:"Empuje", cyc:"high", esc:{ex:"v5", t:"Escalera (2–3x en Ext. tríceps o Elev. laterales)"}, ex:[
       {id:"v1",t:"Press inclinado de pecho"},{id:"v2",t:"Press de hombro"},{id:"v3",t:"Aperturas con mancuernas o en polea"},{id:"v4",t:"Elevaciones laterales"},{id:"v5",t:"Extensión de tríceps"}]}
   };
+  const TR_GENERIC = (()=>{ const o = {}; ["Lun","Mar","Mié","Jue","Vie"].forEach((l,i)=>{ o[i+1] = {lbl:l, name:"Día "+(i+1), pill:"Día "+(i+1), xp:25, ekey:"g"+(i+1), cyc:"", ex:[]}; }); return o; })();
+  const TRR = () => (state.train && state.train.routine) || (profileOwner() ? TR_OWNER : TR_GENERIC);
+  function trOwn(){ const t = trSt(); if(!t.routine) t.routine = JSON.parse(JSON.stringify(profileOwner() ? TR_OWNER : TR_GENERIC)); return t.routine; }
+  function TRT(){ const R = TRR(), o = {}; TR_ORDER.forEach((k,i)=>{ const r = R[i+1] || {}, xp = r.xp || 25; o[k] = {n:r.pill||r.name||("Día "+(i+1)), xp, hi:xp>=35}; }); return o; }
   const trSt = () => { if(!state.train) state.train = {}; const t = state.train; if(!t.esc) t.esc = {}; if(!t.prs) t.prs = []; if(!t.last) t.last = {}; return t; };
   const trHabit = () => (state.habits||[]).find(h=>/^ejercic/i.test(h.name||""));
   function trDayXP(k){
     const h = trHabit(), t = trSt(); let x = 0;
-    if(h && h.logs[k]){ const ty = h.tr && h.tr[k]; x += ty ? TR_TYPES[ty].xp : 15; }
+    if(h && h.logs[k]){ const ty = h.tr && h.tr[k]; x += ty ? TRT()[ty].xp : 15; }
     x += Object.keys(t.esc[k]||{}).filter(i=>t.esc[k][i]).length*5;
     x += t.prs.filter(p=>p.key===k).length*20;
     return x;
@@ -4358,37 +4430,55 @@
     for(let i=1;i<=5;i++){
       const d = nextDay(mon,i-1), k = todayKey(d), ty = h && h.tr ? h.tr[k] : null, done = !!(h && h.logs[k]);
       if(done) n++; xp += trDayXP(k); prs += t.prs.filter(p=>p.key===k).length;
-      rows += `<div class="bf-row"><span class="d">${TR_ROUTINE[i].lbl}</span><span class="n">${TR_ROUTINE[i].name}${done&&ty&&TR_TYPES[ty].n!==TR_ROUTINE[i].name&&TR_TYPES[ty].n!==TR_ROUTINE[i].name.split(" ")[0]?` · hizo ${TR_TYPES[ty].n}`:""}</span>${done?`<span class="ok">✓ +${trDayXP(k)} XP</span>`:`<span class="x">${k===tk?"hoy":k<tk?"—":"·"}</span>`}</div>`;
+      rows += `<div class="bf-row"><span class="d">${TRR()[i].lbl}</span><span class="n">${TRR()[i].name}${done&&ty&&TRT()[ty].n!==TRR()[i].name&&TRT()[ty].n!==TRR()[i].name.split(" ")[0]?` · hizo ${TRT()[ty].n}`:""}</span>${done?`<span class="ok">✓ +${trDayXP(k)} XP</span>`:`<span class="x">${k===tk?"hoy":k<tk?"—":"·"}</span>`}</div>`;
     }
     return `<div class="bf-sum"><span>Sesiones <b>${n}/5</b></span><span>XP físico <b>${xp}</b></span><span>PRs <b>${prs}</b></span></div>${rows}`;
   }
   function trRoutineModal(){
-    const todayK = todayKey(new Date()), dw = new Date().getDay(); let cur = (dw>=1 && dw<=5) ? dw : 1;
+    const todayK = todayKey(new Date()), dw = new Date().getDay(); let cur = (dw>=1 && dw<=5) ? dw : 1, editing = false;
     const ov = document.createElement("div"); ov.className = "modal-overlay open rt-ov"; document.body.appendChild(ov);
     const fmt = k => new Date(k+"T00:00:00").toLocaleDateString("es-PE",{day:"numeric",month:"short"});
     function draw(){
-      const R = TR_ROUTINE[cur], t = trSt(), esc = (t.esc[todayK]||{});
+      const R = TRR()[cur], t = trSt(), esc = (t.esc[todayK]||{});
       const exHtml = R.ex.map((x,i)=>{
         const last = t.last[x.id]||{}, prs = t.prs.filter(p=>p.ex===x.id), best = prs[prs.length-1];
         const inputs = R.noLoad ? "" : x.cardio
           ? `<div class="rt-in"><input data-f="t" placeholder="Tiempo" value="${escAttr(last.t||"")}" style="width:80px"><input data-f="p" placeholder="min/km" value="${escAttr(last.p||"")}" style="width:72px"><button type="button" data-pr="${x.id}">+ PR</button>${best?`<span class="pr">PR: ${escHtml(best.val)} · ${fmt(best.key)}</span>`:""}</div>`
           : `<div class="rt-in"><input data-f="v" type="number" step="0.5" min="0" placeholder="kg" value="${escAttr(last.v||"")}"><button type="button" data-pr="${x.id}">+ PR</button>${best?`<span class="pr">PR: ${escHtml(best.val)} · ${fmt(best.key)}</span>`:""}</div>`;
-        const escHtml2 = (R.esc && R.esc.ex===x.id) ? `<div class="rt-esc ${esc[R.name]?"on":""}" data-esc="1"><span class="sw"></span><span>${escHtml(R.esc.t)} <b style="color:#EAB308">+5 XP</b></span></div>` : "";
+        const escHtml2 = (R.esc && R.esc.ex===x.id) ? `<div class="rt-esc ${esc[R.ekey||R.name]?"on":""}" data-esc="1"><span class="sw"></span><span>${escHtml(R.esc.t)} <b style="color:#EAB308">+5 XP</b></span></div>` : "";
         return `<div class="rt-ex" data-ex="${x.id}"><div class="t"><i>${i+1}</i><span>${escHtml(x.t)}</span></div>${x.note?`<div class="nt">${escHtml(x.note)}</div>`:""}${inputs}${escHtml2}</div>`;
       }).join("");
-      ov.innerHTML = `<div class="modal" style="max-height:90vh;overflow-y:auto;"><div class="rt-top"><h3 style="margin:0;">🏋️ ${escHtml(R.name)}</h3><span class="rt-cyc ${R.cyc}">${R.cyc==="low"?"Bajo en carbohidratos":"Alto en carbohidratos"}</span></div>
-        <div class="rt-days">${[1,2,3,4,5].map(d=>`<button type="button" data-d="${d}" class="${d===cur?"on":""}">${TR_ROUTINE[d].lbl}</button>`).join("")}</div>${exHtml}
+      const editorHtml = R => {
+        const XPO = [[15,"Ligera +15 XP"],[25,"Media +25 XP"],[35,"Alta +35 XP"]], CY = [["","Sin ciclo nutricional"],["low","Bajo en carbohidratos"],["high","Alto en carbohidratos"]];
+        const op = (l,v)=>l.map(o=>`<option value="${o[0]}" ${String(o[0])===String(v)?"selected":""}>${o[1]}</option>`).join("");
+        return `<div class="re-box"><div class="me-row"><input data-rf="name" maxlength="40" value="${escAttr(R.name)}" placeholder="Nombre del día (ej. Piernas)"><input data-rf="pill" maxlength="14" value="${escAttr(R.pill||R.name)}" placeholder="Botón" style="width:120px"><select data-rf="xp">${op(XPO, R.xp>=35?35:R.xp>=25?25:15)}</select><select data-rf="cyc">${op(CY, R.cyc||"")}</select></div>
+          ${R.ex.map((x,i)=>`<div class="me-row" data-ei="${i}"><input data-ef="t" maxlength="120" value="${escAttr(x.t)}" placeholder="Ejercicio"><input data-ef="note" maxlength="120" value="${escAttr(x.note||"")}" placeholder="Nota técnica (opcional)"><button type="button" class="me-x" data-edel="${i}" title="Quitar">✕</button></div>`).join("")}
+          <button type="button" class="cy-btn" data-eadd="1">+ Agregar ejercicio</button>
+          <div class="me-row" style="margin-top:10px;"><label style="font-size:12px;color:var(--text-dim);display:flex;gap:6px;align-items:center;"><input type="checkbox" data-resc ${R.esc?"checked":""}> Incluir Escalera (+5 XP)</label>${R.esc?`<input data-rf="esct" maxlength="120" value="${escAttr(R.esc.t)}">`:""}</div>
+          <div style="margin-top:8px;"><button type="button" class="btn ghost" data-ereset="1">↺ Restaurar plantilla</button></div></div>`;
+      };
+      ov.innerHTML = `<div class="modal" style="max-height:90vh;overflow-y:auto;"><div class="rt-top"><h3 style="margin:0;">🏋️ ${escHtml(R.name)}</h3>${R.cyc?`<span class="rt-cyc ${R.cyc}">${R.cyc==="low"?"Bajo en carbohidratos":"Alto en carbohidratos"}</span>`:""}<button type="button" class="cy-btn" data-redit="1" style="margin-left:auto;">${editing?"✓ Listo":"✎ Editar"}</button></div>
+        <div class="rt-days">${[1,2,3,4,5].map(d=>`<button type="button" data-d="${d}" class="${d===cur?"on":""}">${TRR()[d].lbl}</button>`).join("")}</div>${editing?editorHtml(R):exHtml}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;"><span style="font-size:11px;color:var(--text-faint);">Cada PR suma +20 XP a 💪 Físico</span><button class="btn ghost" data-x>Cerrar</button></div></div>`;
     }
+    const fixEsc = R => { if(R.esc){ const last = R.ex[R.ex.length-1]; if(last) R.esc.ex = last.id; else delete R.esc; } };
     ov.addEventListener("click", e=>{
       const t = e.target;
-      if(t===ov || t.hasAttribute("data-x")){ ov.remove(); return; }
+      if(t===ov || t.hasAttribute("data-x")){ ov.remove(); try{ renderHabits(); }catch(_){} return; }
+      if(t.closest("[data-redit]")){ editing = !editing; draw(); return; }
+      if(editing){
+        const R0 = trOwn()[cur];
+        if(t.closest("[data-eadd]")){ R0.ex.push({id:"e"+uid().slice(0,6), t:""}); fixEsc(R0); save(); draw(); return; }
+        const dl = t.closest("[data-edel]"); if(dl){ R0.ex.splice(+dl.dataset.edel,1); fixEsc(R0); save(); draw(); return; }
+        if(t.closest("[data-ereset]")){ if(confirm("¿Restaurar la plantilla de este día? Se pierden tus ejercicios editados de este día (los PRs guardados no se borran).")){ trOwn()[cur] = JSON.parse(JSON.stringify((profileOwner()?TR_OWNER:TR_GENERIC)[cur])); save(); draw(); } return; }
+        const rc = t.closest("[data-resc]"); if(rc){ if(rc.checked){ const last = R0.ex[R0.ex.length-1]; if(!last){ rc.checked = false; toast("Agrega un ejercicio primero"); return; } R0.esc = {ex:last.id, t:"Escalera (2–3x)"}; } else delete R0.esc; save(); draw(); return; }
+      }
       const dbtn = t.closest("[data-d]"); if(dbtn){ cur = +dbtn.dataset.d; draw(); return; }
       const esc = t.closest("[data-esc]");
-      if(esc){ const tr = trSt(), R = TR_ROUTINE[cur]; if(!tr.esc[todayK]) tr.esc[todayK] = {}; tr.esc[todayK][R.name] = !tr.esc[todayK][R.name]; save(); draw(); renderHabits(); return; }
+      if(esc){ const tr = trSt(), R = TRR()[cur]; if(!tr.esc[todayK]) tr.esc[todayK] = {}; tr.esc[todayK][R.ekey||R.name] = !tr.esc[todayK][R.ekey||R.name]; save(); draw(); renderHabits(); return; }
       const pr = t.closest("[data-pr]");
       if(pr){
-        const exId = pr.dataset.pr, R = TR_ROUTINE[cur], x = R.ex.find(z=>z.id===exId), box = pr.closest(".rt-ex"), tr = trSt();
+        const exId = pr.dataset.pr, R = TRR()[cur], x = R.ex.find(z=>z.id===exId), box = pr.closest(".rt-ex"), tr = trSt();
         let val = "";
         if(x.cardio){ const tt = box.querySelector('[data-f="t"]').value.trim(), pp = box.querySelector('[data-f="p"]').value.trim(); tr.last[exId] = {t:tt, p:pp}; val = tt ? tt+(pp?" · "+pp+"/km":"") : (pp?pp+"/km":""); }
         else { const v = box.querySelector('[data-f="v"]').value.trim(); tr.last[exId] = {v}; val = v ? v+" kg" : ""; }
@@ -4396,7 +4486,16 @@
         tr.prs.push({id:uid(), ex:exId, name:x.t, key:todayK, val}); save(); draw(); renderHabits(); toast("🏆 PR guardado · +20 XP Físico"); return;
       }
     });
+    ov.addEventListener("input", e=>{
+      if(!editing) return; const t = e.target, R0 = trOwn()[cur];
+      const rf = t.closest("[data-rf]"), ef = t.closest("[data-ef]");
+      if(rf){ const k = rf.dataset.rf;
+        if(k==="esct"){ if(R0.esc) R0.esc.t = t.value; }
+        else if(k==="xp") R0.xp = +t.value; else if(k==="cyc") R0.cyc = t.value; else R0[k] = t.value; save(); }
+      else if(ef){ const x = R0.ex[+t.closest("[data-ei]").dataset.ei]; if(x){ if(ef.dataset.ef==="note"){ if(t.value) x.note = t.value; else delete x.note; } else x.t = t.value; save(); } }
+    });
     ov.addEventListener("change", e=>{
+      if(editing) return;
       const f = e.target.closest("[data-f]"); if(!f) return; const box = f.closest(".rt-ex"), tr = trSt(), id = box.dataset.ex, cur0 = tr.last[id]||{};
       cur0[f.dataset.f] = f.value; tr.last[id] = cur0; save();
     });
@@ -4419,10 +4518,10 @@
     const add = (a,n,hi)=>{ base[a]+=n; if(hi) elig[a]+=n; };
     (state.habits||[]).forEach(h=>{
       const ks = Object.keys(h.logs||{}).filter(k=>h.logs[k]), nm = h.name||"";
-      if(/^ejercic/i.test(nm)) ks.forEach(k=>{ const ty = h.tr ? h.tr[k] : null, T = ty ? TR_TYPES[ty] : null; add("fis", T ? T.xp : 15, !!(T && T.hi)); });
+      if(/^ejercic/i.test(nm)) ks.forEach(k=>{ const ty = h.tr ? h.tr[k] : null, T = ty ? TRT()[ty] : null; add("fis", T ? T.xp : 15, !!(T && T.hi)); });
       else if(/hidrat|descans|duch/i.test(nm)) add("fis", ks.length*15);
       else if(/estudi/i.test(nm)) add("int", ks.length*20);
-      else if(/lectur/i.test(nm)) ks.forEach(k=>{ const v = h.lvl ? h.lvl[k] : undefined; if(v===1) add("int",8); else if(v===3) add("int",35,true); else add("int",20); });
+      else if(/lectur/i.test(nm)) ks.forEach(k=>{ const v = h.lvl ? h.lvl[k] : undefined; if(v===1) add("int",8); else if(v===2) add("int",14); else if(v===3) add("int",22); else if(v===4) add("int",35,true); else add("int",20); });
       else if(/meditaci|abstin|m[oó]vil|cuaderno/i.test(nm)) add("esp", ks.length*15);
       else if(/^orden/i.test(nm)){ ks.forEach(k=>{ if(!h.frac || h.frac[k]===undefined) add("ord",15); });
         Object.keys(h.frac||{}).forEach(k=>{ if(h.frac[k]>=0.999) add("ord",15); }); }   // bono +15 por cierre completo del día
@@ -4432,7 +4531,7 @@
     add("ord", rocks*15);
     let mis = 0; Object.keys(state.hogarMis||{}).forEach(k=>{ if(state.hogarMis[k] && state.hogarMis[k].done) mis++; });
     add("ord", mis*15);
-    Object.keys((state.maint&&state.maint.done)||{}).forEach(k=>{ const id = k.split("|")[0]; add("ord", MXP[id]||15, !!MDEEP[id]); });
+    Object.keys((state.maint&&state.maint.done)||{}).forEach(k=>{ const id = k.split("|")[0]; add("ord", mxp(id), mdeep(id)); });
     // días de alto cumplimiento (≥85% de hábitos): +20 XP
     try{
       let first = null; (state.habits||[]).forEach(h=>Object.keys(h.logs||{}).forEach(k=>{ if(h.logs[k] && (first===null||k<first)) first = k; }));
@@ -4470,35 +4569,62 @@
   document.addEventListener("click", e=>{ if(e.target.closest("#nvlBadge")){ const t = document.querySelector('.tab-btn[data-view="habitos"]'); if(t) t.click(); const b = document.getElementById("rpgBox"); if(b) b.scrollIntoView({behavior:"smooth",block:"start"}); } });
 
   /* ============ SISTEMA DE MANTENIMIENTO DEL HOGAR ============ */
-  const MAINT = {
-    d:[{id:"d1",t:"Tender cama al despertar"},{id:"d2",t:"Platos al día (cero loza sucia)"},{id:"d3",t:"Ordenar escritorio y espacio de trabajo al cerrar turno (9:05 PM)"}],
-    i:[{id:"i1",t:"Barrer/trapear zonas de tránsito"},{id:"i2",t:"Repaso rápido de baño (lavamanos/inodoro)"},{id:"i3",t:"Ciclo de lavandería (poner/colgar o descolgar/doblar)"}],
-    w:[{id:"w1",dow:1,t:"Lunes · Cocina a fondo"},{id:"w2",dow:2,t:"Martes · Lavandería ropa + tender"},{id:"w3",dow:3,t:"Miércoles · Pisos completos + doblar ropa"},{id:"w4",dow:4,t:"Jueves · Lavandería sábanas/toallas"},{id:"w5",dow:5,t:"Viernes · Baño a fondo + basura general + doblar sábanas"},{id:"w6",dow:6,t:"Sábado AM · Mercado y reposición"}],
-    q:[{id:"q1",t:"Limpiar interior de refrigeradora y alacena"},{id:"q2",t:"Vidrios y ventanas"},{id:"q3",t:"Desinfectar tachos y lavar alfombras/zapatillas"}]};
-  const MXP = {d1:8,d2:15,d3:8,i1:15,i2:15,i3:15,w1:30,w2:15,w3:30,w4:15,w5:30,w6:15,q1:30,q2:30,q3:30};
-  const MDEEP = {w1:1,w3:1,w5:1,q1:1,q2:1,q3:1};
-  const MAINT_TABS = [["d","Diario"],["i","Interdiario"],["w","Semanal"],["q","Quincenal"]];
-  let maintTab = "d";
+  const M_D = (id,t,xp)=>({id,cad:"d",t,xp});
+  const M_W = (id,dow,tm,t,xp)=>({id,cad:"w",dow,tm,t,xp});
+  const M_C = (id,days,t,xp)=>({id,cad:"c",days,t,xp});
+  const MAINT_OWNER = [
+    M_D("d1","Tender cama al despertar",8), M_D("d2","Platos al día (cero loza sucia)",15), M_D("d3","Ordenar escritorio y espacio de trabajo (9:05 PM)",8),
+    M_W("w1b",1,"10:45","Orden express sala / escritorio (AM)",8), M_W("w1",1,"21:05","Cocina a fondo (PM)",30),
+    M_W("w2",2,"10:15","Lavandería Ronda 1 · poner / colgar (AM)",15), M_W("w2b",2,"21:05","Limpieza del cuarto (sacudir muebles, ordenar superficies/clóset, barrer dormitorio)",15),
+    M_W("w3b",3,"10:45","Descolgar y doblar ropa · Ronda 1",15), M_W("w3",3,"21:05","Pisos completos · Ronda 1 (barrer y trapear todo el depa)",30),
+    M_W("w4",4,"10:15","Lavandería Ronda 2 · sábanas / toallas (AM)",15), M_W("w4b",4,"10:45","Repaso rápido de baño",15),
+    M_W("w5",5,"10:45","Baño a fondo",30), M_W("w5b",5,"11:05","Basura general",15), M_W("w5c",5,"21:05","Cambiar sábanas del cuarto",15), M_W("w5d",5,"21:15","Descolgar / doblar toallas",15),
+    M_W("w6b",6,"09:30","Pisos completos · Ronda 2 (barrer y trapear para el fin de semana)",30), M_W("w6",6,"10:30","Compras de mercado / reposición (tarde y noche libres)",15),
+    M_C("q1",15,"Interior de refrigeradora y alacena",30), M_C("q2",15,"Limpiar vidrios y ventanas",30), M_C("q3",15,"Lavar zapatillas y alfombras pequeñas",30),
+    M_C("m1",30,"Limpieza profunda detrás de muebles / electrodomésticos",30), M_C("m2",30,"Desinfectar tachos y campana / filtros",30), M_C("m3",30,"Depurar objetos / papeles",15)];
+  const MAINT_GENERIC = [
+    M_D("d1","Tender cama",8), M_D("d2","Lavar los platos",15), M_D("d3","Ordenar el espacio de trabajo",8),
+    M_W("w1",1,"19:00","Limpiar la cocina a fondo",30), M_W("w2",2,"10:00","Lavandería",15), M_W("w3",3,"19:00","Barrer y trapear pisos",30),
+    M_W("w4b",4,"19:00","Repaso rápido de baño",15), M_W("w5",5,"19:00","Limpiar el baño a fondo",30), M_W("w5b",5,"19:30","Sacar la basura general",15),
+    M_W("w6",6,"10:00","Compras de mercado / reposición",15),
+    M_C("q1",15,"Interior de refrigeradora y alacena",30), M_C("q2",15,"Limpiar vidrios y ventanas",30),
+    M_C("m1",30,"Limpieza profunda detrás de muebles",30), M_C("m3",30,"Depurar objetos / papeles",15)];
+  const mCfg = () => (state.maintCfg && state.maintCfg.tasks) ? state.maintCfg.tasks : (profileOwner() ? MAINT_OWNER : MAINT_GENERIC);
+  const mById = id => mCfg().find(x=>x.id===id) || {id, t:id, cad:(id[0]==="d"?"d":id[0]==="w"?"w":"c"), xp:15};
+  const mxp = id => mById(id).xp || 15, mdeep = id => mxp(id)>=30;
   function mDone(){ if(!state.maint) state.maint = {done:{}}; if(!state.maint.done) state.maint.done = {}; return state.maint.done; }
-  function mActiveKey(cad, it, now){
-    const D = mDone(), today = todayKey(new Date(now));
-    if(cad==="d") return D[it.id+"|"+today] ? it.id+"|"+today : null;
-    if(cad==="w"){ const k = it.id+"|"+getWeekKey(new Date(now)); return D[k] ? k : null; }
-    const win = cad==="i" ? 48*3600e3 : 14*86400e3;
-    return Object.keys(D).find(k=>k.indexOf(it.id+"|")===0 && now-D[k]<win) || null;
+  const mStamp = (it,key) => it.cad==="w" ? getWeekKey(new Date(key+"T00:00:00")) : key;
+  // tareas visibles del día: fijas diarias + las del calendario semanal de hoy + ciclos que pasaste a hoy
+  function maintTasks(key){
+    const dow = new Date(key+"T00:00:00").getDay(), cfg = mCfg();
+    const d = cfg.filter(x=>x.cad==="d"), w = cfg.filter(x=>x.cad==="w" && x.dow===dow).sort((a,b)=>(a.tm||"").localeCompare(b.tm||""));
+    const ex = (((state.maint||{}).today||{})[key]||[]).map(id=>cfg.find(x=>x.id===id)).filter(Boolean);
+    return d.concat(w, ex);
   }
-  // tareas visibles del día: 3 fijas diarias + la tarea variable del calendario semanal (lun–sáb)
-  function maintTasks(key){ const dow = new Date(key+"T00:00:00").getDay(), v = MAINT.w.find(x=>x.dow===dow); return MAINT.d.concat(v?[v]:[]); }
-  function maintTaskDone(it, key){ const D = mDone(); return it.id[0]==="d" ? !!D[it.id+"|"+key] : !!D[it.id+"|"+getWeekKey(new Date(key+"T00:00:00"))]; }
+  function maintTaskDone(it, key){ return !!mDone()[it.id+"|"+mStamp(it,key)]; }
   function maintSched(key){ const ts = maintTasks(key), dn = ts.filter(it=>maintTaskDone(it,key)).length; return {done:dn, total:ts.length, tasks:ts}; }
   function maintDayComplete(key){ if(!state.maintStart || key<state.maintStart) return false; const m = maintSched(key); return m.total>0 && m.done===m.total; }
   function maintToggle(it, key){
-    const D = mDone(), stamp = it.id[0]==="w" ? getWeekKey(new Date(key+"T00:00:00")) : key, k = it.id+"|"+stamp;
+    const D = mDone(), k = it.id+"|"+mStamp(it,key);
     if(D[k]) delete D[k]; else D[k] = key===todayKey(new Date()) ? Date.now() : new Date(key+"T12:00:00").getTime();
     const e = hmGet(key,true), m = maintSched(key); e.done = m.total>0 && m.done===m.total;
     ordenSync();
   }
-  function hStepDone(key){ const v = maintTasks(key)[3]; return v ? maintTaskDone(v,key) : false; }
+  function hStepDone(key, id){ const v = maintTasks(key).find(x=>x.id===id); return v ? maintTaskDone(v,key) : false; }
+  // ciclos (quincenales / mensuales): última vez = fecha más reciente marcada
+  function cycLast(id){ let best = ""; Object.keys(mDone()).forEach(k=>{ if(k.indexOf(id+"|")===0){ const st = k.slice(id.length+1); if(/^\d{4}-\d\d-\d\d$/.test(st) && st>best) best = st; } }); return best||null; }
+  function cycInfo(it){
+    const last = cycLast(it.id), today = todayKey(new Date()), n = it.days||15;
+    if(!last) return {last:null, age:null, left:null, n, st:"none"};
+    const age = Math.round((new Date(today+"T00:00:00")-new Date(last+"T00:00:00"))/864e5), left = n-age;
+    return {last, age, left, n, st: left<0?"over":(left<=3?"soon":"ok")};
+  }
+  function cycDue(){ return mCfg().filter(x=>x.cad==="c").map(it=>Object.assign({it}, cycInfo(it))).filter(c=>c.st!=="ok"); }
+  function maintAddToday(id){
+    const m = state.maint || (state.maint = {done:{}}); if(!m.today) m.today = {};
+    const k = todayKey(new Date()), a = m.today[k] || (m.today[k] = []), i = a.indexOf(id);
+    if(i>=0){ if(!maintTaskDone(mById(id),k)) a.splice(i,1); } else a.push(id);
+  }
   function ordenSync(){
     const h = state.habits.find(x=>/^orden/i.test(x.name||"")); if(!h) return false;
     const today = todayKey(new Date()); if(!state.maintStart) state.maintStart = today;
@@ -4522,31 +4648,100 @@
     const wk = hogarWeek(key), unlocked = wk.n>=5, isToday = key===todayKey(new Date());
     const dayName = new Date(key+"T00:00:00").toLocaleDateString("es-PE",{weekday:"long"}), letters = ["L","M","X","J","V"];
     const ms = maintSched(key);
-    const rows = ms.tasks.map(it=>{ const on = maintTaskDone(it,key), deep = MDEEP[it.id];
-      return `<div class="mt-row ${on?"on":""} ${it.id[0]==="w"?"today":""}" data-mid="${it.id}"><span class="mt-ck">${on?"✓":""}</span><span class="mt-t">${escHtml(it.t)}</span><span class="mt-xp ${deep?"deep":""}">+${MXP[it.id]}${deep?" ⭐":""}</span></div>`; }).join("");
-    const sun = dow===0 ? `<div class="mt-row" style="cursor:default;"><span class="mt-t">Domingo</span><span class="mt-gold">🌴 Domingo Libre Protegido</span></div>` : "";
+    const rows = ms.tasks.map(it=>{ const on = maintTaskDone(it,key), deep = mdeep(it.id);
+      return `<div class="mt-row ${on?"on":""} ${it.cad==="w"?"today":""}" data-mid="${it.id}"><span class="mt-ck">${on?"✓":""}</span><span class="mt-t">${it.tm&&it.cad==="w"?`<small class="mt-tm">${it.tm}</small> `:""}${it.cad==="c"?"🔁 ":""}${escHtml(it.t)}</span><span class="mt-xp ${deep?"deep":""}">+${mxp(it.id)}${deep?" ⭐":""}</span></div>`; }).join("");
+    const sun = dow===0 ? `<div class="mt-row" style="cursor:default;"><span class="mt-t">Domingo</span><span class="mt-gold">🌴 Domingo Libre Protegido · Cero limpieza pesada</span></div>` : "";
     const week = `<div class="hg-week"><div class="top"><span>Domingo Libre Desbloqueado (<b>${wk.n}/5</b> L–V)</span><span>${unlocked?"🔓 <b>Desbloqueado</b>":"<b>"+wk.pct+"%</b>"}</span></div>
       <div class="hg-bar"><i style="width:${wk.pct}%"></i></div>
       <div class="hg-dots">${wk.days.map((d,i)=>`<span class="${d.on?"on":""} ${d.k===key?"cur":""}">${letters[i]}</span>`).join("")}</div></div>`;
-    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🧹 Mantenimiento del Hogar · ${isToday?"Hoy":dayName}</b><span class="mt-n">${isToday?dayName+" · ":""}${ms.done}/${ms.total} · Ligeras +8 · Medias +15 · Profundas ⭐ +30 XP</span></div>${rows}${sun}
-      <div class="hg-row"><span class="lbl">Responsable</span>${HOGAR_WHO.map(w=>`<button type="button" class="hg-pill ${who===w?"sel":""}" data-who="${w}">${w}</button>`).join("")}</div>${week}</div>`;
+    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🧹 Mantenimiento del Hogar · ${isToday?"Hoy":dayName}</b><span class="mt-n">${isToday?dayName+" · ":""}${ms.done}/${ms.total} · Ligeras +8 · Medias +15 · Profundas ⭐ +30 XP</span><button type="button" class="cy-btn" data-medit="1">✎ Editar</button></div>${rows}${sun}
+      <div class="hg-row"><span class="lbl">Responsable</span>${hogarWho().map(w=>`<button type="button" class="hg-pill ${who===w?"sel":""}" data-who="${escAttr(w)}">${escHtml(w)}</button>`).join("")}</div>${week}</div>`;
+    renderCiclos();
+  }
+  function cycAgeTxt(c, doneToday){
+    if(doneToday) return {c:"ok", t:"✓ Hecho hoy"};
+    if(c.st==="none") return {c:"none", t:"Sin registro · pendiente"};
+    if(c.st==="over") return {c:"over", t:`Hace ${c.age} d · vencida (+${-c.left} d)`};
+    if(c.st==="soon") return {c:"soon", t:`Hace ${c.age} d · vence en ${c.left} d`};
+    return {c:"ok", t:`Hace ${c.age} d · faltan ${c.left} d`};
+  }
+  function renderCiclos(){
+    const box = document.getElementById("ciclosCard"); if(!box) return;
+    const today = todayKey(new Date()), cyc = mCfg().filter(x=>x.cad==="c"), inToday = (((state.maint||{}).today||{})[today]||[]);
+    const days = Array.from(new Set(cyc.map(x=>x.days||15))).sort((a,b)=>a-b);
+    let nOk = 0, nDue = 0;
+    const groups = days.map(n=>{
+      const rows = cyc.filter(x=>(x.days||15)===n).map(it=>{
+        const c = cycInfo(it), dn = maintTaskDone(it,today), a = cycAgeTxt(c, dn); if(a.c==="ok") nOk++; else nDue++;
+        const btn = dn ? "" : `<button type="button" class="cy-btn ${inToday.indexOf(it.id)>=0?"on":""}" data-cyct="${it.id}">${inToday.indexOf(it.id)>=0?"✓ En hoy":"+ Pasar a hoy"}</button>`;
+        return `<div class="cy-row"><span class="cy-ck ${dn?"on":""}" data-cyc="${it.id}" title="Marcar como hecho hoy">${dn?"✓":""}</span><span class="mt-t">${escHtml(it.t)}<small class="cy-xp">+${mxp(it.id)}${mdeep(it.id)?" ⭐":""} XP</small></span><span class="cy-age ${a.c}">${a.t}</span>${btn}</div>`; }).join("");
+      return `<div class="cy-sub">${n===15?"Quincenales · cada 15 días":n===30?"Mensuales · cada 30 días":"Cada "+n+" días"}</div>${rows}`;
+    }).join("");
+    box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🔁 Ciclos Quincenales (15d) y Mensuales (30d)</b><span class="mt-n">${nOk} al día · ${nDue} por atender</span></div>${groups||'<div class="hint" style="padding:8px 2px;">Sin ciclos. Agrégalos con ✎ Editar.</div>'}</div>`;
   }
   function hogarRefresh(){ save(); renderHogarMis(); renderTimeline(); renderAgendaKPIs(); renderProdTrend(); try{ renderHabSync(); renderHabits(); }catch(_){} }
   document.getElementById("hogarCard").addEventListener("click", ev=>{
     const key = todayKey(currentDate), w = ev.target.closest("[data-who]"), r = ev.target.closest("[data-mid]");
+    if(ev.target.closest("[data-medit]")){ maintEditModal(); return; }
     if(!w && !r) return;
     if(key>todayKey(new Date())){ toast("No puedes registrar días futuros"); return; }
     if(w) hmGet(key,true).who = w.dataset.who;
     else { const it = maintTasks(key).find(x=>x.id===r.dataset.mid); if(it) maintToggle(it, key); }
     hogarRefresh();
   });
+  document.getElementById("ciclosCard").addEventListener("click", ev=>{
+    const today = todayKey(new Date());
+    if(ev.target.closest("[data-medit]")){ maintEditModal(); return; }
+    const ck = ev.target.closest("[data-cyc]"), tb = ev.target.closest("[data-cyct]");
+    if(ck){ const it = mById(ck.dataset.cyc); maintToggle(it, today); hogarRefresh(); }
+    else if(tb){ maintAddToday(tb.dataset.cyct); hogarRefresh(); }
+  });
+  function maintEditModal(){
+    let tasks = JSON.parse(JSON.stringify(mCfg()));
+    const ov = document.createElement("div"); ov.className = "modal-overlay open rt-ov"; document.body.appendChild(ov);
+    const DOW = [[1,"Lun"],[2,"Mar"],[3,"Mié"],[4,"Jue"],[5,"Vie"],[6,"Sáb"]], XPS = [[8,"Ligera +8"],[15,"Media +15"],[30,"Profunda +30"]];
+    const opt = (list,v)=>list.map(o=>`<option value="${o[0]}" ${String(o[0])===String(v)?"selected":""}>${o[1]}</option>`).join("");
+    function row(x,i){
+      return `<div class="me-row" data-i="${i}"><input data-f="t" maxlength="120" value="${escAttr(x.t)}" placeholder="Nombre de la tarea">
+        <select data-f="xp">${opt(XPS, x.xp>=30?30:x.xp>=15?15:8)}</select>
+        ${x.cad==="w"?`<select data-f="dow">${opt(DOW,x.dow)}</select><input data-f="tm" type="time" value="${escAttr(x.tm||"10:00")}">`:""}
+        ${x.cad==="c"?`<span class="me-d">cada <input data-f="days" type="number" min="2" max="365" value="${x.days||15}"> d</span>`:""}
+        <button type="button" class="me-x" data-del="${i}" title="Quitar">✕</button></div>`;
+    }
+    function group(cad,label){
+      const idx = tasks.map((x,i)=>i).filter(i=>tasks[i].cad===cad);
+      if(cad==="w") idx.sort((a,b)=>(tasks[a].dow-tasks[b].dow)||(tasks[a].tm||"").localeCompare(tasks[b].tm||""));
+      return `<div class="cy-sub">${label}</div>${idx.map(i=>row(tasks[i],i)).join("")}<button type="button" class="cy-btn" data-add="${cad}">+ Agregar</button>`;
+    }
+    function draw(){
+      ov.innerHTML = `<div class="modal" style="max-width:760px;max-height:90vh;overflow-y:auto;"><h3 style="margin:0 0 4px;">✎ Tareas del hogar</h3>
+        <div class="hint" style="margin-bottom:8px;">Edita, agrega o quita tareas. Los datos ya marcados no se borran. Domingo queda libre de tareas semanales.</div>
+        ${group("d","Diarias (cada 24 h)")}${group("w","Calendario semanal (lunes a sábado)")}${group("c","Ciclos (cada N días)")}
+        <div style="display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap;"><button class="btn ghost" data-reset>↺ Restaurar plantilla</button><span><button class="btn ghost" data-x>Cancelar</button> <button class="btn" data-save>Guardar</button></span></div></div>`;
+    }
+    ov.addEventListener("click", e=>{
+      const t = e.target;
+      if(t===ov || t.hasAttribute("data-x")){ ov.remove(); return; }
+      const d = t.closest("[data-del]"); if(d){ tasks.splice(+d.dataset.del,1); draw(); return; }
+      const a = t.closest("[data-add]");
+      if(a){ const cad = a.dataset.add, id = (cad==="d"?"d":cad==="w"?"w":"c")+"x"+uid().slice(0,5);
+        tasks.push(cad==="d"?{id,cad,t:"",xp:15}:cad==="w"?{id,cad,dow:1,tm:"10:00",t:"",xp:15}:{id,cad,days:15,t:"",xp:15}); draw(); return; }
+      if(t.hasAttribute("data-reset")){ if(confirm("¿Restaurar la plantilla original de tareas del hogar? Tus marcas ya registradas no se borran.")){ tasks = JSON.parse(JSON.stringify(profileOwner()?MAINT_OWNER:MAINT_GENERIC)); draw(); } return; }
+      if(t.hasAttribute("data-save")){
+        tasks = tasks.filter(x=>String(x.t||"").trim());
+        state.maintCfg = {tasks}; save(); ov.remove(); hogarRefresh(); toast("Tareas del hogar guardadas"); }
+    });
+    ov.addEventListener("input", e=>{ const f = e.target.closest("[data-f]"); if(!f) return; const r = f.closest("[data-i]"), x = tasks[+r.dataset.i], k = f.dataset.f;
+      x[k] = (k==="xp"||k==="dow"||k==="days") ? (+f.value||x[k]) : f.value; });
+    draw();
+  }
   function renderHabSync(){
     const el = document.getElementById("habSync"); if(!el) return;
     const key = todayKey(new Date()), rocks = (state.bigRocks[key]||[]).filter(r=>String(r.text||"").trim()), rd = rocks.filter(r=>r.done).length, hg = hogarCounts(key);
-    if(isDayDisabled(key) || (!rocks.length && !HOGAR_DAYS[hogarDow(key)])){ el.style.display="none"; return; }
+    if(isDayDisabled(key) || (!rocks.length && !hogarHas(key))){ el.style.display="none"; return; }
     el.style.display = "flex";
     el.innerHTML = `<span>Suma al estado del día:</span><span>🎯 Victorias <b>${rd}/${rocks.length||3}</b></span>`+
-      (HOGAR_DAYS[hogarDow(key)] ? `<span>🏠 Mantenimiento <b>${hg.done?"✓":"pendiente"}</b></span>` : `<span>🌴 Domingo libre</span>`)+
+      (hogarHas(key) ? `<span>🏠 Mantenimiento <b>${hg.done?"✓":"pendiente"}</b></span>` : `<span>🌴 Domingo libre</span>`)+
       `<span style="color:var(--text-faint)">3/3 victorias y misión cumplida dan +5 pts cada una al estado ejecutivo</span>`;
   }
 
@@ -4557,7 +4752,7 @@
     return r || [0,1,2].map(()=>({id:null, text:"", done:false}));
   }
   const ROCK_HINTS = [
-    "Ej. Enviar audio de alineación de marca a Carlos",
+    (profileOwner() ? "Ej. Enviar audio de alineación de marca a Carlos" : "Ej. Enviar la propuesta al cliente"),
     "Ej. Cumplir el turno laboral completo sin pendientes domésticos",
     "Ej. Definir la compra de la laptop"
   ];
@@ -4594,7 +4789,6 @@
   function renderRockPills(){
     const box = document.getElementById("rockPills"); if(!box) return;
     const key = todayKey(currentDate), arr = getRocks(key,false), has = t => arr.some(r=>r.text.toLowerCase().indexOf(t.toLowerCase())===0);
-    const hg = HOGAR_DAYS[hogarDow(key)];
     const we = isWeekendKey(key), dowR = hogarDow(key);
     let defs;
     if(we){
@@ -4976,28 +5170,55 @@
   const nextDay = (d,n)=>{ const x = new Date(d); x.setDate(x.getDate()+(n===undefined?1:n)); return x; };
 
   /* ---- SEMANA: tablero L–D ---- */
+  function wkLoad(k){
+    const ag = (state.agenda[k]||[]).filter(i=>i.status!=="cancelado" && i.status!=="reprogramado").length;
+    const hg = (hogarDow(k)===0 || isDayDisabled(k)) ? 0 : hogarVars(k).length;
+    const rk = (state.bigRocks[k]||[]).filter(r=>String(r.text||"").trim()).length;
+    return {n:ag+hg+rk, ag, hg, rk};
+  }
+  const WK_OVER = 9, WK_HIGH = 7;
+  function wkPendQ2(){ return (state.ptasks||[]).filter(t=>t.q==="q2" && !t.done && !t.sched && ptMatches(t, periodDates.week)); }
+  function wkAutoPlace(){
+    const mon = getWeekStart(periodDates.week), tk = todayKey(new Date()), pend = wkPendQ2();
+    if(!pend.length){ toast("No hay tareas Q2 sin fecha en esta semana"); return; }
+    const days = [];
+    for(let i=0;i<6;i++){ const k = todayKey(nextDay(mon,i)); if(k<tk || isDayDisabled(k)) continue; const we = i===5; if(k===tk && !we && nowMin()>=11*60) continue; days.push({k, we, ld:wkLoad(k).n}); }
+    if(!days.length){ toast("No quedan ventanas libres esta semana (mañanas L–V o sábado AM)"); return; }
+    let placed = 0;
+    pend.forEach(t=>{
+      const c = days.filter(d=>d.we || d.ld<WK_OVER).sort((a,b)=>a.ld-b.ld || a.k.localeCompare(b.k))[0]; if(!c) return;
+      const item = {id:uid(), time:c.we?"11:00":"09:30", title:t.text, type:"personal", status:"pendiente", taskId:t.id};
+      getAgendaList(c.k).push(item); t.slot = c.we?"sab":"am"; t.sched = {date:c.k, itemId:item.id}; c.ld++; placed++;
+    });
+    save(); renderPeriodView(); toast(placed ? placed+" tarea"+(placed===1?"":"s")+" Q2 ubicada"+(placed===1?"":"s")+" en ventanas libres" : "Todas las ventanas L–V están sobrecargadas");
+  }
   function renderWeekBoard(){
     const mon = getWeekStart(periodDates.week), monK = todayKey(mon), todayK = todayKey(new Date());
     const wk = hogarWeek(monK), unlocked = wk.n>=5, ob = opBlock();
     const names = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"], letters = ["L","M","X","J","V"];
+    const loads = [0,1,2,3,4].map(i=>{ const k = todayKey(nextDay(mon,i)); return Object.assign({k, nm:names[i]}, wkLoad(k)); });
+    const over = loads.filter(l=>l.n>=WK_OVER), high = loads.filter(l=>l.n>=WK_HIGH && l.n<WK_OVER), pend = wkPendQ2();
+    const ovTxt = over.length ? `<span class="wk-warn bad">⚠ Sobrecarga: ${over.map(l=>l.nm+" ("+l.n+")").join(", ")}</span>` : (high.length ? `<span class="wk-warn mid">Carga alta: ${high.map(l=>l.nm+" ("+l.n+")").join(", ")}</span>` : `<span class="wk-warn ok">✓ Carga L–V equilibrada</span>`);
     document.getElementById("weekProgress").innerHTML = `<div class="hg-card" style="margin-top:0;"><div class="hg-week" style="margin-top:0;padding-top:0;border-top:none;"><div class="top"><span>Semana · <b>${wk.n}/5</b> misiones L–V</span><span>${unlocked?"🔓 <b>Domingo Libre Desbloqueado</b>":"<b>"+wk.pct+"%</b> Domingo Libre Desbloqueado"}</span></div>
       <div class="hg-bar"><i style="width:${wk.pct}%"></i></div>
-      <div class="hg-dots">${wk.days.map((d,i)=>`<span class="${d.on?"on":""}">${letters[i]}</span>`).join("")}</div></div></div>`;
+      <div class="hg-dots">${wk.days.map((d,i)=>`<span class="${d.on?"on":""}">${letters[i]}</span>`).join("")}</div>
+      <div class="wk-tools">${ovTxt}<button type="button" class="btn small" id="wkAuto" ${pend.length?"":"disabled"} title="Asigna tareas Q2 sin fecha a mañanas L–V o Sábado AM, según la carga de cada día">⚡ Auto-ubicar pendientes${pend.length?" ("+pend.length+")":""}</button></div></div></div>`;
     let html = "";
     for(let i=0;i<7;i++){
       const d = nextDay(mon,i), k = todayKey(d), dow = d.getDay(), we = isWkndD(d), sun = dow===0;
       const rocks = (state.bigRocks[k]||[]).filter(r=>String(r.text||"").trim());
-      const hm = hmGet(k,false), steps = (HOGAR_DAYS[dow]||{steps:[]}).steps, log = state.blockLog[k]||{};
-      const okW = ob && log[ob.id];
+      const steps = hogarSteps(k), log = state.blockLog[k]||{}, okW = ob && log[ob.id], ld = wkLoad(k), ms = maintSched(k);
+      const lcls = (!we && ld.n>=WK_OVER) ? "bad" : (!we && ld.n>=WK_HIGH) ? "mid" : "";
       const work = we ? `<div class="wk-sec off">🌴 Sin trabajo</div>` : `<div class="wk-sec work ${okW?"ok":""}">💼 Turno ${ob?ob.start+"–"+ob.end:"11:30–21:00"}${okW?" ✓":""}<small>En turno · protegido</small></div>`;
       const hog = sun ? `<div class="wk-sunb">🌴 Domingo Libre Protegido${unlocked?" · 🔓":""}</div>`
-        : (steps.length ? `<div class="wk-lbl">Hogar</div>`+steps.map(st=>`<div class="wk-st ${hStepDone(k)?"on":""}"><b>${st.time}</b> ${escHtml(st.l)}</div>`).join("") : "");
+        : `<div class="wk-lbl">Hogar · ${ms.done}/${ms.total}</div>`+steps.map(st=>`<div class="wk-st ${hStepDone(k,st.id)?"on":""}"><b>${st.time}</b> ${escHtml(st.l)}</div>`).join("");
       const sched = (state.agenda[k]||[]).filter(it=>it.taskId).map(it=>`<div class="wk-r">📌 ${escHtml(it.title)}</div>`).join("");
       const rk = rocks.length ? rocks.map(r=>`<div class="wk-r ${r.done?"on":""}">${r.done?"✓":"○"} ${escHtml(r.text)}</div>`).join("") : `<div class="wk-r none">— sin victorias</div>`;
-      html += `<div class="wk-col ${k===todayK?"today":""} ${sun?"sun":""}" data-day="${k}"><div class="wk-h"><span>${names[i]}</span><span>${d.getDate()}</span></div>${work}${hog}<div class="wk-lbl">Big Rocks</div>${rk}${sched}</div>`;
+      html += `<div class="wk-col ${k===todayK?"today":""} ${sun?"sun":""}" data-day="${k}"><div class="wk-h"><span>${names[i]}</span><span>${d.getDate()}</span></div>${lcls?`<div class="wk-load ${lcls}" title="Agenda ${ld.ag} · Hogar ${ld.hg} · Victorias ${ld.rk}">${lcls==="bad"?"⚠ Sobrecarga":"Carga alta"} · ${ld.n}</div>`:""}${work}${hog}<div class="wk-lbl">Big Rocks</div>${rk}${sched}</div>`;
     }
     document.getElementById("weekBoard").innerHTML = html;
   }
+  document.getElementById("weekProgress").addEventListener("click", ev=>{ if(ev.target.closest("#wkAuto")) wkAutoPlace(); });
   document.getElementById("weekBoard").addEventListener("click", ev=>{
     const c = ev.target.closest("[data-day]"); if(!c) return;
     currentDate = new Date(c.dataset.day+"T00:00:00");
@@ -5007,7 +5228,7 @@
   /* ---- Tareas con etiquetas de prioridad (Eisenhower compacto) ---- */
   let ptFilter = "all";
   const Q_LABEL = {q1:"Q1 · Hacer Hoy", q2:"Q2 · Agendar", q3:"Q3 · Compartir / Delegar", q4:"Q4 · Congelar"};
-  const Q3_WHO = ["Sandro","Caramelo","Carlos"];
+  const q3Who = () => profileOwner() ? ["Sandro","Caramelo","Carlos"] : [P_ME(), P_PARTNER(), "Otro"];
   function ptMatches(t, date){
     const k = {week:getWeekKey(date), month:getMonthKey(date), quarter:getQuarterKey(date), year:getYearKey(date)};
     return k[t.period]===t.key;
@@ -5041,7 +5262,7 @@
     t.q = nq;
     if(nq==="q1") ptToRocks(t);
     if(nq==="q2") ptSched(t, t.slot||"am");
-    if(nq==="q3" && !t.who) t.who = "Caramelo";
+    if(nq==="q3" && !t.who) t.who = q3Who()[1];
   }
   function renderPtasks(){
     const date = periodDates.week;
@@ -5058,7 +5279,7 @@
         const sd = t.sched ? new Date(t.sched.date+"T00:00:00").toLocaleDateString("es-PE",{weekday:"short",day:"numeric",month:"short"}) : "";
         sub = `<div class="pt-sub">Asignar a:<button type="button" class="pt-q ${(t.slot||"am")==="am"?"sel":""}" data-slot="am">Bloque AM</button><button type="button" class="pt-q ${t.slot==="sab"?"sel":""}" data-slot="sab">Sábado AM</button>${sd?`<span>📅 ${sd} · 10:30</span>`:""}</div>`;
       } else if(t.q==="q3"){
-        sub = `<div class="pt-sub">Responsable:${Q3_WHO.map(w=>`<button type="button" class="pt-q ${t.who===w?"sel":""}" data-who="${w}">${w}</button>`).join("")}</div>`;
+        sub = `<div class="pt-sub">Responsable:${q3Who().map(w=>`<button type="button" class="pt-q ${t.who===w?"sel":""}" data-who="${w}">${w}</button>`).join("")}</div>`;
       } else if(t.q==="q1"){
         sub = `<div class="pt-sub">${t.rock?"🎯 En Las 3 Victorias del Día":"Sin enviar (victorias llenas)"}</div>`;
       }
@@ -5126,7 +5347,70 @@
     }catch(e){ return {bud:0, exp:0}; }
   }
 
+  /* ---- MES: mapa de calor, domingos libres, ciclos por vencer, hábitos y presupuesto ---- */
+  function habRate(re, from, to, all){
+    const tk = todayKey(new Date()); let num = 0, den = 0;
+    (state.habits||[]).filter(h=>all || re.test(h.name||"")).forEach(h=>{ for(let d = new Date(from); d<=to; d = nextDay(d)){ const k = todayKey(d); if(k>tk) break; if(h.createdAt && k<String(h.createdAt).slice(0,10)) continue; if(isOffFor(h,k) || isDayDisabled(k)) continue; den++; num += hv(h,k); } });
+    return den ? Math.round(num/den*100) : null;
+  }
+  function renderMonthExtra(from, to){
+    const box = document.getElementById("monthExtra"); if(!box) return;
+    const tk = todayKey(new Date()), mk = getMonthKey(periodDates.month);
+    // mapa de calor
+    const lead = (from.getDay()+6)%7; let cells = "", sundays = "", okS = 0, totS = 0;
+    for(let i=0;i<lead;i++) cells += `<i class="hm-c e"></i>`;
+    for(let d = new Date(from); d<=to; d = nextDay(d)){
+      const k = todayKey(d), fut = k>tk, off = isDayDisabled(k);
+      let p = null; if(!fut && !off){ try{ p = computeDayProductivity(k).pct; }catch(e){} }
+      const cl = fut ? "f" : off||d.getDay()===0 && p===null ? "o" : p===null ? "n" : p>=85 ? "g4" : p>=70 ? "g3" : p>=40 ? "g2" : "g1";
+      cells += `<i class="hm-c ${cl} ${k===tk?"now":""}" title="${d.getDate()} · ${fut?"—":(p===null?"sin datos":p+"%")}">${d.getDate()}</i>`;
+      if(d.getDay()===0 && !fut && state.hogarStart && todayKey(nextDay(d,-6))>=state.hogarStart){ totS++; const ok = hogarWeek(k).n>=5; if(ok) okS++; sundays += `<span class="sd ${ok?"ok":""}">${d.getDate()} ${ok?"🔓":"🔒"}</span>`; }
+    }
+    // ciclos por vencer
+    const due = cycDue(), inToday = (((state.maint||{}).today||{})[tk]||[]);
+    const dueRows = due.map(c=>{ const a = cycAgeTxt(c, maintTaskDone(c.it,tk)), added = inToday.indexOf(c.it.id)>=0;
+      return `<div class="mo-row"><span>${escHtml(c.it.t)} <small style="color:var(--text-faint)">· cada ${c.n} d</small></span><span class="cy-age ${a.c}">${a.t}</span><button type="button" class="cy-btn ${added?"on":""}" data-agendar="${c.it.id}">${added?"✓ En hoy":"+ Agendar hoy"}</button></div>`; }).join("");
+    // hábitos y presupuesto
+    const gl = habRate(null, from, to, true), bd = finMonthBud(mk), bp = bd.bud>0 ? Math.round(bd.exp/bd.bud*100) : null;
+    const dim = to.getDate(), left = Math.max(0, dim - (mk===getMonthKey(new Date()) ? new Date().getDate() : dim));
+    box.innerHTML = `<div class="section-title" style="margin-top:22px;"><h2>Mapa de calor del mes <span class="hint">% de cumplimiento diario</span></h2></div>
+      <div class="panel-box"><div class="hm-h"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="hm-g">${cells}</div>
+      <div class="hm-leg"><i class="hm-c g1"></i>&lt;40 <i class="hm-c g2"></i>40–69 <i class="hm-c g3"></i>70–84 <i class="hm-c g4"></i>≥85 <i class="hm-c o"></i>libre</div>
+      <div class="hm-sun"><b>🌴 Domingos Libres logrados: ${totS?okS+"/"+totS:"—"}</b>${sundays}</div></div>
+      <div class="section-title" style="margin-top:22px;"><h2>Ciclos por vencer <span class="hint">quincenales y mensuales</span></h2></div>
+      <div class="panel-box">${dueRows || '<div class="hint">✓ Todos los ciclos están al día.</div>'}</div>
+      <div class="section-title" style="margin-top:22px;"><h2>Hábitos y presupuesto</h2></div>
+      <div class="panel-box"><div class="mo-row"><span>Hábitos del mes</span><span><b>${gl===null?"—":gl+"%"}</b></span></div>
+      <div class="mo-row"><span>Presupuesto neto personal</span><span>${bd.bud>0?`<b>${bp}%</b> usado · ${finMoney(bd.exp)} de ${finMoney(bd.bud)} · ${left} día${left===1?"":"s"} restante${left===1?"":"s"}`:"sin presupuesto definido"}</span></div></div>`;
+  }
+  document.getElementById("monthExtra").addEventListener("click", ev=>{
+    const b = ev.target.closest("[data-agendar]"); if(!b) return;
+    maintAddToday(b.dataset.agendar); save(); renderMonthPanel(); try{ renderHogarMis(); }catch(_){}
+  });
   /* ---- MES: resumen automático ---- */
+  function habRateOne(h, from, to){
+    const tk = todayKey(new Date()); let num = 0, den = 0;
+    for(let d = new Date(from); d<=to; d = nextDay(d)){ const k = todayKey(d); if(k>tk) break; if(h.createdAt && k<String(h.createdAt).slice(0,10)) continue; if(isOffFor(h,k)) continue; den++; num += hv(h,k); }
+    return den ? {pct:Math.round(num/den*100), den} : null;
+  }
+  const ringCol = p => p>=70 ? "#10b981" : "#EAB308";
+  function ringHtml(pct, label){
+    const c = 2*Math.PI*22, v = pct===null ? 0 : pct;
+    return `<div class="rg"><svg width="60" height="60" viewBox="0 0 56 56"><circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"/><circle cx="28" cy="28" r="22" fill="none" stroke="${pct===null?"rgba(255,255,255,0.15)":ringCol(pct)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 28 28)"/></svg><div><b>${pct===null?"—":pct+"%"}</b><span>${label}</span></div></div>`;
+  }
+  function hogarWeeklyRate(from, to){
+    const tk = todayKey(new Date()), start = state.maintStart || state.hogarStart || "0000"; let n = 0, dn = 0;
+    for(let d = new Date(from); d<=to; d = nextDay(d)){ const k = todayKey(d); if(k>tk) break; if(k<start || d.getDay()===0 || isDayDisabled(k)) continue; hogarVars(k).forEach(it=>{ n++; if(maintTaskDone(it,k)) dn++; }); }
+    return n ? Math.round(dn/n*100) : null;
+  }
+  function cycRate(to){
+    const cyc = mCfg().filter(x=>x.cad==="c"); if(!cyc.length) return null;
+    const end = todayKey(to>new Date() ? new Date() : to), D = mDone(); let ok = 0;
+    cyc.forEach(it=>{ let best = ""; Object.keys(D).forEach(k=>{ if(k.indexOf(it.id+"|")===0){ const st = k.slice(it.id.length+1); if(/^\d{4}-\d\d-\d\d$/.test(st) && st<=end && st>best) best = st; } });
+      if(best && Math.round((new Date(end+"T00:00:00")-new Date(best+"T00:00:00"))/864e5) <= (it.days||15)) ok++; });
+    return Math.round(ok/cyc.length*100);
+  }
+  function dayPct(k){ try{ return computeDayProductivity(k).pct; }catch(e){ return null; } }
   function renderMonthPanel(){
     const date = periodDates.month, [from, to] = scopeRange("month", date), tk = todayKey(new Date());
     const rs = rocksStats(from, to), dl = domingosLibres(from, to);
@@ -5137,20 +5421,29 @@
     const mk = getMonthKey(date), bd = finMonthBud(mk), left = bd.bud - bd.exp, bp = bd.bud>0 ? Math.round(bd.exp/bd.bud*100) : null;
     const col = v => v===null ? "var(--text)" : progressColor(v);
     const vp = rs.def ? Math.round(rs.done/rs.def*100) : null;
+    document.getElementById("monthRings").innerHTML = ringHtml(habRate(null, from, to, true), "Hábitos diarios") + ringHtml(hogarWeeklyRate(from, to), "Misiones semanales hogar") + ringHtml(cycRate(to), "Ciclos quincenales / mensuales");
     document.getElementById("monthKpis").innerHTML = `
       <div class="kpi-card"><div class="label">Victorias cumplidas</div><div class="value" style="color:${col(vp)};">${vp===null?"—":vp+"%"}</div><div class="sub">${rs.done}/${rs.def} Big Rocks · ${rs.days} día${rs.days===1?"":"s"} ganado${rs.days===1?"":"s"} (3/3)</div></div>
       <div class="kpi-card"><div class="label">Domingos Libres</div><div class="value" style="color:${dl.ok?"#EAB308":"var(--text)"};">${dl.total?dl.ok:"—"}<small>${dl.total?"/"+dl.total:""}</small></div><div class="sub">semanas con 5/5 misiones L–V</div></div>
       <div class="kpi-card"><div class="label">Hábitos pilar</div><div class="value" style="color:${col(hp)};">${hp===null?"—":hp+"%"}</div><div class="sub">${pil.length?pil.length+" hábito"+(pil.length===1?"":"s")+" pilar":"sin hábitos pilar"}</div></div>
       <div class="kpi-card"><div class="label">Presupuesto neto personal</div><div class="value" style="font-size:22px;color:${bd.exp>bd.bud&&bd.bud>0?"#ef4444":"var(--text)"};">${bd.bud>0?finMoney(bd.bud):"—"}</div><div class="sub">${bd.bud>0?`gastado ${finMoney(bd.exp)} (${bp}%) · ${left>=0?"quedan "+finMoney(left):"excedido por "+finMoney(-left)}`:"sin techo definido este mes"}</div></div>`;
-    // semana a semana
-    let rows = ""; let ws = getWeekStart(from);
+    // progreso por semana (Sem 1..5)
+    let rows = "", ws = getWeekStart(from), n = 0;
     for(; ws<=to; ws = nextDay(ws,7)){
-      const we = nextDay(ws,6), a = ws<from?from:ws, b = we>to?to:we;
-      const r = rocksStats(a,b), w = hogarWeek(todayKey(ws)), fut = todayKey(ws)>tk;
-      const lbl = ws.toLocaleDateString("es-PE",{day:"numeric",month:"short"}) + " – " + we.toLocaleDateString("es-PE",{day:"numeric",month:"short"});
-      rows += `<div class="mo-row"><span>${lbl}</span><span>${fut?"—":`🎯 ${r.done}/${r.def} victorias`}</span><span>${fut?"":`🏠 ${w.n}/5 misiones ${w.n>=5?"· 🔓 Domingo Libre":""}`}</span></div>`;
+      n++; let sum = 0, cnt = 0;
+      for(let i=0;i<7;i++){ const d = nextDay(ws,i), k = todayKey(d); if(d<from || d>to || k>tk) continue; const p = dayPct(k); if(p!==null){ sum += p; cnt++; } }
+      const pc = cnt ? Math.round(sum/cnt) : null;
+      rows += `<div class="wb"><span class="wb-l">Sem ${n}</span><div class="hg-bar"><i style="width:${pc||0}%;${pc!==null&&pc>=70?"background:#10b981;":""}"></i></div><b>${pc===null?"—":pc+"%"}</b></div>`;
     }
     document.getElementById("monthWeeks").innerHTML = rows;
+    // top hábitos
+    const hs = (state.habits||[]).map(h=>({h, r:habRateOne(h,from,to)})).filter(x=>x.r && x.r.den>=3);
+    const top = hs.slice().sort((a,b)=>b.r.pct-a.r.pct).slice(0,3);
+    const dev = hs.filter(x=>top.indexOf(x)<0).map(x=>({h:x.h, pct:x.r.pct, gap:Math.round(Math.min(1,(x.h.target||7)/7)*100 - x.r.pct)})).filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap).slice(0,2);
+    const hr = (x,sub,good)=>`<div class="mo-row"><span>${escHtml(x.h.icon||"")} ${escHtml(x.h.name)}</span><span><b style="color:${good?"#10b981":"#EAB308"}">${good?x.r.pct:x.pct}%</b>${sub?` <small style="color:var(--text-faint)">${sub}</small>`:""}</span></div>`;
+    document.getElementById("monthTop").innerHTML = `<div class="top-grid"><div class="panel-box"><div class="cy-sub" style="margin-top:0;">Mayor cumplimiento</div>${top.map(x=>hr(x,"",true)).join("")||'<div class="hint">Aún sin datos suficientes.</div>'}</div>
+      <div class="panel-box"><div class="cy-sub" style="margin-top:0;">Mayor desvío vs meta</div>${dev.map(x=>hr(x,"−"+x.gap+" pts vs meta",false)).join("")||'<div class="hint">Sin desvíos relevantes.</div>'}</div></div>`;
+    renderMonthExtra(from, to);
   }
 
   /* ---- VISIÓN: 4 pilares vivos ---- */
@@ -5159,21 +5452,92 @@
     if(!state.pillars[scope]) state.pillars[scope] = {};
     if(!state.pillars[scope][key]) state.pillars[scope][key] = {};
     let p = state.pillars[scope][key][pid];
-    if(!p){ const def = PILLARS.find(x=>x.id===pid); p = state.pillars[scope][key][pid] = {goal:"", target:null, krs:def.seed.map(t=>({id:uid(), text:t, done:false}))}; save(); }
+    if(!p){ const def = PILLARS.find(x=>x.id===pid); p = state.pillars[scope][key][pid] = {goal:"", target:null, krs:(profileOwner()?def.seed:def.seedG).map(t=>({id:uid(), text:t, done:false}))}; save(); }
     return p;
   }
   function pillarStats(pid, scope, date, p){
     const [from, to] = scopeRange(scope, date), rk = rocksStats(from, to, pid);
     const krT = p.krs.length, krD = p.krs.filter(k=>k.done).length;
-    let auto = {done:0,total:0}, dl = null, ocio = 0, sv = null;
-    if(pid==="p4"){ dl = domingosLibres(from, to); auto = {done:dl.ok, total:dl.total}; ocio = rocksStats(from,to,null,/salida|cita|paseo|aire libre/i).done; }
-    if(pid==="p3"){ try{ sv = finSavings().act; }catch(e){ sv = null; } }
-    const den = krT + rk.def + auto.total, numr = krD + rk.done + auto.done;
-    let pct = den ? Math.round(numr/den*100) : 0, byTarget = false;
-    if(pid==="p3" && p.target>0 && sv!==null){ pct = Math.min(100, Math.round(sv/p.target*100)); byTarget = true; }
-    return {pct, rk, krT, krD, dl, ocio, sv, byTarget};
+    const metrics = [];   // métricas reales del panel: {l, v (0–100)}
+    let dl = null, ocio = 0, sv = null, byTarget = false;
+    if(pid==="p1"){ const v = habRate(/ejercic|hidrat|descans|duch/i, from, to); if(v!==null) metrics.push({l:"💪 Hábitos físicos", v}); }
+    if(pid==="p2"){ const v = habRate(/estudi|lectur/i, from, to); if(v!==null) metrics.push({l:"📚 Estudio y lectura", v}); }
+    if(pid==="p3"){
+      try{ sv = finSavings().act; }catch(e){ sv = null; }
+      if(p.target>0 && sv!==null){ metrics.push({l:"💰 Ahorro vs meta", v:Math.min(100, Math.round(sv/p.target*100))}); byTarget = true; }
+      let n = 0, a = 0; const tk = todayKey(new Date());
+      for(let d = new Date(from.getFullYear(), from.getMonth(), 1); d<=to; d = new Date(d.getFullYear(), d.getMonth()+1, 1)){ if(todayKey(d)>tk) break; const b = finMonthBud(getMonthKey(d)); if(b.bud>0){ n++; a += b.exp<=b.bud ? 1 : Math.max(0, b.bud/b.exp); } }
+      if(n) metrics.push({l:"🧾 Presupuesto cumplido", v:Math.round(a/n*100)});
+    }
+    if(pid==="p4"){
+      dl = domingosLibres(from, to); ocio = rocksStats(from,to,null,/salida|cita|paseo|aire libre/i).done;
+      if(dl.total) metrics.push({l:"🔓 Domingos Libres", v:Math.round(dl.ok/dl.total*100)});
+      const v = habRate(/^orden/i, from, to); if(v!==null) metrics.push({l:"🧹 Orden y limpieza", v});
+    }
+    const manual = krT + rk.def, manualDone = krD + rk.done;
+    if(manual) metrics.push({l:"🎯 Hitos y Big Rocks", v:Math.round(manualDone/manual*100)});
+    const pct = metrics.length ? Math.round(metrics.reduce((a,m)=>a+m.v,0)/metrics.length) : 0;
+    return {pct, rk, krT, krD, dl, ocio, sv, byTarget, metrics};
   }
+  function yGoals(year){
+    if(!state.yearGoals) state.yearGoals = {};
+    if(!state.yearGoals[year]){ state.yearGoals[year] = [{id:uid(),name:"Libros leídos",target:12,done:0},{id:uid(),name:"Chequeos de salud",target:2,done:0},{id:uid(),name:"Proyectos completados",target:4,done:0},{id:uid(),name:"Ahorro meta (S/)",target:0,done:0,auto:"ahorro"}]; save(); }
+    return state.yearGoals[year];
+  }
+  function yearStats(year){
+    const tk = todayKey(new Date()), mon = Array.from({length:12},()=>({s:0,n:0}));
+    let perfect = 0, exec = 0, bestStreak = 0, bestHabit = "";
+    for(let d = new Date(year,0,1); d.getFullYear()===year; d = nextDay(d)){
+      const k = todayKey(d); if(k>tk) break; const p = dayPct(k);
+      if(p!==null){ mon[d.getMonth()].s += p; mon[d.getMonth()].n++; if(p>=100) perfect++; }
+      (state.bigRocks[k]||[]).forEach(r=>{ if(r.done && String(r.text||"").trim()) exec++; });
+    }
+    (state.habits||[]).forEach(h=>{
+      let cur = 0;
+      for(let d = new Date(year,0,1); d.getFullYear()===year; d = nextDay(d)){ const k = todayKey(d); if(k>tk) break;
+        if(h.logs[k]) exec++;
+        if(isOffFor(h,k)) continue; if(hv(h,k)>0){ cur++; if(cur>bestStreak){ bestStreak = cur; bestHabit = h.name; } } else cur = 0; }
+    });
+    Object.keys(mDone()).forEach(k=>{ const st = k.slice(k.indexOf("|")+1); if(st.slice(0,4)===String(year)) exec++; });
+    const months = mon.map(m=>m.n ? Math.round(m.s/m.n) : null);
+    let bi = -1; months.forEach((v,i)=>{ if(v!==null && (bi<0 || v>months[bi])) bi = i; });
+    return {perfect, exec, bestStreak, bestHabit, months, bestMonth:bi};
+  }
+  const MES_ES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  function renderVisionYear(){
+    const box = document.getElementById("visionYear"), year = periodDates.vision.getFullYear(), ys = yearStats(year), goals = yGoals(year), curM = (new Date().getFullYear()===year) ? new Date().getMonth() : -1;
+    let sv = null; try{ sv = finSavings().act; }catch(e){}
+    const kp = (l,v,sub)=>`<div class="kpi-card"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${sub}</div></div>`;
+    const bars = ys.months.map((v,i)=>`<div class="yc-c" title="${MES_ES[i]} · ${v===null?"sin datos":v+"%"}"><b>${v===null?"":v}</b><div class="yc-t"><i style="height:${v||0}%;background:${i===curM?"#EAB308":(v!==null&&v>=70?"#10b981":"rgba(234,179,8,.55)")};"></i></div><span>${MES_ES[i]}</span></div>`).join("");
+    const rows = goals.map(g=>{
+      const done = g.auto==="ahorro" ? (sv===null?0:Math.round(sv)) : (g.done||0), tg = +g.target||0, pc = tg>0 ? Math.min(100, Math.round(done/tg*100)) : 0;
+      return `<div class="yg-row" data-gid="${g.id}"><input class="yg-n" data-gname maxlength="60" value="${escHtml(g.name)}"><div class="yg-c">${g.auto?`<b>${done}</b>`:`<button type="button" class="cy-btn" data-gm>−</button><b>${done}</b><button type="button" class="cy-btn" data-gp>+</button>`}<span>/</span><input type="number" min="0" step="1" class="yg-t" data-gtarget value="${tg||""}" placeholder="Meta"></div><div class="yg-b"><div class="hg-bar"><i style="width:${pc}%;${pc>=100?"background:#10b981;":""}"></i></div><b>${tg>0?pc+"%":"—"}</b></div><span class="pt-del" data-gdel title="Quitar">✕</span></div>`; }).join("");
+    box.innerHTML = `<div class="section-title" style="margin-top:4px;"><h2>Año en números <span class="hint">${year}</span></h2></div>
+      <div class="kpi-grid">${kp("Días 100% perfectos", ys.perfect, "todos los hábitos y victorias cumplidos")}${kp("Mejor racha del año", ys.bestStreak+"<small> días</small>", ys.bestHabit?escHtml(ys.bestHabit):"sin datos")}${kp("Mejor mes", ys.bestMonth<0?"—":MES_ES[ys.bestMonth], ys.bestMonth<0?"sin datos":ys.months[ys.bestMonth]+"% de cumplimiento")}${kp("Total ejecuciones", ys.exec, "hábitos + victorias + tareas del hogar")}</div>
+      <div class="section-title" style="margin-top:20px;"><h2>Año en un vistazo <span class="hint">% de cumplimiento por mes</span></h2></div>
+      <div class="panel-box"><div class="yc">${bars}</div></div>
+      <div class="section-title" style="margin-top:20px;"><h2>Metas anuales <span class="hint">hecho / meta</span></h2></div>
+      <div class="panel-box">${rows}<div class="pil-add" style="margin-top:10px;"><input type="text" data-gadd maxlength="60" placeholder="+ Agregar meta anual (ej. Cursos terminados)"><button class="btn small" data-gaddbtn>+</button></div></div>
+      <div class="section-title" style="margin-top:20px;"><h2>Pilares <span class="hint">${visionScope==="year"?"año":"trimestre"}</span></h2></div>`;
+  }
+  (function(){
+    const box = document.getElementById("visionYear"), yr = () => periodDates.vision.getFullYear();
+    const find = el => { const r = el.closest("[data-gid]"); return r ? yGoals(yr()).find(x=>x.id===r.dataset.gid) : null; };
+    box.addEventListener("input", ev=>{ const t = ev.target, g = find(t); if(!g) return; if(t.hasAttribute("data-gname")) g.name = t.value; else return; save(); });
+    box.addEventListener("change", ev=>{ const t = ev.target, g = find(t); if(!g) return; if(t.hasAttribute("data-gtarget")) g.target = Math.max(0, parseFloat(t.value)||0); else return; save(); renderVisionYear(); });
+    function add(){ const i = box.querySelector("[data-gadd]"), v = i.value.trim(); if(!v) return; yGoals(yr()).push({id:uid(), name:v, target:0, done:0}); save(); renderVisionYear(); }
+    box.addEventListener("click", ev=>{
+      if(ev.target.closest("[data-gaddbtn]")){ add(); return; }
+      const g = find(ev.target); if(!g) return;
+      if(ev.target.closest("[data-gp]")) g.done = (g.done||0)+1; else if(ev.target.closest("[data-gm]")) g.done = Math.max(0,(g.done||0)-1);
+      else if(ev.target.closest("[data-gdel]")){ const a = yGoals(yr()); a.splice(a.indexOf(g),1); }
+      else return;
+      save(); renderVisionYear();
+    });
+    box.addEventListener("keydown", ev=>{ if(ev.key==="Enter" && ev.target.hasAttribute("data-gadd")) add(); });
+  })();
   function renderVision(){
+    renderVisionYear();
     const sc = visionScope, date = periodDates.vision, key = periodKey(sc, date);
     document.getElementById("visionScope").innerHTML = [["quarter","Trimestre"],["year","Año"]].map(x=>`<button type="button" class="pt-f ${sc===x[0]?"sel":""}" data-vs="${x[0]}">${x[1]}</button>`).join("");
     document.getElementById("visionCards").innerHTML = PILLARS.map(pl=>{
@@ -5185,7 +5549,8 @@
       return `<div class="pil-card" data-pid="${pl.id}"><div class="pil-h"><span class="pil-n">${pl.ic} ${pl.name}</span><b class="pil-pct">${st.pct}%</b></div><div class="hg-bar"><i style="width:${st.pct}%"></i></div>
         <input type="text" class="pil-goal" data-goal maxlength="160" placeholder="Objetivo rector (edítalo)" value="${escHtml(p.goal||"")}">
         <div>${krs}</div><div class="pil-add"><input type="text" data-kradd maxlength="120" placeholder="+ Agregar hito (Key Result)"><button class="btn small" data-kraddbtn>+</button></div>
-        <div class="pil-meta">${meta}</div></div>`;
+        <div class="pil-meta">${st.metrics.map(m=>`<span title="Métrica real conectada al panel">${m.l} <b>${m.v}%</b></span>`).join("")}${meta}</div>
+        <div class="pil-next"><input type="text" data-next maxlength="140" placeholder="Siguiente acción clave" value="${escHtml(p.next||"")}"><button type="button" class="cy-btn" data-nextsend="1">+ Enviar a Big Rocks de hoy</button></div></div>`;
     }).join("");
     // objetivos anteriores (solo lectura)
     const old = [].concat(getObjList("quarter", getQuarterKey(date)), getObjList("year", getYearKey(date)));
@@ -5200,6 +5565,7 @@
     root.addEventListener("input", ev=>{
       const t = ev.target, p = ctx(t); if(!p) return;
       if(t.hasAttribute("data-goal")) p.goal = t.value;
+      else if(t.hasAttribute("data-next")) p.next = t.value;
       else if(t.hasAttribute("data-krt")){ const k = p.krs.find(x=>x.id===t.closest("[data-kid]").dataset.kid); if(k) k.text = t.value; }
       else return;
       save();
@@ -5216,6 +5582,16 @@
       const p = ctx(ev.target); if(!p) return;
       if(ev.target.closest("[data-krdel]")){ const id = ev.target.closest("[data-kid]").dataset.kid; p.krs = p.krs.filter(x=>x.id!==id); save(); renderVision(); }
       else if(ev.target.closest("[data-kraddbtn]")) addKr(ev.target.closest("[data-pid]"));
+      else if(ev.target.closest("[data-nextsend]")){
+        const card = ev.target.closest("[data-pid]"), inp = card.querySelector("[data-next]"), txt = inp.value.trim();
+        if(!txt){ toast("Escribe primero la siguiente acción clave"); inp.focus(); return; }
+        p.next = txt; const key = todayKey(new Date()), a = getRocks(key,true);
+        if(a.some(r=>r.text.trim().toLowerCase()===txt.toLowerCase())){ toast("Ya está en tus victorias de hoy"); return; }
+        const i = a.findIndex(r=>!r.text.trim()); if(i<0){ toast("Tus 3 victorias de hoy ya están llenas"); return; }
+        a[i].text = txt; a[i].pillar = card.dataset.pid; save(); toast("Enviada a las 3 Victorias de hoy");
+        try{ renderRocks(); renderAgendaKPIs(); renderRockPills(); renderHabSync(); }catch(_){}
+        renderVision();
+      }
     });
     root.addEventListener("keydown", ev=>{ if(ev.key==="Enter" && ev.target.hasAttribute("data-kradd")) addKr(ev.target.closest("[data-pid]")); });
   })();
@@ -6084,6 +6460,7 @@
     }
     document.getElementById("authScreen").style.display = "none";
     document.getElementById("authPw").value = "";
+    if(profileApply(user.email)) return;
     cloud.ref = cloud.db.doc(`users/${user.uid}/app/state`);
     loadMeta();
     document.getElementById("accountBox").style.display = "block";
@@ -6199,7 +6576,7 @@
   let finUnsubs = [], finCfgTimer = null, finCatManual = false;
 
   /* ---- Migración finanzas_v2 (categorías, topes, Aporte casa → Hogar) ---- */
-  const FIN_OWNER_PRESET = true; // poner en false en copias para terceros (sin categorías/topes personales)
+  const finOwnerPreset = () => profileOwner(); // solo el propietario recibe categorías/topes personales
   const FIN_V2 = {
     cats:["Mercado","Misceláneos","Restaurante","Entretenimiento","Hogar","Transporte","Cuidado personal","Ropa","Regalos","Comida","Tiendas","Salud","Suplementos","Educación","Solidaridad","Mascotas","Vacaciones","Efectivo","Otros","Servicios","Vivienda","Deudas"],
     card:["Mercado","Misceláneos","Restaurante","Entretenimiento","Hogar","Transporte","Cuidado personal","Ropa","Regalos"],
@@ -6231,7 +6608,7 @@
     try{ localStorage.setItem("panel_fin_schema","finanzas_v2"); }catch(e){}
   }
   function finMigrateV2(){
-    if(!FIN_OWNER_PRESET) return false;
+    if(!finOwnerPreset()) return false;
     try{ { const cc = fin.cfg, vi = (cc.cats||[]).indexOf("Vivienda"); if(vi>=0 || (cc.cardCats||[]).indexOf("Vivienda")>=0 || cc.catBudgets.Vivienda!==undefined){ if(vi>=0) cc.cats.splice(vi,1); cc.cardCats = (cc.cardCats||[]).filter(k=>k!=="Vivienda"); delete cc.catBudgets.Vivienda; cc.essCats = (cc.essCats||[]).filter(k=>k!=="Vivienda"); finCfgChanged(); } } }catch(e){}
     try{ finEnsureAnchor(); if(fin.cfg.carryFrom===undefined){ fin.cfg.carryFrom = "2026-11"; finCfgChanged(); } }catch(e){}
     let done = false; try{ done = localStorage.getItem("panel_fin_schema")==="finanzas_v2"; }catch(e){}
@@ -6610,7 +6987,7 @@
   function finIsFixedTx(t){ return !!(t.fixedId || t.src==="fijo" || t.sub==="Facturas" || t.sub==="Deuda" || ["Vivienda","Servicios","Deudas"].indexOf(t.cat)>=0); }
   const FIN_ANCHOR_AMT = 825.01;
   function finEnsureAnchor(){
-    if(!FIN_OWNER_PRESET) return false;
+    if(!finOwnerPreset()) return false;
     let raw = null; try{ raw = JSON.parse(localStorage.getItem("panel_fin_anchor")||"null"); }catch(e){}
     if(fin.cfg.savingsAnchor){ if(!raw){ try{ localStorage.setItem("panel_fin_anchor", JSON.stringify(fin.cfg.savingsAnchor)); }catch(e){} } return false; }
     fin.cfg.savingsAnchor = raw || {amt:FIN_ANCHOR_AMT, ts:Date.now(), date:todayKey()};
@@ -6780,8 +7157,8 @@
   const HC_ICONS = {"Alquiler":"🏠","Mercado":"🛒","Servicios":"💡","Limpieza / Hogar":"🧽","Mascota":"🐾","Mantenimiento / Otros":"🔧"};
   const HC_LEGACY = {"Compras casa":"Mercado","Mantenimiento":"Mantenimiento / Otros","Otros":"Mantenimiento / Otros","Hogar":"Limpieza / Hogar"};
   const hcCat = t => HC_CATS.indexOf(t.cat)>=0 ? t.cat : (HC_LEGACY[t.cat] || "Mantenimiento / Otros");
-  const hcMeName = () => fin.cfg.hogarName || "Sandro";
-  const hcPartnerName = () => fin.cfg.hogarPartner || "Caramelo";
+  const hcMeName = () => fin.cfg.hogarName || (profileOwner() ? "Sandro" : "Yo");
+  const hcPartnerName = () => fin.cfg.hogarPartner || (profileOwner() ? "Caramelo" : "Pareja");
   function hcWho(t){ if(t.space!=="hogar") return "me"; const p = t.payer; return (!p || p==="Yo" || p===hcMeName() || p===(fin.cfg.hogarName||"Yo")) ? "me" : "p"; }
   const hcWhoName = w => w==="me" ? hcMeName() : hcPartnerName();
   let hgKind = "gasto", hgMember = "me", hgSearch = "", hgCatF = "todas", hgWhoF = "todos";
@@ -6960,7 +7337,7 @@
       });
   }
   function hogarExport(){
-    let owner = fin.cfg.hogarName; if(!owner){ owner = (prompt("Tu nombre para este paquete (ej. Sandro):","")||"").trim(); if(!owner) return; fin.cfg.hogarName = owner; finCfgChanged(); }
+    let owner = fin.cfg.hogarName; if(!owner){ owner = (prompt("Tu nombre para este paquete (ej. Ana):","")||"").trim(); if(!owner) return; fin.cfg.hogarName = owner; finCfgChanged(); }
     const hs = fin.tx.filter(t=>t.space==="hogar").map(t=>{ const o = finTxClean(t); o.id = t.id; if(!o.payer || o.payer==="Yo") o.payer = owner; return o; });
     const aportes = fin.tx.filter(t=>t.type==="hogar" && t.space!=="hogar").map(t=>({id:"ap-"+t.id, date:t.date, amount:t.amount, desc:t.desc||"Aporte casa", payer:owner}));
     const pk = {format:"panel-hogar-v1", owner, exportedAt:new Date().toISOString(), tx:hs, aportes};
