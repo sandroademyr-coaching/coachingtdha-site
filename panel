@@ -1243,6 +1243,12 @@
   .cf-body .intel-card{background:none;border:0;padding:0;transform:none;box-shadow:none;} .cf-body .intel-card:hover{transform:none;} .cf-body .intel-h{display:none;}
   .cf-body .fin-chart{width:100%;height:auto;max-height:none;}
   .cf-body .hm{max-width:380px;} .cf-body .fin-donut{width:170px;height:170px;flex:none;}
+  .hc{position:relative;} .hc-svg{width:100%;height:auto;display:block;}
+  .hc-pills{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center;} .hc-sep{width:1px;height:14px;background:rgba(255,255,255,.14);margin:0 3px;}
+  .hc-p{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--text-dim);border-radius:999px;padding:2px 9px;font-size:10.5px;cursor:pointer;font-family:inherit;} .hc-p:hover{color:var(--text);} .hc-p.on{border-color:rgba(234,179,8,.6);color:#EAB308;}
+  .hc-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;} .hc-l{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,255,255,.08);color:var(--text-faint);border-radius:999px;padding:3px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;}
+  .hc-l i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);} .hc-l b{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;} .hc-l.on{color:var(--text);border-color:var(--c);} .hc-l.on i{background:var(--c);}
+  .hc-tip{position:absolute;z-index:6;pointer-events:none;background:#0A0B0E;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.5);} .hc-tip b{display:block;margin-bottom:2px;color:var(--text-dim);font-size:10.5px;} .hc-tip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;}
   .cf-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:10px;}
   .cf-dots button{position:relative;width:7px;height:7px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.22);cursor:pointer;transition:all .3s;}
   .cf-dots button::before{content:"";position:absolute;inset:-8px -3px;} .cf-dots button.on{width:24px;background:#EAB308;}
@@ -3118,6 +3124,97 @@
       <div class="so-note">Correlación, no causa: muestra qué hábitos suelen caer o subir juntos.</div></div>`;
   }
 
+  /* ---------- Evolución mensual por hábito (líneas) ---------- */
+  const HC_M = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  const HC = {mode:"m", filter:"top3", on:null}, HC_COL = ["#EAB308","#10B981","#38BDF8","#A78BFA"];
+  const HC_F = [["top3","Top 3",null],["fis","Físico",/ejercic|hidrat|descans|duch/i],["int","Intelectual",/estudi|lectur/i],["esp","Control",/meditaci|abstin|m[oó]vil|cuaderno/i],["ord","Orden",/^orden/i]];
+  let HC_TIPS = [];
+  function hcCalc(h, from, to){
+    const tk = todayKey(new Date()), hs = getHabitStart(h); let num = 0, den = 0;
+    for(let d = new Date(from); d<=to; d = nextDay(d)){ const k = todayKey(d); if(k>tk) break; if(d<hs || isOffFor(h,k)) continue; den++; num += hv(h,k); }
+    return den ? {pct:Math.round(num/den*100), num:Math.round(num*10)/10, den} : null;
+  }
+  function hcPeriods(){
+    const now = new Date(), tk = todayKey(now), out = [];
+    if(HC.mode==="m"){
+      const y = now.getFullYear();
+      for(let m=0;m<12;m++){ const f = new Date(y,m,1); if(todayKey(f)>tk) break; out.push({from:f, to:new Date(y,m+1,0), lbl:HC_M[m], tip:HC_M[m]+" "+y}); }
+    } else {
+      const cur = getWeekStart(now);
+      for(let i=7;i>=0;i--){ const f = nextDay(cur,-7*i), t = nextDay(f,6); out.push({from:f, to:t, lbl:f.toLocaleDateString("es-PE",{day:"numeric",month:"short"}).replace(".",""), tip:"Semana del "+f.toLocaleDateString("es-PE",{day:"numeric",month:"short"}).replace(".","")}); }
+    }
+    return out;
+  }
+  function hcSeries(){
+    const per = hcPeriods();
+    const all = (state.habits||[]).map(h=>{
+      const pts = per.map(p=>hcCalc(h,p.from,p.to)); let n = 0, d = 0; pts.forEach(x=>{ if(x){ n += x.num; d += x.den; } });
+      return {h, pts, pct:d?Math.round(n/d*100):null};
+    }).filter(x=>x.pct!==null);
+    const f = HC_F.find(x=>x[0]===HC.filter) || HC_F[0];
+    const pool = all.filter(x=>!f[2] || f[2].test(x.h.name||"")).sort((a,b)=>b.pct-a.pct);
+    let on = (HC.on||[]).filter(id=>pool.some(x=>x.h.id===id));
+    if(!HC.on || !on.length) on = pool.slice(0, f[0]==="top3"?3:4).map(x=>x.h.id);
+    return {per, pool, on:on.slice(0,4)};
+  }
+  const hcNum = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+  function hcPath(pts, top, bot){
+    const cl = y => Math.max(top, Math.min(bot, y)); let d = "", run = [];
+    const flush = ()=>{ if(run.length>1){ d += `M${run[0].x.toFixed(1)},${run[0].y.toFixed(1)}`;
+        for(let i=0;i<run.length-1;i++){ const p0 = run[i-1]||run[i], p1 = run[i], p2 = run[i+1], p3 = run[i+2]||p2;
+          d += `C${(p1.x+(p2.x-p0.x)/6).toFixed(1)},${cl(p1.y+(p2.y-p0.y)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)},${cl(p2.y-(p3.y-p1.y)/6).toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`; } }
+      run = []; };
+    pts.forEach(p=>{ if(p) run.push(p); else flush(); }); flush(); return d;
+  }
+  function hcExtra(){
+    return `<span class="hc-pills">${HC_F.map(f=>`<button type="button" class="hc-p ${HC.filter===f[0]?"on":""}" data-hcf="${f[0]}">${f[1]}</button>`).join("")}<span class="hc-sep"></span><button type="button" class="hc-p ${HC.mode==="m"?"on":""}" data-hcm="m">Mensual</button><button type="button" class="hc-p ${HC.mode==="w"?"on":""}" data-hcm="w">Semanal</button></span>`;
+  }
+  function hcInner(){
+    const D = hcSeries();
+    if(!D.pool.length) return `<div class="hint" style="padding:30px 6px;text-align:center;">${(state.habits||[]).length?"No hay hábitos con datos en esta categoría todavía.":"Aún no hay hábitos con historial."}</div>`;
+    const W = 640, H = 200, L = 34, R = 12, T = 14, B = 26, pw = W-L-R, ph = H-T-B, n = D.per.length;
+    const X = i => n>1 ? L + i*pw/(n-1) : L+pw/2, Y = v => T + ph*(1-v/100);
+    const act = D.on.map((id,j)=>({s:D.pool.find(x=>x.h.id===id), c:HC_COL[j]}));
+    HC_TIPS = D.per.map((p,i)=>({t:p.tip, rows:act.map(a=>{ const q = a.s.pts[i]; return q ? {n:shortName(a.s.h), c:a.c, txt:`${q.pct}% · ${hcNum(q.num)}/${q.den} días`} : {n:shortName(a.s.h), c:a.c, txt:"sin datos"}; })}));
+    const grid = [0,25,50,75,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,0.05)"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end" font-size="9.5" fill="rgba(255,255,255,0.35)">${v}%</text>`).join("");
+    const xl = D.per.map((p,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,0.4)">${p.lbl}</text>`).join("");
+    const lines = act.map(a=>{ const pts = a.s.pts.map((q,i)=>q?{x:X(i),y:Y(q.pct)}:null);
+      return `<path d="${hcPath(pts,T,T+ph)}" fill="none" stroke="${a.c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`+pts.map((p,i)=>p?`<circle class="hc-pt" data-i="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="${a.c}" opacity=".6"/>`:"").join(""); }).join("");
+    const cols = D.per.map((p,i)=>`<rect class="hc-col" data-i="${i}" x="${(X(i)-(n>1?pw/(n-1)/2:pw/2)).toFixed(1)}" y="${T}" width="${(n>1?pw/(n-1):pw).toFixed(1)}" height="${ph}" fill="transparent"/>`).join("");
+    const leg = D.pool.map(x=>{ const k = D.on.indexOf(x.h.id); return `<button type="button" class="hc-l ${k>=0?"on":""}" data-hcl="${x.h.id}" ${k>=0?`style="--c:${HC_COL[k]}"`:""}><i></i>${escHtml(x.h.icon||"")} ${escHtml(shortName(x.h))} <b>${x.pct}%</b></button>`; }).join("");
+    return `<svg class="hc-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${grid}${xl}<line class="hc-guide" x1="0" x2="0" y1="${T}" y2="${T+ph}" stroke="rgba(255,255,255,0.18)" style="display:none"/>${lines}${cols}</svg><div class="hc-leg">${leg}</div><div class="hc-tip" style="display:none"></div>`;
+  }
+  function hcRedraw(){
+    const w = document.querySelector(".hc"); if(!w) return;
+    w.innerHTML = hcInner();
+    const ex = w.closest(".cf-card"); if(ex){ const e = ex.querySelector(".cf-front .cf-extra"); if(e) e.innerHTML = hcExtra(); }
+  }
+  document.addEventListener("click", e=>{
+    const t = e.target; if(!t.closest) return;
+    const f = t.closest("[data-hcf]"), m = t.closest("[data-hcm]"), l = t.closest("[data-hcl]");
+    if(f){ HC.filter = f.dataset.hcf; HC.on = null; hcRedraw(); }
+    else if(m){ HC.mode = m.dataset.hcm; HC.on = null; hcRedraw(); }
+    else if(l){ const D = hcSeries(), id = l.dataset.hcl; let on = D.on.slice(); const i = on.indexOf(id);
+      if(i>=0){ if(on.length<=1){ toast("Deja al menos una línea activa"); return; } on.splice(i,1); }
+      else { if(on.length>=4){ toast("Máximo 4 líneas a la vez: apaga una primero"); return; } on.push(id); }
+      HC.on = on; hcRedraw(); }
+  });
+  function hcShow(ev){
+    const c = ev.target.closest && ev.target.closest(".hc-col"), wrap = ev.target.closest && ev.target.closest(".hc");
+    if(!wrap) return; const tip = wrap.querySelector(".hc-tip"), guide = wrap.querySelector(".hc-guide");
+    if(!c){ if(tip) tip.style.display = "none"; if(guide) guide.style.display = "none"; return; }
+    const i = +c.dataset.i, d = HC_TIPS[i]; if(!d || !tip) return;
+    tip.innerHTML = `<b>${escHtml(d.t)}</b>`+d.rows.map(r=>`<div><i style="background:${r.c}"></i>${escHtml(r.n)}: ${r.txt}</div>`).join("");
+    tip.style.display = "block";
+    const wr = wrap.getBoundingClientRect(); let x = ev.clientX - wr.left + 14, y = ev.clientY - wr.top + 12;
+    if(x + tip.offsetWidth > wr.width - 4) x = ev.clientX - wr.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(4,x)+"px"; tip.style.top = Math.max(4,y)+"px";
+    const svg = wrap.querySelector(".hc-svg"), cx = parseFloat(c.getAttribute("x")) + parseFloat(c.getAttribute("width"))/2;
+    if(guide){ guide.setAttribute("x1",cx); guide.setAttribute("x2",cx); guide.style.display = ""; }
+    svg.querySelectorAll(".hc-pt").forEach(p=>{ const on = +p.dataset.i===i; p.setAttribute("r", on?4.6:2.6); p.setAttribute("opacity", on?1:.6); });
+  }
+  document.addEventListener("mousemove", hcShow);
+  document.addEventListener("mouseleave", ()=>{ document.querySelectorAll(".hc-tip").forEach(t=>t.style.display="none"); });
   function renderHabitComparison(){
     const section = document.getElementById("comparisonSection");
     const box = document.getElementById("comparisonBox");
@@ -3132,8 +3229,9 @@
       {title:"🔗 Efecto dominó", html:intelDomino(), why:"Cuando cumples un hábito pilar, otros hábitos suelen salir mejor ese mismo día. Mira cuáles se arrastran juntos y empieza siempre por el que jala a los demás."},
       {title:"🎯 Calidad de jornada", html:intelQuality(), why:"Aquí se cuentan tus días: élite es cumplir casi todo, fuga es cumplir menos de la mitad. Lo que buscas es que crezca el tramo verde mes a mes."},
       {title:"📈 Volatilidad", html:intelSparklines(), why:"Cada curva muestra qué tan parejo eres con un hábito en las últimas semanas. Si sube y baja mucho, el hábito todavía no es automático."},
-      {title:"🚀 Momentum", html:intelMomentum(), why:"Compara tu última semana con tu promedio del mes. Si va hacia arriba estás acelerando; si va hacia abajo, te estás frenando y toca ajustar."}
-    ], 330);
+      {title:"🚀 Momentum", html:intelMomentum(), why:"Compara tu última semana con tu promedio del mes. Si va hacia arriba estás acelerando; si va hacia abajo, te estás frenando y toca ajustar."},
+      {title:"📉 Evolución mensual por hábito (%)", extra:hcExtra(), html:`<div class="hc">${hcInner()}</div>`, why:"Cada línea es el % de cumplimiento de un hábito mes a mes (o semana a semana en la vista Semanal), siempre de 0 a 100 %. Pasa el cursor por un mes para ver el % exacto y los días logrados. Usa las píldoras para filtrar por pilar y la leyenda para encender o apagar líneas (máximo 4). La línea se detiene en el mes actual."}
+    ], 440);
   }
 
   let trendOffset = 0; // meses hacia atrás desde hoy (se mueve de a 6)
