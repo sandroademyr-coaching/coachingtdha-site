@@ -616,7 +616,7 @@
   .trend-chart-wrap{animation:trendFadeIn .5s ease;}
   @keyframes trendFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
   .trend-dot{transition:r .15s ease, filter .15s ease;cursor:pointer;}
-  .trend-dot:hover{filter:drop-shadow(0 0 6px var(--accent));}
+  .trend-dot:hover{filter:drop-shadow(0 0 6px #EAB308);} .trend-dot:hover + .trend-pt{r:5;filter:drop-shadow(0 0 5px #EAB308);} .trend-pt{transition:r .15s;}
   .trend-line-path{transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);}
 
   .trend-month-donuts{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:22px;}
@@ -1244,6 +1244,7 @@
   .cf-body .fin-chart{width:100%;height:auto;max-height:none;}
   .cf-body .hm{max-width:380px;} .cf-body .fin-donut{width:170px;height:170px;flex:none;}
   .hc{position:relative;} .hc-svg{width:100%;height:auto;display:block;}
+  .cal-nav .hc-pills{gap:6px;} .cal-nav .hc-p{width:auto;height:auto;min-width:0;padding:4px 11px;font-size:11px;border-radius:999px;}
   .hc-pills{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center;} .hc-sep{width:1px;height:14px;background:rgba(255,255,255,.14);margin:0 3px;}
   .hc-p{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--text-dim);border-radius:999px;padding:2px 9px;font-size:10.5px;cursor:pointer;font-family:inherit;} .hc-p:hover{color:var(--text);} .hc-p.on{border-color:rgba(234,179,8,.6);color:#EAB308;}
   .hc-leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;} .hc-l{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,255,255,.08);color:var(--text-faint);border-radius:999px;padding:3px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;}
@@ -1488,6 +1489,7 @@
         <div class="cal-month-label" id="trendRangeLabel">—</div>
         <button id="trendNext" title="Meses siguientes">›</button>
         <button class="cal-today-btn" id="trendRecentBtn">Recientes</button>
+        <span class="hc-pills" style="margin-left:auto;"><button type="button" class="hc-p on" data-trendn="6">6M</button><button type="button" class="hc-p" data-trendn="12">12M</button></span>
       </div>
       <div id="trendChart" class="trend-chart-wrap"></div>
       <div id="trendMonthList" class="trend-month-donuts"></div>
@@ -3234,7 +3236,8 @@
     ], 440);
   }
 
-  let trendOffset = 0; // meses hacia atrás desde hoy (se mueve de a 6)
+  let trendOffset = 0, trendN = 6; // meses hacia atrás desde hoy (se mueve de a trendN)
+  const trendCol = p => p>=70 ? "#10B981" : p>=50 ? "#EAB308" : "#EF6F6C";
   function lastMonths(n, offset){
     offset = offset || 0;
     const arr = [];
@@ -3280,6 +3283,15 @@
     }
   }
 
+  function computeMonthlyCount(habit, monthDate){
+    if(!habit){ let d = 0, t = 0; (state.habits||[]).forEach(h=>{ const c = computeMonthlyCount(h, monthDate); if(c){ d += c.done; t += c.total; } }); return t ? {done:d, total:t} : null; }
+    const monthStart = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1), monthEnd = new Date(monthDate.getFullYear(), monthDate.getMonth()+1, 0), now = new Date();
+    const end = monthEnd > now ? now : monthEnd; if(end < monthStart) return null;
+    const start = getHabitStart(habit), from = start > monthStart ? start : monthStart; if(from > end) return null;
+    let total = 0, done = 0;
+    for(let d = new Date(from); d<=end; d.setDate(d.getDate()+1)){ const k = todayKey(d); if(isOffFor(habit,k)) continue; total++; if(habit.logs[k]) done++; }
+    return total ? {done, total} : null;
+  }
   function buildTrendHabitSelect(){
     const sel = document.getElementById("trendHabitSelect");
     const prev = sel.value || "__all__";
@@ -3289,8 +3301,10 @@
     sel.value = stillExists ? prev : "__all__";
   }
   document.getElementById("trendHabitSelect").addEventListener("change", renderMonthlyTrend);
-  document.getElementById("trendPrev").addEventListener("click", ()=>{ if(document.getElementById("trendPrev").disabled) return; trendOffset += 6; renderMonthlyTrend(); });
-  document.getElementById("trendNext").addEventListener("click", ()=>{ if(trendOffset===0) return; trendOffset = Math.max(0, trendOffset-6); renderMonthlyTrend(); });
+  document.getElementById("trendPrev").addEventListener("click", ()=>{ if(document.getElementById("trendPrev").disabled) return; trendOffset += trendN; renderMonthlyTrend(); });
+  document.querySelectorAll("[data-trendn]").forEach(b=>b.addEventListener("click", ()=>{ trendN = parseInt(b.dataset.trendn); trendOffset = 0; renderMonthlyTrend(); }));
+  let trendRz = null; window.addEventListener("resize", ()=>{ clearTimeout(trendRz); trendRz = setTimeout(()=>{ const b = document.getElementById("trendBox"); if(b && b.style.display!=="none") renderMonthlyTrend(); }, 200); });
+  document.getElementById("trendNext").addEventListener("click", ()=>{ if(trendOffset===0) return; trendOffset = Math.max(0, trendOffset-trendN); renderMonthlyTrend(); });
   document.getElementById("trendRecentBtn").addEventListener("click", ()=>{ trendOffset = 0; renderMonthlyTrend(); });
 
   function smoothPath(points){
@@ -3324,7 +3338,8 @@
 
     const sel = document.getElementById("trendHabitSelect").value || "__all__";
     const habit = sel==="__all__" ? null : state.habits.find(h=>h.id===sel);
-    const months = lastMonths(6, trendOffset);
+    const months = lastMonths(trendN, trendOffset);
+    document.querySelectorAll("[data-trendn]").forEach(b=>b.classList.toggle("on", parseInt(b.dataset.trendn)===trendN));
     const earliest = earliestTrackedMonth();
     const prevBtn = document.getElementById("trendPrev"), nextBtn = document.getElementById("trendNext");
     const canPrev = earliest && months[0] > earliest;
@@ -3338,12 +3353,14 @@
       date: d,
       label: d.toLocaleDateString("es-PE",{month:"short"}).replace(".",""),
       year: d.getFullYear(),
-      rate: computeMonthlyRate(habit, d)
+      rate: computeMonthlyRate(habit, d),
+      cnt: computeMonthlyCount(habit, d)
     }));
+    const tipTxt = p => `${p.label.charAt(0).toUpperCase()+p.label.slice(1)} ${p.year} · ${p.rate}%${p.cnt?` · ${p.cnt.done}/${p.cnt.total} ${habit?"días":"registros"}`:""}`;
     monthlyTrendPoints = points;
 
     // --- gráfico lineal SVG: curva suave + área con degradado ---
-    const w=600, h=210, padL=34, padR=14, padT=16, padB=28;
+    const w = Math.max(300, Math.round(document.getElementById("trendChart").clientWidth || 600)), h=210, padL=34, padR=14, padT=16, padB=28;
     const plotW = w-padL-padR, plotH = h-padT-padB;
     const n = points.length;
     const xAt = (i)=> padL + (n<=1 ? plotW/2 : (i/(n-1))*plotW);
@@ -3353,7 +3370,7 @@
     let gridSvg = "";
     [0,25,50,75,100].forEach(g=>{
       const y = yAt(g);
-      gridSvg += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,4"/>`;
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`;
       gridSvg += `<text x="${padL-8}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--text-faint)">${g}</text>`;
     });
 
@@ -3375,13 +3392,13 @@
     }).join("");
 
     const lineSvg = segments.map(seg=>
-      `<path class="trend-line-path" d="${smoothPath(seg)}" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>`
+      `<path class="trend-line-path" d="${smoothPath(seg)}" fill="none" stroke="#EAB308" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
     ).join("");
 
     const dotsSvg = points.map((p,i)=>{
       if(p.rate===null) return "";
       const x=xAt(i), y=yAt(p.rate);
-      return `<circle class="trend-dot" cx="${x}" cy="${y}" r="9" fill="transparent" data-tip="${p.label} ${p.year}: ${p.rate}%"></circle>`;
+      return `<circle class="trend-dot" cx="${x}" cy="${y}" r="11" fill="transparent" data-tip="${tipTxt(p)}"></circle><circle class="trend-pt" cx="${x}" cy="${y}" r="3" fill="#EAB308" pointer-events="none"></circle>`;
     }).join("");
 
     const labelsSvg = points.map((p,i)=>
@@ -3389,11 +3406,11 @@
     ).join("");
 
     document.getElementById("trendChart").innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" width="100%" height="210" preserveAspectRatio="none">
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="210" style="display:block">
         <defs>
           <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32"/>
-            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#EAB308" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#EAB308" stop-opacity="0"/>
           </linearGradient>
         </defs>
         ${gridSvg}${areaSvg}${lineSvg}${dotsSvg}${labelsSvg}
@@ -3421,8 +3438,8 @@
           <div class="tmd-label">${p.label}</div>
         </div>`;
       }
-      return `<div class="tmd-item ${isActive?"active":""}" data-month-idx="${i}" data-tip="${p.label} ${p.year}: ${p.rate}%\nClic para ver por hábito">
-        ${donutSVG(p.rate, progressColor(p.rate), {size:52, strokeWidth:5, wrapClass:"tmd-donut", valueClass:"tmd-donut-value"})}
+      return `<div class="tmd-item ${isActive?"active":""}" data-month-idx="${i}" data-tip="${tipTxt(p)}\nClic para ver por hábito">
+        ${donutSVG(p.rate, trendCol(p.rate), {size:52, strokeWidth:5, wrapClass:"tmd-donut", valueClass:"tmd-donut-value"})}
         <div class="tmd-label">${p.label}</div>
       </div>`;
     }).join("");
@@ -3465,7 +3482,7 @@
           </div>`;
         }
         return `<div class="mdg-item">
-          ${donutSVG(rate, progressColor(rate), {size:60, strokeWidth:6, wrapClass:"mdg-donut", valueClass:"mdg-donut-value"})}
+          ${donutSVG(rate, trendCol(rate), {size:60, strokeWidth:6, wrapClass:"mdg-donut", valueClass:"mdg-donut-value"})}
           <div class="mdg-label"><span>${h.icon}</span>${h.name}</div>
         </div>`;
       }).join("");
