@@ -926,6 +926,17 @@
   .pt-add{margin-top:10px;background:transparent;border:1px dashed var(--border);color:var(--text-dim);border-radius:9px;padding:8px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;} .pt-add:hover{border-color:var(--accent);color:var(--accent);}
   .pt-liq{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;} .pt-tg{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--text-dim);flex-wrap:wrap;} .pt-tg input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;} .pt-tg input[type=number]{width:70px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;}
   @media(max-width:820px){.pt-ct,.pt-bn,.pt-db{grid-template-columns:1fr 1fr;} .pt-row.hd{display:none;} .pt-row .pt-x{justify-self:end;}}
+  /* ===== mejoras modulares ===== */
+  .bw-sv{grid-column:span 6;} .bw-sd{grid-column:span 6;} @media(max-width:900px){.bw-sv,.bw-sd{grid-column:1/-1 !important;}}
+  .sv-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;} .sv-row:last-of-type{border-bottom:none;}
+  .sv-d{min-width:46px;font-size:12px;font-weight:700;color:var(--accent);} .sv-d.bad{color:#ef6f6c;} .sv-d.now{color:#10b981;} .sv-k{opacity:.7;font-size:12px;} .sv-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .sv-form{display:flex;gap:6px;margin-top:10px;} .sv-form input{min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 9px;font-size:12.5px;font-family:inherit;} .sv-form input[type=text]{flex:1;} .sv-form input:focus{outline:none;border-color:var(--accent);}
+  .sd-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;} .sd-row:last-of-type{border-bottom:none;} .sd-row .sv-t{white-space:normal;}
+  .sd-go{background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;font-family:inherit;white-space:nowrap;} .sd-go:hover{border-color:var(--accent);color:var(--accent);}
+  .sv-x{background:transparent;border:none;color:var(--text-faint);cursor:pointer;font-size:14px;} .sv-x:hover{color:#ef6f6c;} .sv-empty{font-size:12.5px;color:var(--text-faint);padding:4px 0;}
+  .resv-ctl{font-size:11.5px;color:var(--text-dim);} .resv-ctl input{width:46px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:2px 5px;font-size:11.5px;font-family:inherit;text-align:center;}
+  .wr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;} @media(max-width:800px){.wr{grid-template-columns:1fr;}} .wr label{display:block;font-size:11.5px;letter-spacing:.3px;color:var(--text-dim);} .wr input{display:block;width:100%;margin-top:5px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:9px 11px;font-size:13.5px;font-family:inherit;} .wr input:focus{outline:none;border-color:var(--accent);}
+  .habit-name{position:relative;} .book-bar{position:absolute;left:0;right:6px;bottom:-4px;height:2px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;} .book-bar i{display:block;height:100%;background:var(--accent);opacity:.75;}
   .mt-from{margin-left:6px;color:var(--text-faint);font-size:10.5px;} .mt-more{margin-left:auto;background:transparent;border:none;color:var(--text-faint);cursor:pointer;font-size:16px;line-height:1;padding:2px 6px;border-radius:6px;opacity:.55;} .mt-row:hover .mt-more,.mt-more:hover{opacity:1;color:#EAB308;}
   .mt-row .mt-xp{margin-left:6px;} .mt-act{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:4px 4px 10px 30px;}
   .mt-mv{background:#0A0B0E;border:1px solid rgba(255,255,255,.12);color:var(--text-dim);border-radius:999px;font-size:11px;padding:4px 8px;font-family:inherit;}
@@ -1477,6 +1488,8 @@
       <div class="bw bw-hab" data-w="habitos" id="bwHab"></div>
       <div class="bw bw-mant" data-w="mant" id="bwMant"></div>
       <div class="bw bw-chk" data-w="checkin"><div class="bw-t">Check-in <span>2 seg</span></div><div id="ckBox"></div></div>
+      <div class="bw bw-sv" data-w="seviene"><div class="bw-t">Se viene <span>próximos 5 hitos</span></div><div id="svBox"></div></div>
+      <div class="bw bw-sd" data-w="algun"><div class="bw-t">Algún día <span>sin fecha · no cuenta hoy</span></div><div id="sdBox"></div></div>
       <div class="bw bw-agenda" data-w="agenda" id="bwAgenda"></div>
     </div>
   </section>
@@ -1842,6 +1855,11 @@
     <div class="field">
       <label>Días de descanso (no cuentan como falla)</label>
       <div id="habitRestInput" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+    <div class="field" id="habitBookField" style="display:none;">
+      <label>📖 Libro activo (opcional)</label>
+      <input type="text" id="habitBookT" maxlength="80" placeholder="Título del libro">
+      <div style="display:flex;gap:8px;margin-top:6px;"><input type="number" id="habitBookCur" min="0" placeholder="Página actual"><input type="number" id="habitBookTot" min="0" placeholder="Total de páginas"></div>
     </div>
     <div class="field">
       <label>Meta semanal (días)</label>
@@ -2411,6 +2429,7 @@
     document.getElementById("habitTimeframeInput").value = habit ? (habit.timeframe || guessTimeframe(habit.name)) : "am";
     document.getElementById("habitPhaseInput").value = habit ? (habit.phase || "") : "";
     togglePhaseField();
+    bookFieldSync(habit);
     restSel = habit ? restDaysOf(habit).slice() : []; buildRestChips();
     selectedEmoji = habit ? habit.icon : EMOJIS[0];
     selectedColor = habit ? habit.color : ACCENTS[0];
@@ -2457,9 +2476,10 @@
     if(pillar && otherPillars>=3){ toast("Ya tienes 3 hábitos pilar. Quita uno para marcar este."); return; }
     if(editingHabitId){
       const h = state.habits.find(x=>x.id===editingHabitId);
-      h.name=name; h.icon=selectedEmoji; h.color=selectedColor; h.target=target; h.tier=tier; h.pillar=pillar; h.timeframe=timeframe; h.phase=phase; h.restDays=restSel.slice();
+      h.name=name; h.icon=selectedEmoji; h.color=selectedColor; h.target=target; h.tier=tier; h.pillar=pillar; h.timeframe=timeframe; h.phase=phase; h.restDays=restSel.slice(); bookSave(h);
     } else {
       state.habits.push({ id:uid(), name, icon:selectedEmoji, color:selectedColor, target, tier, pillar, timeframe, phase, restDays:restSel.slice(), createdAt:todayKey(), logs:{} });
+      bookSave(state.habits[state.habits.length-1]);
     }
     save(); closeHabitModal(); renderHabits();
   });
@@ -3795,7 +3815,7 @@
         <div class="habit-check ${chkCls}"${chkStyle} data-action="toggle-today">${doneToday?"✓":""}</div>
         <div class="habit-name">
           <div class="n"><span class="emoji">${h.icon}</span>${h.name}${h.pillar?'<span class="pillar-mark" title="Hábito pilar">◆</span>':''}</div>
-          <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>
+          <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>${bookBar(h)}
         </div>
         <div class="habit-ext">${ext}</div>
         <div class="week-dots">${dotsHtml}</div>
@@ -5531,7 +5551,7 @@
       html += `<div class="wk-col ${k===todayK?"today":""} ${sun?"sun":""}" data-day="${k}"><div class="wk-h"><span>${names[i]}</span><span>${d.getDate()}</span></div>${lcls?`<div class="wk-load ${lcls}" title="Agenda ${ld.ag} · Hogar ${ld.hg} · Victorias ${ld.rk}">${lcls==="bad"?"⚠ Sobrecarga":"Carga alta"} · ${ld.n}</div>`:""}${work}${hog}<div class="wk-lbl">Big Rocks</div>${rk}${sched}</div>`;
     }
     document.getElementById("weekBoard").innerHTML = html;
-    try{ renderWeekStrip(); }catch(e){ console.error(e); }
+    try{ renderWeekStrip(); renderWeekReview(); }catch(e){ console.error(e); }
   }
   document.getElementById("weekBoard").addEventListener("change", ev=>{
     const sel = ev.target.closest("[data-wmsel]"); if(!sel || !sel.value) return;
@@ -7849,8 +7869,8 @@
     const dispReal = base - exp - sav - inv - hog;   // solo lo ya ejecutado: los fijos pendientes NO se restan hasta confirmarlos
     finAsg = {disp:dispReal - pendFixed, byCat:varByCat};   // para repartir topes se sigue reservando lo que falta pagar de fijos
     const k1 = (base>0 || exp>0)
-      ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"}${pendFixed>0?`<br>Fijos pendientes: <b>${finMoney(pendFixed)}</b> · Libre tras fijos: <b class="${dispReal-pendFixed<0?"bd":"gd"}">${finMoney(dispReal-pendFixed)}</b>`:(fixed.length?`<br>Todos los fijos del mes pagados`:"")}</div>`
-      : `<div class="value dim">—</div><div class="sub">Registra ingresos o define tu presupuesto</div>`;
+      ? `<div class="value">${finMoney(dispReal)}</div><div class="sub">${hasIncEver?`Sobrante anterior ${finMoney(carry)} + ingresos ${finMoney(inc)}`:"Sobre tu presupuesto"}${pendFixed>0?`<br>Fijos pendientes: <b>${finMoney(pendFixed)}</b> · Libre tras fijos: <b class="${dispReal-pendFixed<0?"bd":"gd"}">${finMoney(dispReal-pendFixed)}</b>`:(fixed.length?`<br>Todos los fijos del mes pagados`:"")}${resvLine(inc, dispReal)}</div>`
+      : `<div class="value dim">—</div><div class="sub">Registra ingresos o define tu presupuesto<br><span class="resv-ctl">Reserva / Impuestos <input type="number" id="finResv" min="0" max="60" step="1" value="${Number(fin.cfg.reservePct)||0}"> %</span></div>`;
     // KPI 2 · burn rate
     const burn = daysEl>0 ? exp/daysEl : 0, cap = bud>0 ? bud/N : 0;
     const proj = exp + burn*Math.max(0,N-daysEl) + pendFixedGasto*(isCur?1:0);
@@ -8236,6 +8256,7 @@
     // Plan · Semana
     const pS = $g("plan-semana"); mvTo(pS, [$g("objNav"), $g("periodWeekView")]);
     const strip = document.createElement("div"); strip.id = "weekStrip"; pS.appendChild(strip);
+    const wrv = document.createElement("div"); wrv.id = "weekReview"; pS.appendChild(wrv);
     // Plan · Progreso
     const pP = $g("plan-progreso");
     const attr = document.createElement("div"); attr.id = "attrCard"; attr.className = "panel-box"; attr.style.marginTop = "14px";
@@ -8310,7 +8331,7 @@
   }
 
   /* ---- 4) HOY: hero, captura, pills, check-in, descanso, widgets ---- */
-  const HOY_DEF = {captura:true, hero:true, rocks:true, habitos:true, mant:true, checkin:true, agenda:true};
+  const HOY_DEF = {captura:true, hero:true, rocks:true, habitos:true, mant:true, checkin:true, seviene:false, algun:false, agenda:true};
   const hoyW = () => Object.assign({}, HOY_DEF, state.hoyW||{});
   function applyWidgets(){ const w = hoyW(); document.querySelectorAll("#bento .bw[data-w]").forEach(el=>{ el.style.display = w[el.dataset.w] ? "" : "none"; }); }
   function renderHoyHero(){
@@ -8356,10 +8377,10 @@
     c[b.dataset.ck] = c[b.dataset.ck]===v ? 0 : v; save(); renderCheckin(true);
   });
   $g("ckBox").addEventListener("input", e=>{ if(e.target.id!=="ckNote") return; const tk = todayKey(new Date()); if(!state.checkin) state.checkin = {}; (state.checkin[tk] = state.checkin[tk] || {}).n = e.target.value; save(); });
-  function hoyRenderAll(){ applyWidgets(); renderHoyHero(); renderCapPills(); renderCheckin(true); syncRest(); if(planTab==="progreso" && !$g("plan-progreso").hidden) renderAttrRadar(); }
-  let hoyT = null; function hoySoon(){ clearTimeout(hoyT); hoyT = setTimeout(()=>{ try{ renderHoyHero(); renderCapPills(); syncRest(); if(!$g("plan-progreso").hidden) renderAttrRadar(); }catch(e){} }, 150); }
+  function hoyRenderAll(){ applyWidgets(); renderHoyHero(); renderCapPills(); renderCheckin(true); syncRest(); renderSeViene(); renderAlgun(); if(planTab==="progreso" && !$g("plan-progreso").hidden) renderAttrRadar(); }
+  let hoyT = null; function hoySoon(){ clearTimeout(hoyT); hoyT = setTimeout(()=>{ try{ renderHoyHero(); renderCapPills(); syncRest(); renderSeViene(); if(!$g("plan-progreso").hidden) renderAttrRadar(); }catch(e){} }, 150); }
   function widgetsModal(){
-    const w = hoyW(), pc = pillsCfg(), LB = {captura:"Captura rápida",hero:"Fecha y % del día",rocks:"Top 3 Victorias",habitos:"Hábitos de hoy",mant:"Mantenimiento · Hoy",checkin:"Check-in (2 seg)",agenda:"Agenda del día (bloques y citas)"};
+    const w = hoyW(), pc = pillsCfg(), LB = {captura:"Captura rápida",hero:"Fecha y % del día",rocks:"Top 3 Victorias",habitos:"Hábitos de hoy",mant:"Mantenimiento · Hoy",checkin:"Check-in (2 seg)",seviene:"Se viene (próximos 5 hitos)",algun:"Algún día (sin fecha)",agenda:"Agenda del día (bloques y citas)"};
     const ov = document.createElement("div"); ov.className = "modal-overlay open"; document.body.appendChild(ov);
     ov.innerHTML = `<div class="modal"><h3>▦ Editar widgets de Hoy</h3><div class="wd-list">${Object.keys(LB).map(k=>`<label><input type="checkbox" data-wd="${k}" ${w[k]?"checked":""}> ${LB[k]}</label>`).join("")}</div>
       <div class="bw-t" style="margin-top:14px;">Píldoras bajo la captura (máx. 2)</div>
@@ -8508,6 +8529,90 @@
   $g("lwSliders").addEventListener("input", e=>{ const r = e.target.closest("[data-lw]"); if(!r) return; lifeWheel().v[r.dataset.lw] = +r.value; r.nextElementSibling.textContent = r.value; drawLife(); });
   $g("lwSliders").addEventListener("change", ()=>{ const lw = lifeWheel(), mk = todayKey(new Date()).slice(0,7), h = lw.hist.find(x=>x.m===mk); if(h) h.v = Object.assign({}, lw.v); else lw.hist.push({m:mk, v:Object.assign({}, lw.v)}); save(); });
 
+
+  /* ================================================================
+     Mejoras modulares · Se viene · Algún día · Reserva · Revisión semanal · Libro activo
+     ================================================================ */
+  // --- Reserva / Impuestos (informativa: no bloquea registros ni altera el saldo real) ---
+  function resvLine(inc, disp){
+    const pct = Number(fin.cfg.reservePct)||0, ctl = `<span class="resv-ctl">Reserva / Impuestos <input type="number" id="finResv" min="0" max="60" step="1" value="${pct}"> %</span>`;
+    if(pct<=0) return "<br>"+ctl;
+    const amt = r2(inc*pct/100);
+    return "<br>"+ctl+(inc>0 ? ` · conviene apartar <b>${finMoney(amt)}</b> este mes (${pct}% de ${finMoney(inc)}) · libre tras reserva <b class="${disp-amt<0?"bd":"gd"}">${finMoney(disp-amt)}</b>` : " · aún sin ingresos este mes");
+  }
+  document.addEventListener("change", e=>{
+    if(!e.target || e.target.id!=="finResv") return;
+    fin.cfg.reservePct = Math.max(0, Math.min(60, Number(e.target.value)||0)); finCfgChanged(); renderFin();
+  });
+
+  // --- Se viene (próximos 5 hitos) ---
+  function svItems(){
+    const now = startOfToday(), tk = todayKey(now), ym = tk.slice(0,7), dim = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate(), out = [];
+    const fixed = (list, ico) => (list||[]).forEach(f=>{ if(!f.name || finFixedPaid(f, ym)) return; const day = f.day ? Math.min(dim, Math.max(1, +f.day)) : dim; out.push({d:day-now.getDate(), t:f.name+(Number(f.amount)?" · "+finMoney(f.amount):""), k:ico}); });
+    fixed(fin.cfg.fixed, "💳"); fixed(fin.cfg.hogarFixed, "🏠");
+    mCfg().filter(x=>x.cad==="c").forEach(it=>{ const c = cycInfo(it); if(c.st==="soon" || c.st==="over") out.push({d:c.left, t:String(it.t).split(" (")[0].slice(0,34), k:"🔁"}); });
+    (state.keyDates||[]).forEach(x=>{ const d = Math.round((new Date(x.date+"T00:00:00")-now)/864e5); if(d>=-3) out.push({d, t:x.t, k:"📌", id:x.id}); });
+    return out.sort((a,b)=>a.d-b.d).slice(0,5);
+  }
+  function renderSeViene(){
+    const box = $g("svBox"); if(!box || !hoyW().seviene) return;
+    const it = svItems();
+    box.innerHTML = (it.length ? it.map(x=>`<div class="sv-row"><b class="sv-d ${x.d<0?"bad":x.d===0?"now":""}">${x.d<0?"−"+(-x.d)+"d":x.d===0?"Hoy":x.d+"d"}</b><span class="sv-k">${x.k}</span><span class="sv-t" title="${escAttr(x.t)}">${escHtml(x.t)}</span>${x.id?`<button class="sv-x" data-svdel="${x.id}" title="Quitar">✕</button>`:""}</div>`).join("") : `<div class="sv-empty">Nada próximo: fijos pagados y ciclos al día.</div>`)
+      + `<form class="sv-form" id="svForm"><input type="text" id="svT" maxlength="60" placeholder="Fecha clave (ej. Cumpleaños)"><input type="date" id="svD"><button class="btn small" type="submit">+</button></form>`;
+  }
+  $g("svBox").addEventListener("submit", e=>{
+    e.preventDefault(); const t = $g("svT").value.trim(), d = $g("svD").value; if(!t || !d){ toast("Escribe el nombre y elige la fecha"); return; }
+    if(!state.keyDates) state.keyDates = []; state.keyDates.push({id:uid(), t, date:d}); save(); renderSeViene();
+  });
+  $g("svBox").addEventListener("click", e=>{ const x = e.target.closest("[data-svdel]"); if(!x) return; state.keyDates = (state.keyDates||[]).filter(k=>k.id!==x.dataset.svdel); save(); renderSeViene(); });
+
+  // --- Algún día (sin fecha) ---
+  function renderAlgun(){
+    const box = $g("sdBox"); if(!box || !hoyW().algun) return; const L = state.someday || [];
+    box.innerHTML = (L.length ? L.map(x=>`<div class="sd-row"><span class="sv-t" title="${escAttr(x.t)}">${escHtml(x.t)}</span><button class="sd-go" data-sdgo="${x.id}">→ Pasar a hoy</button><button class="sv-x" data-sddel="${x.id}" title="Quitar">✕</button></div>`).join("") : `<div class="sv-empty">Ideas y pendientes sin fecha, fuera de tu Top 3.</div>`)
+      + `<form class="sv-form" id="sdForm"><input type="text" id="sdT" maxlength="100" placeholder="Algún día… (idea o pendiente)"><button class="btn small" type="submit">+</button></form>`;
+  }
+  $g("sdBox").addEventListener("submit", e=>{ e.preventDefault(); const t = $g("sdT").value.trim(); if(!t) return; if(!state.someday) state.someday = []; state.someday.push({id:uid(), t}); save(); renderAlgun(); });
+  $g("sdBox").addEventListener("click", e=>{
+    const del = e.target.closest("[data-sddel]"), go = e.target.closest("[data-sdgo]");
+    if(del){ state.someday = (state.someday||[]).filter(x=>x.id!==del.dataset.sddel); save(); renderAlgun(); return; }
+    if(!go) return; const it = (state.someday||[]).find(x=>x.id===go.dataset.sdgo); if(!it) return;
+    const k = todayKey(new Date()), r = getRocks(k, true), slot = r.find(x=>!String(x.text||"").trim());
+    if(slot){ slot.text = it.t; slot.done = false; toast("→ En tu Top 3 de hoy"); }
+    else { state.ptasks = state.ptasks || []; state.ptasks.push({id:uid(), text:it.t, done:false, q:"q2", period:"week", key:getWeekKey(new Date()), who:null, createdAt:Date.now()}); toast("Top 3 lleno · pasó a Pendientes de la semana"); }
+    state.someday = state.someday.filter(x=>x.id!==it.id); save(); renderAll(); try{ renderPtasks(); }catch(_){}
+  });
+
+  // --- Revisión de la semana (3 cajas, por semana) ---
+  function renderWeekReview(){
+    const host = $g("weekReview"); if(!host) return; const wk = getWeekKey(periodDates.week);
+    if(host.dataset.wk===wk && host.firstChild) return;   // no pisar lo que se está escribiendo
+    host.dataset.wk = wk; const r = (state.weekReview||{})[wk] || {};
+    const f = (k,l)=>`<label>${l}<input type="text" data-wr="${k}" maxlength="160" value="${escAttr(r[k]||"")}"></label>`;
+    host.innerHTML = `<div class="section-title" style="margin-top:18px;"><h2>Revisión de la semana</h2></div><div class="panel-box wr">${f("a","¿Qué salió bien?")}${f("b","¿Qué aprendí?")}${f("c","Foco único de la próxima semana")}</div>`;
+  }
+  $g("weekReview").addEventListener("input", e=>{
+    const i = e.target.closest("[data-wr]"); if(!i) return; const wk = $g("weekReview").dataset.wk; if(!wk) return;
+    if(!state.weekReview) state.weekReview = {}; (state.weekReview[wk] = state.weekReview[wk] || {})[i.dataset.wr] = i.value; save();
+  });
+
+  // --- Libro activo en Lectura ---
+  function bookBar(h){
+    const b = h.book; if(!b || !(Number(b.tot)>0)) return "";
+    const pct = Math.max(0, Math.min(100, Math.round((Number(b.cur)||0)/Number(b.tot)*100)));
+    return `<div class="book-bar" title="${escAttr((b.t||"Libro")+" · p. "+(Number(b.cur)||0)+"/"+Number(b.tot)+" ("+pct+"%)")}"><i style="width:${pct}%"></i></div>`;
+  }
+  function bookFieldSync(habit){
+    const nm = (habit ? habit.name : document.getElementById("habitNameInput").value) || "", show = /lectur/i.test(nm), b = (habit && habit.book) || {};
+    document.getElementById("habitBookField").style.display = show ? "" : "none";
+    if(habit !== undefined){ document.getElementById("habitBookT").value = b.t||""; document.getElementById("habitBookCur").value = b.cur||""; document.getElementById("habitBookTot").value = b.tot||""; }
+  }
+  document.getElementById("habitNameInput").addEventListener("input", ()=>{ const nm = document.getElementById("habitNameInput").value; document.getElementById("habitBookField").style.display = /lectur/i.test(nm) ? "" : "none"; });
+  function bookSave(h){
+    if(!h || !/lectur/i.test(h.name||"")) return;
+    const t = document.getElementById("habitBookT").value.trim(), cur = parseInt(document.getElementById("habitBookCur").value)||0, tot = parseInt(document.getElementById("habitBookTot").value)||0;
+    if(t || tot) h.book = {t, cur:tot ? Math.min(cur, tot) : cur, tot}; else delete h.book;
+  }
   xpWatch(rpgCompute());
   planYear = Math.max(2027, new Date().getFullYear()); $g("planAnioBtn").textContent = "Año "+planYear+" & Ciclos";
 
