@@ -38,8 +38,9 @@
     --radius:14px;
     --radius-sm:9px;
   }
+  @media(max-width:700px){.topbar{flex-wrap:wrap;} .topbar-right{flex-wrap:wrap;max-width:100%;gap:6px;justify-content:flex-start;}}
   .made-by{
-    position:fixed; left:14px; bottom:12px; z-index:40;
+    position:static; display:block; text-align:center; margin:28px auto 22px; padding-top:14px; border-top:1px solid rgba(255,255,255,.06); max-width:1280px;
     font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
     color:var(--accent); opacity:0.55; font-weight:600;
     pointer-events:none; user-select:none;
@@ -55,6 +56,7 @@
   }
   ::selection{background:var(--accent-soft-2);}
   h1,h2,h3,.font-display{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.03em;}
+  h1 .hint,h2 .hint,h3 .hint,h2 button,h3 button,h2 select,h3 select,h2 .btn,h3 .btn,.section-title .hint,.fr-h span,.bw-t,.cy-sub{font-family:'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.01em;}
   .mono{font-family:'JetBrains Mono',monospace;}
   a{color:inherit;}
   button{font-family:inherit;}
@@ -592,7 +594,7 @@
   .leak-bar{width:100%;max-width:56px;border-radius:7px 7px 3px 3px;min-height:4px;transition:height .5s cubic-bezier(.4,0,.2,1);}
   .leak-val{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;margin-bottom:5px;color:var(--text);}
   .leak-avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--text-faint);pointer-events:none;}
-  .leak-avg span{position:absolute;left:0;top:-16px;font-size:10px;color:var(--text-faint);background:var(--surface);padding:0 4px;}
+  .leak-avg span{position:absolute;right:0;left:auto;top:-16px;font-size:10px;color:var(--text-faint);background:#141414;padding:0 4px;border-radius:3px;}
   .leak-labels{display:flex;gap:12px;padding:6px 4px 0;}
   .leak-labels div{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--text-dim);}
   .leak-labels div.leak{color:var(--accent);}
@@ -807,7 +809,7 @@
   .pil-kr input[type=checkbox]{width:18px;height:18px;accent-color:#EAB308;flex-shrink:0;}
   .pil-kt{flex:1;min-width:0;background:transparent;border:none;border-bottom:1px solid transparent;color:var(--text);font-size:13px;padding:4px 2px;font-family:inherit;outline:none;}
   .pil-kt:focus{border-bottom-color:rgba(255,255,255,.25);}
-  .pil-kr.done .pil-kt{text-decoration:line-through;color:var(--text-faint);}
+  .pil-kr.done .pil-kt{text-decoration:line-through;color:#737373;}
   .pil-add{display:flex;gap:6px;margin-top:10px;}
   .pil-add input{flex:1;min-width:0;background:transparent;border:1px dashed rgba(255,255,255,0.15);border-radius:8px;color:var(--text);padding:6px 9px;font-size:12.5px;font-family:inherit;}
   .pil-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--text-dim);align-items:center;}
@@ -870,7 +872,7 @@
   .rpg-at .t b{color:#EAB308;font-family:'JetBrains Mono',monospace;}
   .rpg-bar{height:5px;background:rgba(255,255,255,.08);border-radius:99px;margin:7px 0 4px;overflow:hidden;}
   .rpg-bar i{display:block;height:100%;background:#EAB308;border-radius:99px;}
-  .rpg-at small{font-size:10.5px;color:var(--text-faint);}
+  .rpg-at small{font-size:10.5px;color:var(--text-faint);} .attr-nx{font-size:10.5px;color:var(--text-faint);display:block;line-height:1.3;} .attr-nx b{color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-weight:600;}
   @media(max-width:760px){.rpg-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.rpg-tot{margin-left:0;text-align:left;}}
   .mt-tm{font-family:'JetBrains Mono',monospace;color:var(--text-faint);font-size:10.5px;}
   /* ===== v2027 · Bento ===== */
@@ -905,13 +907,14 @@
   .radar-svg text{fill:var(--text-dim);font-size:10.5px;} .radar-svg .rl{stroke:rgba(255,255,255,.08);fill:none;} .radar-svg .ra{fill:var(--accent-soft-2);stroke:var(--accent);stroke-width:2;}
   .bdg{display:inline-block;font-size:10.5px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;color:var(--text-faint);margin:2px 3px 0 0;} .bdg.on{color:var(--accent);border-color:var(--accent-soft-2);background:var(--accent-soft);}
   .nvl-ov .modal{max-width:680px;max-height:90vh;overflow-y:auto;}
-  .yr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;} @media(max-width:800px){.yr-grid{grid-template-columns:1fr;}}
+  .yr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;} @media(max-width:800px){.yr-grid{grid-template-columns:1fr;}}
   .yr-in{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;} .yr-in:focus{outline:none;border-color:var(--accent);}
   .yr-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px;} .yr-nav button{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;width:30px;height:30px;cursor:pointer;} .yr-nav b{font-size:15px;}
   .lw-row{display:grid;grid-template-columns:96px 1fr 26px;gap:8px;align-items:center;font-size:12.5px;color:var(--text-dim);margin:5px 0;} .lw-row input[type=range]{width:100%;accent-color:var(--accent);} .lw-row b{color:var(--text);text-align:right;}
   .lw-warn{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px solid var(--accent-soft-2);background:var(--accent-soft);font-size:12.5px;}
   .yh-wrap{overflow-x:auto;padding-bottom:6px;} .yh-mon{display:flex;font-size:10px;color:var(--text-faint);margin-bottom:4px;} .yh-mon span{flex:none;}
   .yh-grid{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;} .yh-c{width:11px;height:11px;border-radius:2px;background:var(--surface-3);} .yh-c.n{background:transparent;} .yh-c.f{background:rgba(255,255,255,.03);} .yh-c.o{background:repeating-linear-gradient(45deg,var(--surface-3),var(--surface-3) 2px,transparent 2px,transparent 4px);}
+  .yh-leg{gap:6px;align-items:center;} .yh-leg .yh-c{display:inline-block;margin-left:8px;vertical-align:middle;} .yh-leg .yh-c:first-child{margin-left:0;}
   .yh-c.l1{background:var(--accent-soft);} .yh-c.l2{background:var(--accent-soft-2);} .yh-c.l3{background:var(--accent);opacity:.75;} .yh-c.l4{background:#10b981;}
   .wd-list label{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--border);font-size:14px;cursor:pointer;} .wd-list input{accent-color:var(--accent);width:17px;height:17px;}
   /* ===== Patrimonio ===== */
@@ -968,7 +971,10 @@
   .wb{display:grid;grid-template-columns:52px 1fr 44px;align-items:center;gap:10px;padding:5px 0;font-size:12.5px;} .wb-l{color:var(--text-dim);} .wb b{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;}
   .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;} @media(max-width:700px){.top-grid{grid-template-columns:1fr;}}
   .yc{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;} .yc-c{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
-  .yc-c b{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-dim);height:12px;} .yc-t{width:100%;height:120px;background:rgba(255,255,255,0.04);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;} .yc-t i{display:block;width:100%;border-radius:6px 6px 0 0;} .yc-c span{font-size:10px;color:var(--text-faint);}
+  .kr-auto{font-size:10.5px;font-family:'JetBrains Mono',monospace;color:var(--accent);background:rgba(234,179,8,.10);border:1px solid rgba(234,179,8,.25);padding:1px 6px;border-radius:99px;white-space:nowrap;margin-left:4px;} .kr-auto.ok{color:#10b981;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.3);}
+  .ck-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:11.5px;color:var(--text-dim);} .ck-sum span{border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:2px 9px;} .ck-sum b{color:var(--text);font-family:'JetBrains Mono',monospace;}
+  .pil-tgt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--text-dim);} .pil-tgt input{width:96px;background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--text);padding:3px 7px;font-size:12px;font-family:inherit;}
+  .yc-c b{white-space:nowrap;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-dim);height:12px;} .yc-t{width:100%;height:120px;background:rgba(255,255,255,0.04);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;} .yc-t i{display:block;width:100%;border-radius:6px 6px 0 0;} .yc-c span{font-size:10px;color:var(--text-faint);}
   .yg-row{display:grid;grid-template-columns:minmax(120px,1.4fr) auto minmax(110px,1fr) 18px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,0.06);} .yg-row:first-child{border-top:none;}
   .yg-n,.yg-t{background:transparent;border:1px solid transparent;border-radius:8px;color:var(--text);padding:5px 7px;font-size:13px;font-family:inherit;min-width:0;} .yg-n:hover,.yg-t:hover,.yg-n:focus,.yg-t:focus{border-color:rgba(255,255,255,0.14);outline:none;} .yg-t{width:62px;text-align:center;}
   .yg-c{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:13px;} .yg-b{display:flex;align-items:center;gap:8px;} .yg-b .hg-bar{flex:1;margin:0;} .yg-b b{font-size:11.5px;font-family:'JetBrains Mono',monospace;min-width:34px;text-align:right;}
@@ -1309,7 +1315,8 @@
   .cf-why:hover{color:#EAB308;border-color:rgba(234,179,8,.5);} .cf-h .cf-extra+.cf-why{margin-left:0;} .cf-h>.cf-why:last-child{margin-left:auto;} .cf-extra:empty{display:none;}
   .cf-extra:not(:empty)+.cf-why{margin-left:0;}
   .cf-why-t{font-size:15px;line-height:1.6;color:var(--text);margin:14px 4px 0;max-width:56ch;}
-  .cf-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;}
+  .cf-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#333 transparent;padding-right:12px;}
+  .cf-body::-webkit-scrollbar{width:6px;} .cf-body::-webkit-scrollbar-track{background:transparent;} .cf-body::-webkit-scrollbar-thumb{background:#333333;border-radius:99px;} .cf-body::-webkit-scrollbar-thumb:hover{background:#444;}
   .cf-body .intel-card{background:none;border:0;padding:0;transform:none;box-shadow:none;} .cf-body .intel-card:hover{transform:none;} .cf-body .intel-h{display:none;}
   .cf-body .fin-chart{width:100%;height:auto;max-height:none;}
   .cf-body .hm{max-width:380px;} .cf-body .fin-donut{width:170px;height:170px;flex:none;}
@@ -1420,10 +1427,10 @@
     <button class="nvl-badge" id="nvlBadge" title="Nivel global · toca para ver atributos">NVL 1</button>
     <div class="today-pill mono" id="clockPill">—</div>
     <button class="sync-pill" id="syncPill" title="Estado de sincronización"><i class="dot" id="syncDot" style="--c:#8f8f8f;"></i><span id="syncText">Solo este dispositivo</span></button>
-    <button class="icon-btn" id="backupBtn" title="Respaldo e importación">💾</button>
-    <button class="icon-btn" id="remindersBtn" title="Recordatorios">🔔</button>
-    <button class="icon-btn" id="widgetsBtn" title="Editar widgets de Hoy">▦</button>
-    <button class="icon-btn" id="settingsBtn" title="Configuración">⚙</button>
+    <button class="icon-btn" id="backupBtn" title="Respaldo e importación" aria-label="Respaldo e importación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="pointer-events:none;"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2z"/><path d="M8 3v5h7V3"/><rect x="7" y="13" width="10" height="8" rx="1"/></svg></button>
+    <button class="icon-btn" id="remindersBtn" title="Recordatorios" aria-label="Recordatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="pointer-events:none;"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
+    <button class="icon-btn" id="widgetsBtn" title="Editar widgets de Hoy" aria-label="Editar widgets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="pointer-events:none;"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    <button class="icon-btn" id="settingsBtn" title="Configuración" aria-label="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="pointer-events:none;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
 </div>
 
@@ -2092,6 +2099,12 @@
 <script>
 (function(){
   "use strict";
+  /* formato regional: es-PE devuelve "set" para septiembre; el panel usa "Sep" */
+  (function(){ const fx = (r)=> typeof r==="string" ? r.replace(/\bset\b\.?/gi, m=>m[0]==="S"?"Sep":"sep") : r;
+    const a = Date.prototype.toLocaleDateString, b = Date.prototype.toLocaleString;
+    Date.prototype.toLocaleDateString = function(l,o){ return fx(a.call(this,l,o)); };
+    Date.prototype.toLocaleString = function(l,o){ return fx(b.call(this,l,o)); }; })();
+  const nf = n => (n===null||n===undefined||isNaN(n)) ? "—" : Math.round(n).toLocaleString("en-US");
 
   /* ---------------- Persistencia ---------------- */
   const STORAGE_KEY = "panel_sandro_v1";
@@ -2787,7 +2800,7 @@
       <div class="kpi-card" data-tip="MoM\\n${shortMonth(m.cur)}: ${m.rc===null?"—":m.rc+"%"} vs ${pl}: ${m.rp===null?"—":m.rp+"%"}">
         <div class="label">MoM variación</div>
         <div class="value" style="color:${momColor};">${momTxt}</div>
-        <div class="sub">vs ${pl}${m.rp!==null?` (${m.rp}%)`:""}</div>
+        <div class="sub">${shortMonth(m.cur)} vs ${pl}${m.rp!==null?` (${pl}: ${m.rp}%)`:""}</div>
         ${m.daysSample<7 && m.rc!==null ? `<div class="kpi-note">Muestra en estabilización (día ${m.daysSample}/7)</div>` : ""}
       </div>`;
 
@@ -3400,6 +3413,9 @@
     }
   }
 
+  /* % mensual compartido: Tendencia mensual, MoM variación y Año en un vistazo usan EXACTAMENTE esta regla
+     (promedio de cumplimiento de cada hábito del mes, sin contar días de descanso, hasta hoy inclusive) */
+  function monthPctShared(year, month){ return computeMonthlyRate(null, new Date(year, month, 1)); }
   function computeMonthlyCount(habit, monthDate){
     if(!habit){ let d = 0, t = 0; (state.habits||[]).forEach(h=>{ const c = computeMonthlyCount(h, monthDate); if(c){ d += c.done; t += c.total; } }); return t ? {done:d, total:t} : null; }
     const monthStart = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1), monthEnd = new Date(monthDate.getFullYear(), monthDate.getMonth()+1, 0), now = new Date();
@@ -4209,7 +4225,12 @@
     wrap.innerHTML = "";
     const nm = nowMin();
     let lastFr = -1;
-    const frHead = i => { const h = document.createElement("div"); h.className = "fr-h"; h.innerHTML = `<b>${FR[i].n} · ${FR[i].r}</b><span>${FR[i].sub}</span>${FR[i].badge?`<em class="fr-badge" style="font-style:normal;">${FR[i].badge}</em>`:""}`; wrap.appendChild(h); };
+    const f12 = hm => { const [h,m] = String(hm||"00:00").split(":").map(Number); return ((h%12)||12)+":"+String(m||0).padStart(2,"0")+" "+(h>=12?"PM":"AM"); };
+    const frRange = i => { const els = merged.filter(m=>m.fr===i); if(!els.length) return FR[i].r;
+      const st = els.map(m=>m.time).filter(Boolean).sort()[0];
+      const en = els.map(m=> m.kind==="block" ? m.b.end : m.kind==="hogar" ? (m.st.end||m.st.time) : (m.i.end||m.i.time)).filter(Boolean).sort().pop();
+      return en && en!==st ? f12(st)+" – "+f12(en) : f12(st); };
+    const frHead = i => { const h = document.createElement("div"); h.className = "fr-h"; h.innerHTML = `<b>${FR[i].n} · ${frRange(i)}</b><span>${FR[i].sub}</span>${FR[i].badge?`<em class="fr-badge" style="font-style:normal;">${FR[i].badge}</em>`:""}`; wrap.appendChild(h); };
     merged.forEach(m=>{
       while(lastFr < m.fr){ lastFr++; frHead(lastFr); }
       const el = document.createElement("div");
@@ -4796,7 +4817,7 @@
     const r = rpgCompute(); rpgBadge();
     box.innerHTML = `<div class="rpg"><div class="rpg-h"><span class="rpg-lv">NVL ${r.lv.L}</span><span class="rpg-rank"><b>${rpgRank(r.lv.L)}</b><br>${r.lv.rem.toLocaleString("en-US")} / ${r.lv.need.toLocaleString("en-US")} XP al siguiente nivel</span>
       <span class="rpg-tot">${r.tot.toLocaleString("en-US")} XP acumulados<br>Iniciado 1–4 · Operativo 5–9 · Constante 10–16 · Disciplinado 17–24 · Élite 25+</span></div>
-      <div class="rpg-grid">${r.at.map(a=>`<div class="rpg-at" title="${escAttr(a.d)}"><div class="t"><span>${a.ic} ${a.n}</span><b>${a.L}</b></div><div class="rpg-bar"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><small>${a.rem.toLocaleString("en-US")}/${a.need.toLocaleString("en-US")} XP · ${rpgRank(a.L)}</small></div>`).join("")}</div><div class="rpg-mult">Multiplicador de rango <b>×${r.m.toFixed(2).replace(/0$/,"")}</b> solo en acciones intensas (Lectura 15+ págs, limpieza profunda ⭐, días ≥85% de hábitos)${r.bonus>0?` · +${r.bonus.toLocaleString("en-US")} XP por multiplicador`:""}. Las micro-tareas conservan su XP fijo.</div></div>`;
+      <div class="rpg-grid">${r.at.map(a=>`<div class="rpg-at" title="${escAttr(a.d)}"><div class="t"><span>${a.ic} ${a.n}</span><b>${a.L}</b></div><div class="rpg-bar"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><small>${attrNx(a)} · ${rpgRank(a.L)}</small></div>`).join("")}</div><div class="rpg-mult">Multiplicador de rango <b>×${r.m.toFixed(2).replace(/0$/,"")}</b> solo en acciones intensas (Lectura 15+ págs, limpieza profunda ⭐, días ≥85% de hábitos)${r.bonus>0?` · +${r.bonus.toLocaleString("en-US")} XP por multiplicador`:""}. Las micro-tareas conservan su XP fijo.</div></div>`;
   }
 
   /* ============ SISTEMA DE MANTENIMIENTO DEL HOGAR ============ */
@@ -4979,7 +5000,7 @@
       const rows = cyc.filter(x=>(x.days||15)===n).map(it=>{
         const c = cycInfo(it), dn = maintTaskDone(it,today), a = cycAgeTxt(c, dn); if(a.c==="ok") nOk++; else nDue++;
         const btn = dn ? "" : `<button type="button" class="cy-btn ${inToday.indexOf(it.id)>=0?"on":""}" data-cyct="${it.id}">${inToday.indexOf(it.id)>=0?"✓ En hoy":"+ Pasar a hoy"}</button>`;
-        return `<div class="cy-row"><span class="cy-ck ${dn?"on":""}" data-cyc="${it.id}" title="Marcar como hecho hoy">${dn?"✓":""}</span><span class="mt-t">${escHtml(it.t)}<small class="cy-xp">+${mxp(it.id)}${mdeep(it.id)?" ⭐":""} XP</small></span><span class="cy-age ${a.c}">${a.t}</span>${btn}</div>`; }).join("");
+        return `<div class="cy-row"><span class="cy-ck ${dn?"on":""}" data-cyc="${it.id}" title="Marcar como hecho hoy">${dn?"✓":""}</span><span class="mt-t">${escHtml(it.t)}<small class="cy-xp">+${mxp(it.id)}${(mdeep(it.id)||it.days>=30)?" ⭐":""} XP</small></span><span class="cy-age ${a.c}">${a.t}</span>${btn}</div>`; }).join("");
       return `<div class="cy-sub">${n===15?"Quincenales · cada 15 días":n===30?"Mensuales · cada 30 días":"Cada "+n+" días"}</div>${rows}`;
     }).join("");
     box.innerHTML = `<div class="mt-card"><div class="mt-h"><b>🔁 Ciclos Quincenales (15d) y Mensuales (30d)</b><span class="mt-n">${nOk} al día · ${nDue} por atender</span></div>${groups||'<div class="hint" style="padding:8px 2px;">Sin ciclos. Agrégalos con ✎ Editar.</div>'}</div>`;
@@ -5063,7 +5084,7 @@
     const key = todayKey(new Date()), rocks = (state.bigRocks[key]||[]).filter(r=>String(r.text||"").trim()), rd = rocks.filter(r=>r.done).length, hg = hogarCounts(key);
     if(isDayDisabled(key) || (!rocks.length && !hogarHas(key))){ el.style.display="none"; return; }
     el.style.display = "flex";
-    el.innerHTML = `<span>Suma al estado del día:</span><span>🎯 Victorias <b>${rd}/${rocks.length||3}</b></span>`+
+    el.innerHTML = `<span>Suma al estado del día:</span><span title="${rocks.length<3?rocks.length+" de "+rocks.length+" definida"+(rocks.length===1?"":"s")+" · meta 3/3":"Las 3 Victorias del día"}">🎯 Victorias <b>${rd}/3</b></span>`+
       (hogarHas(key) ? `<span>🏠 Mantenimiento <b>${hg.done?"✓":"pendiente"}</b></span>` : `<span>🌴 Domingo libre</span>`)+
       `<span style="color:var(--text-faint)">3/3 victorias y misión cumplida dan +5 pts cada una al estado ejecutivo</span>`;
   }
@@ -5800,16 +5821,27 @@
     if(!p){ const def = PILLARS.find(x=>x.id===pid); p = state.pillars[scope][key][pid] = {goal:"", target:null, krs:(profileOwner()?def.seed:def.seedG).map(t=>({id:uid(), text:t, done:false}))}; save(); }
     return p;
   }
+  /* Key Result ligado a una métrica real del panel (por palabras clave del texto): devuelve insignia automática */
+  function krAuto(text, from, to){
+    const t = String(text||""), m = t.match(/(\d{1,3})\s*%/), tgt = m ? +m[1] : null;
+    let rate = null, tip = "";
+    if(/domingos?\s+libres?/i.test(t)){ const d = domingosLibres(from, to); if(!d.total) return null; return {txt:d.ok+"/"+d.total, ok:d.ok>=d.total, tip:"Domingos Libres logrados en el periodo"}; }
+    const map = [[/descans/i,/descans/i,"Descanso"],[/entren|ejercic/i,/ejercic/i,"Ejercicios"],[/lectur|leer|estudi/i,/lectur|estudi/i,"Lectura/Estudio"],[/orden|limpie/i,/^orden/i,"Orden y limpieza"],[/hidrat|agua/i,/hidrat/i,"Hidratación"],[/duch/i,/duch/i,"Ducha fría"]];
+    for(const [kr, hre, nm] of map){ if(kr.test(t)){ rate = habRate(hre, from, to); tip = "Cumplimiento real de «"+nm+"» en el periodo"; break; } }
+    if(rate===null) return null;
+    return {txt:rate+"%", ok: tgt!==null ? rate>=tgt : rate>=80, tip};
+  }
   function pillarStats(pid, scope, date, p){
     const [from, to] = scopeRange(scope, date), rk = rocksStats(from, to, pid);
     const krT = p.krs.length, krD = p.krs.filter(k=>k.done).length;
     const metrics = [];   // métricas reales del panel: {l, v (0–100)}
-    let dl = null, ocio = 0, sv = null, byTarget = false;
+    let dl = null, ocio = 0, sv = null, svLog = null, byTarget = false;
     if(pid==="p1"){ const v = habRate(/ejercic|hidrat|descans|duch/i, from, to); if(v!==null) metrics.push({l:"💪 Hábitos físicos", v}); }
     if(pid==="p2"){ const v = habRate(/estudi|lectur/i, from, to); if(v!==null) metrics.push({l:"📚 Estudio y lectura", v}); }
     if(pid==="p3"){
       try{ sv = finSavings().act; }catch(e){ sv = null; }
-      if(p.target>0 && sv!==null){ metrics.push({l:"💰 Ahorro vs meta", v:Math.min(100, Math.round(sv/p.target*100))}); byTarget = true; }
+      try{ const fa = todayKey(from), fb = todayKey(to); svLog = r2(fin.tx.filter(t=>(t.type==="ahorro"||t.type==="inversion") && t.date>=fa && t.date<=fb).reduce((a,t)=>a+t.amount,0)); }catch(e){ svLog = null; }
+      if(p.target>0 && svLog!==null){ metrics.push({l:"💰 Ahorro vs meta", v:Math.min(100, Math.round(svLog/p.target*100))}); byTarget = true; }
       let n = 0, a = 0; const tk = todayKey(new Date());
       for(let d = new Date(from.getFullYear(), from.getMonth(), 1); d<=to; d = new Date(d.getFullYear(), d.getMonth()+1, 1)){ if(todayKey(d)>tk) break; const b = finMonthBud(getMonthKey(d)); if(b.bud>0){ n++; a += b.exp<=b.bud ? 1 : Math.max(0, b.bud/b.exp); } }
       if(n) metrics.push({l:"🧾 Presupuesto cumplido", v:Math.round(a/n*100)});
@@ -5819,10 +5851,10 @@
       if(dl.total) metrics.push({l:"🔓 Domingos Libres", v:Math.round(dl.ok/dl.total*100)});
       const v = habRate(/^orden/i, from, to); if(v!==null) metrics.push({l:"🧹 Orden y limpieza", v});
     }
-    const manual = krT + rk.def, manualDone = krD + rk.done;
-    if(manual) metrics.push({l:"🎯 Hitos y Big Rocks", v:Math.round(manualDone/manual*100)});
+    if(krT) metrics.push({l:"🎯 KRs", v:Math.round(krD/krT*100)});
+    if(rk.def) metrics.push({l:"🪨 Big Rocks", v:Math.round(rk.done/rk.def*100)});
     const pct = metrics.length ? Math.round(metrics.reduce((a,m)=>a+m.v,0)/metrics.length) : 0;
-    return {pct, rk, krT, krD, dl, ocio, sv, byTarget, metrics};
+    return {pct, rk, krT, krD, dl, ocio, sv, svLog, byTarget, metrics};
   }
   function yGoals(year){
     if(!state.yearGoals) state.yearGoals = {};
@@ -5844,7 +5876,7 @@
         if(isOffFor(h,k)) continue; if(hv(h,k)>0){ cur++; if(cur>bestStreak){ bestStreak = cur; bestHabit = h.name; } } else cur = 0; }
     });
     Object.keys(mDone()).forEach(k=>{ const st = k.slice(k.indexOf("|")+1); if(st.slice(0,4)===String(year)) exec++; });
-    const months = mon.map(m=>m.n ? Math.round(m.s/m.n) : null);
+    const months = mon.map((m,i)=>monthPctShared(year, i));
     let bi = -1; months.forEach((v,i)=>{ if(v!==null && (bi<0 || v>months[bi])) bi = i; });
     return {perfect, exec, bestStreak, bestHabit, months, bestMonth:bi};
   }
@@ -5853,12 +5885,12 @@
     const box = document.getElementById("visionYear"), year = periodDates.vision.getFullYear(), ys = yearStats(year), goals = yGoals(year), curM = (new Date().getFullYear()===year) ? new Date().getMonth() : -1;
     let sv = null; try{ sv = finSavings().act; }catch(e){}
     const kp = (l,v,sub)=>`<div class="kpi-card"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${sub}</div></div>`;
-    const bars = ys.months.map((v,i)=>`<div class="yc-c" title="${MES_ES[i]} · ${v===null?"sin datos":v+"%"}"><b>${v===null?"":v}</b><div class="yc-t"><i style="height:${v||0}%;background:${i===curM?"#EAB308":(v!==null&&v>=70?"#10b981":"rgba(234,179,8,.55)")};"></i></div><span>${MES_ES[i]}</span></div>`).join("");
+    const bars = ys.months.map((v,i)=>`<div class="yc-c" title="${MES_ES[i]} · ${v===null?"sin datos":v+"%"}"><b>${v===null?"":v+"%"}</b><div class="yc-t"><i style="height:${v||0}%;background:${i===curM?"#EAB308":(v!==null&&v>=70?"#10b981":"rgba(234,179,8,.55)")};"></i></div><span>${MES_ES[i]}</span></div>`).join("");
     const rows = goals.map(g=>{
       const done = g.auto==="ahorro" ? (sv===null?0:Math.round(sv)) : (g.done||0), tg = +g.target||0, pc = tg>0 ? Math.min(100, Math.round(done/tg*100)) : 0;
       return `<div class="yg-row" data-gid="${g.id}"><input class="yg-n" data-gname maxlength="60" value="${escHtml(g.name)}"><div class="yg-c">${g.auto?`<b>${done}</b>`:`<button type="button" class="cy-btn" data-gm>−</button><b>${done}</b><button type="button" class="cy-btn" data-gp>+</button>`}<span>/</span><input type="number" min="0" step="1" class="yg-t" data-gtarget value="${tg||""}" placeholder="Meta"></div><div class="yg-b"><div class="hg-bar"><i style="width:${pc}%;${pc>=100?"background:#10b981;":""}"></i></div><b>${tg>0?pc+"%":"—"}</b></div><span class="pt-del" data-gdel title="Quitar">✕</span></div>`; }).join("");
     box.innerHTML = `<div class="section-title" style="margin-top:4px;"><h2>Año en números <span class="hint">${year}</span></h2></div>
-      <div class="kpi-grid">${kp("Días 100% perfectos", ys.perfect, "todos los hábitos y victorias cumplidos")}${kp("Mejor racha del año", ys.bestStreak+"<small> días</small>", ys.bestHabit?escHtml(ys.bestHabit):"sin datos")}${kp("Mejor mes", ys.bestMonth<0?"—":MES_ES[ys.bestMonth], ys.bestMonth<0?"sin datos":ys.months[ys.bestMonth]+"% de cumplimiento")}${kp("Total ejecuciones", ys.exec, "hábitos + victorias + tareas del hogar")}</div>
+      <div class="kpi-grid">${kp("Días 100% perfectos", ys.perfect, "todos los hábitos y victorias cumplidos")}${kp("Mejor racha del año", ys.bestStreak+"<small> días</small>", ys.bestHabit?escHtml(ys.bestHabit)+" · solo "+year:"sin datos")}${kp("Mejor mes", ys.bestMonth<0?"—":MES_ES[ys.bestMonth], ys.bestMonth<0?"sin datos":ys.months[ys.bestMonth]+"% de cumplimiento")}${kp("Total ejecuciones", nf(ys.exec), "hábitos + victorias + tareas del hogar")}</div>
       <div class="section-title" style="margin-top:20px;"><h2>Año en un vistazo <span class="hint">% de cumplimiento por mes</span></h2></div>
       <div class="panel-box"><div class="yc">${bars}</div></div>
       <div class="section-title" style="margin-top:20px;"><h2>Metas anuales <span class="hint">hecho / meta</span></h2></div>
@@ -5887,11 +5919,12 @@
     document.getElementById("visionScope").innerHTML = [["quarter","Trimestre"],["year","Año"]].map(x=>`<button type="button" class="pt-f ${sc===x[0]?"sel":""}" data-vs="${x[0]}">${x[1]}</button>`).join("");
     document.getElementById("visionCards").innerHTML = PILLARS.map(pl=>{
       const p = getPillar(sc, key, pl.id), st = pillarStats(pl.id, sc, date, p);
-      const krs = p.krs.map(k=>`<div class="pil-kr ${k.done?"done":""}" data-kid="${k.id}"><input type="checkbox" data-kr ${k.done?"checked":""}><input type="text" class="pil-kt" data-krt value="${escHtml(k.text)}" maxlength="120"><span class="pt-del" data-krdel title="Quitar">✕</span></div>`).join("");
-      let meta = `<span>🎯 ${st.rk.def} Big Rock${st.rk.def===1?"":"s"} vinculado${st.rk.def===1?"":"s"} · ${st.rk.done} cumplido${st.rk.done===1?"":"s"}</span>`;
-      if(pl.id==="p3") meta += `<span>💰 Ahorro Activo ${st.sv===null?"—":finMoney(st.sv)}</span><span>Meta <input type="number" min="0" step="50" data-target value="${p.target||""}" placeholder="S/ meta"></span>${st.byTarget?`<span>Avance por meta de ahorro</span>`:""}`;
+      const [pf, pt] = scopeRange(sc, date);
+      const krs = p.krs.map(k=>{ const au = krAuto(k.text, pf, pt); return `<div class="pil-kr ${k.done?"done":""}" data-kid="${k.id}"><input type="checkbox" data-kr ${k.done?"checked":""}><input type="text" class="pil-kt" data-krt value="${escHtml(k.text)}" maxlength="120">${au?`<span class="kr-auto ${au.ok?"ok":""}" title="${escAttr(au.tip)}">Auto: ${au.txt}</span>`:""}<span class="pt-del" data-krdel title="Quitar">✕</span></div>`; }).join("");
+      let meta = `<span title="Big Rocks vinculados a este pilar en el periodo">Big Rocks: <b>${st.rk.done}/${st.rk.def}</b></span>`;
+      if(pl.id==="p3") meta += `<span>💰 Ahorro logrado ${st.svLog===null?"—":finMoney(st.svLog)}</span><span>Ahorro activo ${st.sv===null?"—":finMoney(st.sv)}</span>`;
       if(pl.id==="p4") meta += `<span>🔓 Domingos Libres ${st.dl.ok}/${st.dl.total}</span><span>🌿 ${st.ocio} salida${st.ocio===1?"":"s"} / paseo${st.ocio===1?"":"s"} cumplido${st.ocio===1?"":"s"}</span>`;
-      return `<div class="pil-card" data-pid="${pl.id}"><div class="pil-h"><span class="pil-n">${pl.ic} ${pl.name}</span><b class="pil-pct">${st.pct}%</b></div><div class="hg-bar"><i style="width:${st.pct}%"></i></div>
+      return `<div class="pil-card" data-pid="${pl.id}"><div class="pil-h"><span class="pil-n">${pl.ic} ${pl.name}</span><b class="pil-pct">${st.pct}%</b></div><div class="hg-bar"><i style="width:${st.pct}%"></i></div>${pl.id==="p3"?`<div class="pil-tgt"><span>Meta de ahorro S/</span><input type="number" min="0" step="50" data-target value="${p.target||""}" placeholder="meta">${st.byTarget&&p.target>0?`<span>Logrado ${finMoney(st.svLog)} de ${finMoney(p.target)} · ${Math.min(100,Math.round(st.svLog/p.target*100))}%</span>`:`<span>Define una meta para medir el avance por ahorro logrado</span>`}</div>`:""}
         <input type="text" class="pil-goal" data-goal maxlength="160" placeholder="Objetivo rector (edítalo)" value="${escHtml(p.goal||"")}">
         <div>${krs}</div><div class="pil-add"><input type="text" data-kradd maxlength="120" placeholder="+ Agregar hito (Key Result)"><button class="btn small" data-kraddbtn>+</button></div>
         <div class="pil-meta">${st.metrics.map(m=>`<span title="Métrica real conectada al panel">${m.l} <b>${m.v}%</b></span>`).join("")}${meta}</div>
@@ -7239,13 +7272,16 @@
     finModal(id?"Editar meta":"Nueva meta de ahorro", `
       <div class="field"><label>Nombre</label><input type="text" id="fgName" value="${escAttr(g.name)}" placeholder="Ej. Fondo de emergencia"></div>
       <div class="field-row"><div class="field"><label>Monto objetivo (S/)</label><input type="number" min="0" step="1" id="fgTarget" value="${g.target||""}"></div>
-      <div class="field"><label>Fecha límite (opcional)</label><input type="date" id="fgDate" value="${g.deadline||""}"></div></div>`,
+      <div class="field"><label>Fecha límite (opcional)</label><input type="date" id="fgDate" value="${g.deadline||""}"></div></div>
+      <div class="field"><label>Tipo de meta</label><select id="fgMode"><option value="logro" ${g.mode!=="vivo"?"selected":""}>Meta de Logro / Aporte — suma lo ahorrado; usar el dinero no baja el avance</option><option value="vivo" ${g.mode==="vivo"?"selected":""}>Meta de Saldo Vivo / Fondo — mide solo tu Ahorro Activo actual</option></select></div>
+      <div class="field" id="fgPerWrap"><label>Periodo que cuenta (meta de logro)</label><select id="fgPeriod"><option value="year" ${(g.period||(id&&fin.tx.some(t=>t.type==="ahorro"&&t.goalId===g.id)?"linked":"year"))==="year"?"selected":""}>Año actual</option><option value="all" ${g.period==="all"?"selected":""}>Acumulado histórico (como «Ahorro histórico logrado»)</option><option value="linked" ${(g.period||(id&&fin.tx.some(t=>t.type==="ahorro"&&t.goalId===g.id)?"linked":""))==="linked"?"selected":""}>Solo aportes vinculados a esta meta</option></select></div>`,
       ov=>{
         const name = ov.querySelector("#fgName").value.trim(), target = finNum(ov.querySelector("#fgTarget").value);
         if(!name || !target){ toast("Pon nombre y monto objetivo"); return false; }
-        if(id){ g.name = name; g.target = target; g.deadline = ov.querySelector("#fgDate").value; }
+        const gMode = ov.querySelector("#fgMode").value, gPer = ov.querySelector("#fgPeriod").value;
+        if(id){ g.name = name; g.target = target; g.deadline = ov.querySelector("#fgDate").value; g.mode = gMode; g.period = gPer; }
         else{
-          const ng = {id:"g"+uid(), name, target, deadline: ov.querySelector("#fgDate").value}; fin.goals.push(ng);
+          const ng = {id:"g"+uid(), name, target, deadline: ov.querySelector("#fgDate").value, mode:gMode, period:gPer}; fin.goals.push(ng);
           const nn = normName(name), linked = fin.tx.filter(t=>t.type==="ahorro" && !t.goalId && normName(t.desc||"")===nn);
           linked.forEach(t=>{ t.goalId = ng.id; finPushTx(t); });
           if(linked.length) toast("Meta creada y vinculada a "+linked.length+" ahorro(s) existente(s)");
@@ -7356,6 +7392,20 @@
     const act = Math.max(0, capTx.filter(t=>!isEx(t) && (!cyc || t.date>=cyc)).reduce((a,t)=>a+t.amount,0) - spent - (Number(c.execAdj)||0));
     return {hist, act, exec: Math.max(0,hist-act-spent), cyc, spent, adj:Number(c.execAdj)||0};
   }
+  /* progreso de una meta de ahorro: "logro" (suma lo aportado en el periodo; usar el dinero NO baja el avance) o "vivo" (solo Ahorro Activo actual) */
+  function goalProg(g, sv){
+    sv = sv || finSavings();
+    const capTx = fin.tx.filter(t=>t.type==="ahorro" || t.type==="inversion");
+    const linked = fin.tx.filter(t=>t.type==="ahorro" && t.goalId===g.id);
+    const mode = g.mode==="vivo" ? "vivo" : "logro";
+    const period = g.period || (linked.length ? "linked" : "year");
+    const yr = String(new Date().getFullYear());
+    const txs = period==="all" ? capTx : period==="linked" ? linked : capTx.filter(t=>String(t.date||"").slice(0,4)===yr);
+    const logrado = r2(txs.reduce((a,t)=>a+t.amount,0));
+    const act = sv.act, exec = Math.max(0, r2(logrado-act));
+    const saved = mode==="vivo" ? act : logrado;
+    return {mode, period, txs, logrado, act, exec, saved, pct: g.target>0 ? saved/g.target*100 : 0};
+  }
   const FIN_CATCOL = {"Mercado":"#34d399","Misceláneos":"#a78bfa","Restaurante":"#fb923c","Entretenimiento":"#f472b6","Hogar":"#60a5fa","Transporte":"#38bdf8","Cuidado personal":"#2dd4bf","Ropa":"#c084fc","Regalos":"#f87171","Servicios":"#EAB308","Vivienda":"#94a3b8","Deudas":"#ef4444","Salud":"#4ade80","Educación":"#fbbf24","Comida":"#fb923c","Tiendas":"#a78bfa"};
   function finCatColor(k){ if(FIN_CATCOL[k]) return FIN_CATCOL[k]; let h=0; String(k||"").split("").forEach(ch=>{ h=(h*31+ch.charCodeAt(0))%360; }); return "hsl("+h+",55%,62%)"; }
   function finChart(N, daily, budget, daysEl, WdIn, HtIn){
@@ -7404,6 +7454,7 @@
     if(bad.length<3 || good.length<3) return `<div class="fin-empty" style="padding:0;">Aún no hay suficientes cierres de bitácora (${bad.length} días Disperso/En Fuga y ${good.length} en Flujo/Operativo; se necesitan 3 de cada uno en 90 días) para cruzarlos con tus gastos variables.</div>`;
     const b=mean(bad), g=mean(good), diff = g>0 ? Math.round((b-g)/g*100) : null;
     const msg = b>g*1.15 ? `Los días <b>Disperso / En Fuga</b> gastas en variables <b>${finMoney(b)}</b> en promedio, frente a <b>${finMoney(g)}</b> los días Flujo / Operativo${diff!==null?` (<b>+${diff}%</b>)`:""}. Cuando pierdes el control del día, también se te escapa el presupuesto.`
+      : g>b*1.2 ? `Gastas más en días <b>Flujo / Operativo</b> (<b>${finMoney(g)}</b> vs <b>${finMoney(b)}</b> los días Disperso / En Fuga${b>0?`, <b>+${Math.round((g-b)/b*100)}%</b>`:""}): revisa si concentras compras grandes o premios en esos días.`
       : `Tus gastos variables no cambian con tu estado del día: <b>${finMoney(b)}</b> los días Disperso / En Fuga y <b>${finMoney(g)}</b> los días Flujo / Operativo.`;
     return `<div style="font-size:13.5px;line-height:1.55;">${msg}</div><div class="so-note" style="margin-top:6px;">Últimos 90 días · ${bad.length} días Disperso/En Fuga vs ${good.length} Flujo/Operativo.</div>`;
   }
@@ -7875,7 +7926,8 @@
     const burn = daysEl>0 ? exp/daysEl : 0, cap = bud>0 ? bud/N : 0;
     const proj = exp + burn*Math.max(0,N-daysEl) + pendFixedGasto*(isCur?1:0);
     let k2sub = cap>0 ? `Tope sano neto ${finMoney(cap)}/día` : "Define tu presupuesto para ver el tope";
-    if(cap>0 && isCur) k2sub += ` · <b class="${proj<=bud+0.004?"gd":"bd"}">${proj<=bud+0.004?"Cierras en verde":"Cierras sobregirado"}</b> (~${finMoney(proj)})`;
+    if(cap>0 && isCur){ const okP = proj<=bud+0.004;
+      k2sub += `<br>Gasto proyectado: <b>~${finMoney(proj)}</b> · ` + (okP ? `<b class="gd">En verde · sobrante ~${finMoney(bud-proj)}</b>` : `<b class="bd">Sobregiro estimado: ~${finMoney(proj-bud)}</b>`); }
     const k2 = `<div class="value">${daysEl>0?finMoney(burn):"—"}<small> / día</small></div><div class="sub">${k2sub}</div>`;
     // KPI 3 · tasa de patrimonio
     const capital = sav + inv, tasa = inc>0 ? capital/inc*100 : null;
@@ -7933,13 +7985,13 @@
     const fixedHtml = fixed.length ? fixedRows.map(({f,paid})=>fxItemHtml(f, !!paid, false)).join("")
       : `<div class="fin-empty" style="padding:4px 0;">Crea tu plantilla de gastos fijos (alquiler, servicios, internet, suscripciones, aportes) y cada mes solo los confirmas con un clic.</div>`;
     // metas
+    const svAll = finSavings();
     const goalsHtml = fin.goals.length ? fin.goals.map(g=>{
-      const txs = fin.tx.filter(t=>t.type==="ahorro" && t.goalId===g.id);
-      const saved = txs.reduce((a,t)=>a+t.amount,0);
-      const pct = g.target>0 ? saved/g.target*100 : 0, left = Math.max(0, g.target-saved);
+      const gp = goalProg(g, svAll), txs = gp.txs, saved = gp.saved, pct = gp.pct, left = Math.max(0, g.target-saved);
       let est = "";
       if(left<=0) est = "🎉 Meta lograda";
-      else if(saved>0){
+      else if(gp.mode==="vivo") est = `Fondo vivo · faltan <b>${finMoney(left)}</b> en tu Ahorro Activo`;
+      else if(saved>0 && txs.length){
         const first = txs.map(t=>t.date).sort()[0];
         const months = Math.max(1, (Date.now()-new Date(first+"T00:00:00"))/2629800000);
         const eta = new Date(Date.now() + left/(saved/months)*2629800000);
@@ -7948,7 +8000,7 @@
       if(left>0 && g.deadline){ const ms = Math.max(1, (new Date(g.deadline)-new Date())/2629800000); est += `<br>Límite ${g.deadline} · ahorra ~${finMoney(left/ms)}/mes`; }
       return `<div class="fin-item"><div class="nm"><span>${escHtml(g.name)}</span><span><button class="fin-mini" data-act="goal-add" data-id="${g.id}">+ Aportar</button> <button class="fin-mini" data-act="goal-exec" data-id="${g.id}">${g.executed?"↺ Reactivar":"✓ Ejecutada"}</button> <button class="fin-mini" data-act="goal-edit" data-id="${g.id}">✎</button></span></div>
         <div class="fin-bar gold"><i style="width:${Math.min(100,pct)}%"></i></div>
-        <div class="meta"><span class="mono">${finMoney(saved)} / ${finMoney(g.target)} · ${Math.round(pct)}%</span>${g.executed?` <span class="fin-badge-ex">✓ Ejecutado en Meta</span>`:""}<br>${est}</div></div>`;
+        <div class="meta"><span class="mono">${finMoney(saved)} / ${finMoney(g.target)} · ${pct.toFixed(1)}%</span> <span class="fin-badge-ex" style="background:rgba(255,255,255,.06);color:var(--text-dim);">${gp.mode==="vivo"?"Saldo vivo":"Logro"}</span>${g.executed?` <span class="fin-badge-ex">✓ Ejecutado en Meta</span>`:""}<br>${gp.mode==="logro"?`<span class="gp-line">Logrado: <b>${finMoney(gp.logrado)}</b> · Ejecutado/usado: <b>${finMoney(gp.exec)}</b> · Activo hoy: <b>${finMoney(gp.act)}</b></span><br>`:`<span class="gp-line">Activo hoy: <b>${finMoney(gp.act)}</b> · si retiras, el avance baja</span><br>`}${est}</div></div>`;
     }).join("") : `<div class="fin-empty">Crea tu primera meta de ahorro (viaje, fondo de emergencia, equipo…).</div>`;
     const invHtml = fin.invest.length ? fin.invest.map(g=>{
       const put = fin.tx.filter(t=>t.type==="inversion" && t.investId===g.id).reduce((a,t)=>a+t.amount,0);
@@ -8084,8 +8136,8 @@
         <text x="${cx}" y="${H-8}" text-anchor="middle" class="ax">${MES[mo]}</text>
         <text x="${cx-bw/2-2}" y="${Y(r.cum)-5}" text-anchor="middle" class="ax">${Math.round(r.cum)}</text>`;
     });
-    svg += `<line x1="${pl}" x2="${W-pr}" y1="${Y(act)}" y2="${Y(act)}" stroke="#34d399" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${pl+4}" y="${Y(act)-6}" text-anchor="start" class="ax" fill="#34d399">Ahorro activo ${finMoney(act)}</text>`;
-    return svg+`</svg><div class="hm-leg"><span><i style="background:#EAB308"></i>Histórico acumulado</span><span><i style="background:#8f7a52"></i>Ahorrado en el mes</span><span><i style="background:#34d399"></i>Ahorro activo hoy</span></div>`;
+    svg += `<line x1="${pl}" x2="${W-pr}" y1="${Y(act)}" y2="${Y(act)}" stroke="#34d399" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-pr-4}" y="${Y(act)+13}" text-anchor="end" class="ax" fill="#34d399" paint-order="stroke" stroke="#12141C" stroke-width="4">${finMoney(act)}</text>`;
+    return svg+`</svg><div class="hm-leg"><span><i style="background:#EAB308"></i>Histórico acumulado</span><span><i style="background:#8f7a52"></i>Ahorrado en el mes</span><span><i style="background:#34d399"></i>Ahorro activo hoy: <b class="mono">${finMoney(act)}</b></span></div>`;
   }
   function finFeedHtml(){
     let list = fin.tx.filter(t=>t.space!=="hogar" && t.date && t.date.slice(0,7)===finMonth).sort((a,b)=> b.date.localeCompare(a.date) || (b.createdAt||0)-(a.createdAt||0));
@@ -8272,7 +8324,7 @@
     pA.innerHTML = `<div class="yr-nav"><button type="button" id="yrPrev">‹</button><b id="yrLabel"></b><button type="button" id="yrNext">›</button></div>
       <div class="yr-grid"><div class="panel-box"><h3>Palabra del Año <span class="hint" id="yrWordHint"></span></h3><input class="yr-in" id="yrWord" maxlength="28" placeholder="Una palabra que guíe el año"><h3 style="margin-top:14px;">Misión principal</h3><input class="yr-in" id="yrMission" maxlength="140" placeholder="Lo único que haría que este año valga la pena"></div>
       <div class="panel-box"><h3>Rueda de la Vida <span class="hint">1 a 10 · cómo estás hoy</span></h3><div class="attr-grid"><div id="lwRadar"></div><div id="lwSliders"></div></div><div class="lw-warn" id="lwWarn"></div></div></div>
-      <div class="section-title" style="margin-top:20px;"><h2>Mapa de calor anual <span class="hint" id="yhHint"></span></h2></div><div class="panel-box"><div class="yh-wrap"><div class="yh-mon" id="yhMon"></div><div class="yh-grid" id="yhGrid"></div></div></div>
+      <div class="section-title" style="margin-top:20px;"><h2>Mapa de calor anual <span class="hint" id="yhHint"></span></h2></div><div class="panel-box"><div class="yh-wrap"><div class="yh-mon" id="yhMon"></div><div class="yh-grid" id="yhGrid"></div></div><div class="hm-leg yh-leg"><i class="yh-c l1"></i>&lt;40% <i class="yh-c l2"></i>40–69% <i class="yh-c l3"></i>70–99% <i class="yh-c l4"></i>100% <i class="yh-c o"></i>descanso <i class="yh-c f"></i>futuro</div></div>
       <div id="yrGoalsHost" style="margin-top:6px;"></div>
       <div id="yrCiclosHost" style="margin-top:20px;"></div>`;
     mvTo($g("yrGoalsHost"), [$g("visionYear")]);
@@ -8310,11 +8362,12 @@
     const lbl = labels.map((t,i)=>{ const p = pt(i,R+16), a = Math.cos(ang(i)); return `<text x="${p[0].toFixed(1)}" y="${(p[1]+3).toFixed(1)}" text-anchor="${Math.abs(a)<0.25?"middle":(a>0?"start":"end")}">${escHtml(t)}</text>`; }).join("");
     return `<svg class="radar-svg" viewBox="-50 0 ${S+100} ${S}" width="100%" style="max-width:${S+100}px;display:block;margin:0 auto;">${[0.25,0.5,0.75,1].map(ring).join("")}${axes}<polygon class="ra" points="${poly}"/>${dots}${lbl}</svg>`;
   }
+  function attrNx(a){ const pc = Math.min(100, Math.round(a.rem/a.need*100)); return `Progreso al nvl ${a.L+1}: <b>${pc}%</b> · ${a.rem.toLocaleString("en-US")}/${a.need.toLocaleString("en-US")} XP`; }
   function renderAttrRadar(){
     const box = $g("attrCard"); if(!box) return;
     const r = rpgCompute(), mx = Math.max(10, Math.ceil(Math.max.apply(null, r.at.map(a=>a.L))*1.25));
     box.innerHTML = `<h3>Atributos <span class="hint">nivel por pilar · NVL ${r.lv.L} · ${rpgRank(r.lv.L)}</span></h3><div class="attr-grid"><div>${radarSVG(r.at.map(a=>a.L), r.at.map(a=>a.ic+" "+a.n.split(" ")[0]), mx, 250)}</div>
-      <div>${r.at.map(a=>`<div class="lw-row" style="grid-template-columns:130px 1fr 30px;"><span>${a.ic} ${a.n}</span><div class="rpg-bar"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><b>${a.L}</b></div>`).join("")}</div></div>`;
+      <div>${r.at.map(a=>`<div class="lw-row" style="grid-template-columns:130px 1fr 30px;"><span>${a.ic} ${a.n}</span><div><div class="rpg-bar" style="margin:0 0 3px;"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><small class="attr-nx">${attrNx(a)}</small></div><b>${a.L}</b></div>`).join("")}</div></div>`;
   }
   function rpgModal(){
     const r = rpgCompute(), mx = Math.max(10, Math.ceil(Math.max.apply(null, r.at.map(a=>a.L))*1.25));
@@ -8325,7 +8378,7 @@
     ov.innerHTML = `<div class="modal"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><h3 style="margin:0;flex:1;">NVL ${r.lv.L} · ${rpgRank(r.lv.L)}</h3><button class="icon-mini" data-x>✕</button></div>
       <div class="hint" style="margin-bottom:10px;">${r.tot.toLocaleString("en-US")} XP · ${r.lv.rem.toLocaleString("en-US")} / ${r.lv.need.toLocaleString("en-US")} al siguiente nivel${r.m>1?" · multiplicador ×"+r.m+" en acciones intensas":""}</div>
       ${radarSVG(r.at.map(a=>a.L), r.at.map(a=>a.ic+" "+a.n.split(" ")[0]), mx, 270)}
-      <div style="margin-top:6px;">${r.at.map(a=>`<div style="margin:9px 0;"><div class="lw-row" style="grid-template-columns:150px 1fr 56px;margin:0;"><span>${a.ic} ${a.n}</span><div class="rpg-bar"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><b>NVL ${a.L}</b></div><div>${[[5,"Operativo"],[10,"Constante"],[17,"Disciplinado"],[25,"Élite"]].map(t=>`<span class="bdg ${a.L>=t[0]?"on":""}">${a.L>=t[0]?"🏅":"🔒"} ${t[1]}</span>`).join("")}</div></div>`).join("")}</div>
+      <div style="margin-top:6px;">${r.at.map(a=>`<div style="margin:9px 0;"><div class="lw-row" style="grid-template-columns:150px 1fr 56px;margin:0;"><span>${a.ic} ${a.n}</span><div><div class="rpg-bar" style="margin:0 0 3px;"><i style="width:${Math.min(100,Math.round(a.rem/a.need*100))}%"></i></div><small class="attr-nx">${attrNx(a)}</small></div><b>NVL ${a.L}</b></div><div>${[[5,"Operativo"],[10,"Constante"],[17,"Disciplinado"],[25,"Élite"]].map(t=>`<span class="bdg ${a.L>=t[0]?"on":""}">${a.L>=t[0]?"🏅":"🔒"} ${t[1]}</span>`).join("")}</div></div>`).join("")}</div>
       <div class="bw-t" style="margin-top:14px;">Curva de XP por nivel</div>${curve}</div>`;
     const close = ()=>ov.remove(); ov.addEventListener("click", e=>{ if(e.target===ov || e.target.closest("[data-x]")) close(); });
   }
@@ -8370,7 +8423,9 @@
   function renderCheckin(keepNote){
     const box = $g("ckBox"); if(!box) return; const tk = todayKey(new Date()), c = (state.checkin||{})[tk] || {}, note = keepNote && $g("ckNote") ? $g("ckNote").value : (c.n||"");
     const row = (k,lab)=>`<div class="ck-row"><span>${lab}</span><div class="ck-bars">${[1,2,3,4,5].map(v=>`<button type="button" class="ck-b ${c[k]>=v?"on":""}" data-ck="${k}" data-v="${v}" style="height:${10+v*5}px" title="${lab} ${v}/5"></button>`).join("")}</div></div>`;
-    box.innerHTML = row("m","Ánimo")+row("e","Energía")+`<input id="ckNote" type="text" maxlength="120" placeholder="Nota del día (opcional)" value="${escAttr(note)}">`;
+    let sum = ""; try{ const rk = (state.bigRocks[tk]||[]).filter(r=>String(r.text||"").trim()), hg = hogarCounts(tk), hp = dayHabitPct(tk);
+      sum = `<div class="ck-sum"><span>🎯 <b>${rk.filter(r=>r.done).length}/3</b> victorias</span><span>✅ <b>${hp===null?"—":Math.round(hp)+"%"}</b> hábitos</span><span>🏠 <b>${hg.has?(hg.done?"✓":"pendiente"):"libre"}</b></span></div>`; }catch(e){}
+    box.innerHTML = row("m","Ánimo")+row("e","Energía")+`<input id="ckNote" type="text" maxlength="120" placeholder="Nota del día (opcional)" value="${escAttr(note)}">`+sum;
   }
   $g("ckBox").addEventListener("click", e=>{
     const b = e.target.closest("[data-ck]"); if(!b) return; const tk = todayKey(new Date()); if(!state.checkin) state.checkin = {}; const c = state.checkin[tk] = state.checkin[tk] || {}, v = +b.dataset.v;
