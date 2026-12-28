@@ -973,6 +973,7 @@
   .yc{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;} .yc-c{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
   .kr-auto{font-size:10.5px;font-family:'JetBrains Mono',monospace;color:var(--accent);background:rgba(234,179,8,.10);border:1px solid rgba(234,179,8,.25);padding:1px 6px;border-radius:99px;white-space:nowrap;margin-left:4px;} .kr-auto.ok{color:#10b981;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.3);}
   .ck-sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:11.5px;color:var(--text-dim);} .ck-sum span{border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:2px 9px;} .ck-sum b{color:var(--text);font-family:'JetBrains Mono',monospace;}
+  .yg-sv{grid-column:1/-1;font-size:11.5px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:8px;flex-wrap:wrap;} .sav-per{background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--text);padding:2px 6px;font-size:11.5px;font-family:inherit;}
   .pil-tgt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--text-dim);} .pil-tgt input{width:96px;background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--text);padding:3px 7px;font-size:12px;font-family:inherit;}
   .yc-c b{white-space:nowrap;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-dim);height:12px;} .yc-t{width:100%;height:120px;background:rgba(255,255,255,0.04);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;} .yc-t i{display:block;width:100%;border-radius:6px 6px 0 0;} .yc-c span{font-size:10px;color:var(--text-faint);}
   .yg-row{display:grid;grid-template-columns:minmax(120px,1.4fr) auto minmax(110px,1fr) 18px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,0.06);} .yg-row:first-child{border-top:none;}
@@ -5835,12 +5836,12 @@
     const [from, to] = scopeRange(scope, date), rk = rocksStats(from, to, pid);
     const krT = p.krs.length, krD = p.krs.filter(k=>k.done).length;
     const metrics = [];   // métricas reales del panel: {l, v (0–100)}
-    let dl = null, ocio = 0, sv = null, svLog = null, byTarget = false;
+    let dl = null, ocio = 0, sv = null, svLog = null, svInfo = null, byTarget = false;
     if(pid==="p1"){ const v = habRate(/ejercic|hidrat|descans|duch/i, from, to); if(v!==null) metrics.push({l:"💪 Hábitos físicos", v}); }
     if(pid==="p2"){ const v = habRate(/estudi|lectur/i, from, to); if(v!==null) metrics.push({l:"📚 Estudio y lectura", v}); }
     if(pid==="p3"){
       try{ sv = finSavings().act; }catch(e){ sv = null; }
-      try{ const fa = todayKey(from), fb = todayKey(to); svLog = r2(fin.tx.filter(t=>(t.type==="ahorro"||t.type==="inversion") && t.date>=fa && t.date<=fb).reduce((a,t)=>a+t.amount,0)); }catch(e){ svLog = null; }
+      try{ svInfo = savLogrado(date.getFullYear()); svLog = svInfo.amt; }catch(e){ svLog = null; }
       if(p.target>0 && svLog!==null){ metrics.push({l:"💰 Ahorro vs meta", v:Math.min(100, Math.round(svLog/p.target*100))}); byTarget = true; }
       let n = 0, a = 0; const tk = todayKey(new Date());
       for(let d = new Date(from.getFullYear(), from.getMonth(), 1); d<=to; d = new Date(d.getFullYear(), d.getMonth()+1, 1)){ if(todayKey(d)>tk) break; const b = finMonthBud(getMonthKey(d)); if(b.bud>0){ n++; a += b.exp<=b.bud ? 1 : Math.max(0, b.bud/b.exp); } }
@@ -5854,7 +5855,7 @@
     if(krT) metrics.push({l:"🎯 KRs", v:Math.round(krD/krT*100)});
     if(rk.def) metrics.push({l:"🪨 Big Rocks", v:Math.round(rk.done/rk.def*100)});
     const pct = metrics.length ? Math.round(metrics.reduce((a,m)=>a+m.v,0)/metrics.length) : 0;
-    return {pct, rk, krT, krD, dl, ocio, sv, svLog, byTarget, metrics};
+    return {pct, rk, krT, krD, dl, ocio, sv, svLog, svInfo, byTarget, metrics};
   }
   function yGoals(year){
     if(!state.yearGoals) state.yearGoals = {};
@@ -5883,12 +5884,12 @@
   const MES_ES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   function renderVisionYear(){
     const box = document.getElementById("visionYear"), year = periodDates.vision.getFullYear(), ys = yearStats(year), goals = yGoals(year), curM = (new Date().getFullYear()===year) ? new Date().getMonth() : -1;
-    let sv = null; try{ sv = finSavings().act; }catch(e){}
+    let sv = null, svL = null; try{ sv = finSavings().act; svL = savLogrado(year); }catch(e){}
     const kp = (l,v,sub)=>`<div class="kpi-card"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${sub}</div></div>`;
     const bars = ys.months.map((v,i)=>`<div class="yc-c" title="${MES_ES[i]} · ${v===null?"sin datos":v+"%"}"><b>${v===null?"":v+"%"}</b><div class="yc-t"><i style="height:${v||0}%;background:${i===curM?"#EAB308":(v!==null&&v>=70?"#10b981":"rgba(234,179,8,.55)")};"></i></div><span>${MES_ES[i]}</span></div>`).join("");
     const rows = goals.map(g=>{
-      const done = g.auto==="ahorro" ? (sv===null?0:Math.round(sv)) : (g.done||0), tg = +g.target||0, pc = tg>0 ? Math.min(100, Math.round(done/tg*100)) : 0;
-      return `<div class="yg-row" data-gid="${g.id}"><input class="yg-n" data-gname maxlength="60" value="${escHtml(g.name)}"><div class="yg-c">${g.auto?`<b>${done}</b>`:`<button type="button" class="cy-btn" data-gm>−</button><b>${done}</b><button type="button" class="cy-btn" data-gp>+</button>`}<span>/</span><input type="number" min="0" step="1" class="yg-t" data-gtarget value="${tg||""}" placeholder="Meta"></div><div class="yg-b"><div class="hg-bar"><i style="width:${pc}%;${pc>=100?"background:#10b981;":""}"></i></div><b>${tg>0?pc+"%":"—"}</b></div><span class="pt-del" data-gdel title="Quitar">✕</span></div>`; }).join("");
+      const isSv = g.auto==="ahorro", done = isSv ? (svL?svL.amt:0) : (g.done||0), tg = +g.target||0, pc = tg>0 ? Math.min(100, Math.round(done/tg*100)) : 0;
+      return `<div class="yg-row" data-gid="${g.id}"><input class="yg-n" data-gname maxlength="60" value="${escHtml(g.name)}"><div class="yg-c">${g.auto?`<b>${isSv?finMoney(done):done}</b>`:`<button type="button" class="cy-btn" data-gm>−</button><b>${done}</b><button type="button" class="cy-btn" data-gp>+</button>`}<span>/</span><input type="number" min="0" step="1" class="yg-t" data-gtarget value="${tg||""}" placeholder="Meta"></div><div class="yg-b"><div class="hg-bar"><i style="width:${pc}%;${pc>=100?"background:#10b981;":""}"></i></div><b>${tg>0?pc+"%":"—"}</b></div><span class="pt-del" data-gdel title="Quitar">✕</span>${isSv&&svL?`<div class="yg-sv">${finMoney(done)} / ${finMoney(tg)} · ${tg>0?pc+"%":"—"} · Ahorro logrado ${escHtml(svL.label)} ${savPerSel(svL.per, !!fin.cfg.cycleStart)}</div>`:""}</div>`; }).join("");
     box.innerHTML = `<div class="section-title" style="margin-top:4px;"><h2>Año en números <span class="hint">${year}</span></h2></div>
       <div class="kpi-grid">${kp("Días 100% perfectos", ys.perfect, "todos los hábitos y victorias cumplidos")}${kp("Mejor racha del año", ys.bestStreak+"<small> días</small>", ys.bestHabit?escHtml(ys.bestHabit)+" · solo "+year:"sin datos")}${kp("Mejor mes", ys.bestMonth<0?"—":MES_ES[ys.bestMonth], ys.bestMonth<0?"sin datos":ys.months[ys.bestMonth]+"% de cumplimiento")}${kp("Total ejecuciones", nf(ys.exec), "hábitos + victorias + tareas del hogar")}</div>
       <div class="section-title" style="margin-top:20px;"><h2>Año en un vistazo <span class="hint">% de cumplimiento por mes</span></h2></div>
@@ -5922,9 +5923,9 @@
       const [pf, pt] = scopeRange(sc, date);
       const krs = p.krs.map(k=>{ const au = krAuto(k.text, pf, pt); return `<div class="pil-kr ${k.done?"done":""}" data-kid="${k.id}"><input type="checkbox" data-kr ${k.done?"checked":""}><input type="text" class="pil-kt" data-krt value="${escHtml(k.text)}" maxlength="120">${au?`<span class="kr-auto ${au.ok?"ok":""}" title="${escAttr(au.tip)}">Auto: ${au.txt}</span>`:""}<span class="pt-del" data-krdel title="Quitar">✕</span></div>`; }).join("");
       let meta = `<span title="Big Rocks vinculados a este pilar en el periodo">Big Rocks: <b>${st.rk.done}/${st.rk.def}</b></span>`;
-      if(pl.id==="p3") meta += `<span>💰 Ahorro logrado ${st.svLog===null?"—":finMoney(st.svLog)}</span><span>Ahorro activo ${st.sv===null?"—":finMoney(st.sv)}</span>`;
+      if(pl.id==="p3") meta += `<span>💰 Ahorro logrado ${st.svInfo?escHtml(st.svInfo.label):""}: ${st.svLog===null?"—":finMoney(st.svLog)}</span><span>Ahorro activo ${st.sv===null?"—":finMoney(st.sv)}</span>`;
       if(pl.id==="p4") meta += `<span>🔓 Domingos Libres ${st.dl.ok}/${st.dl.total}</span><span>🌿 ${st.ocio} salida${st.ocio===1?"":"s"} / paseo${st.ocio===1?"":"s"} cumplido${st.ocio===1?"":"s"}</span>`;
-      return `<div class="pil-card" data-pid="${pl.id}"><div class="pil-h"><span class="pil-n">${pl.ic} ${pl.name}</span><b class="pil-pct">${st.pct}%</b></div><div class="hg-bar"><i style="width:${st.pct}%"></i></div>${pl.id==="p3"?`<div class="pil-tgt"><span>Meta de ahorro S/</span><input type="number" min="0" step="50" data-target value="${p.target||""}" placeholder="meta">${st.byTarget&&p.target>0?`<span>Logrado ${finMoney(st.svLog)} de ${finMoney(p.target)} · ${Math.min(100,Math.round(st.svLog/p.target*100))}%</span>`:`<span>Define una meta para medir el avance por ahorro logrado</span>`}</div>`:""}
+      return `<div class="pil-card" data-pid="${pl.id}"><div class="pil-h"><span class="pil-n">${pl.ic} ${pl.name}</span><b class="pil-pct">${st.pct}%</b></div><div class="hg-bar"><i style="width:${st.pct}%"></i></div>${pl.id==="p3"?`<div class="pil-tgt"><span>Meta de ahorro S/</span><input type="number" min="0" step="50" data-target value="${p.target||""}" placeholder="meta">${st.byTarget&&p.target>0?`<span>${finMoney(st.svLog)} / ${finMoney(p.target)} · ${Math.min(100,Math.round(st.svLog/p.target*100))}%</span>${st.svInfo?savPerSel(st.svInfo.per, !!fin.cfg.cycleStart):""}`:`<span>Define una meta para medir el avance por ahorro logrado</span>`}</div>`:""}
         <input type="text" class="pil-goal" data-goal maxlength="160" placeholder="Objetivo rector (edítalo)" value="${escHtml(p.goal||"")}">
         <div>${krs}</div><div class="pil-add"><input type="text" data-kradd maxlength="120" placeholder="+ Agregar hito (Key Result)"><button class="btn small" data-kraddbtn>+</button></div>
         <div class="pil-meta">${st.metrics.map(m=>`<span title="Métrica real conectada al panel">${m.l} <b>${m.v}%</b></span>`).join("")}${meta}</div>
@@ -7392,6 +7393,17 @@
     const act = Math.max(0, capTx.filter(t=>!isEx(t) && (!cyc || t.date>=cyc)).reduce((a,t)=>a+t.amount,0) - spent - (Number(c.execAdj)||0));
     return {hist, act, exec: Math.max(0,hist-act-spent), cyc, spent, adj:Number(c.execAdj)||0};
   }
+  /* "Ahorro logrado": UNA sola función para Metas anuales y Crecimiento Patrimonial. Suma lo aportado (ahorro + inversión) en el periodo
+     elegido, sin importar si ese dinero ya se ejecutó/usó. Periodo compartido: state.savPeriod = "year" | "cycle" | "all" */
+  function savLogrado(year){
+    const per = state.savPeriod || "year", cyc = fin.cfg.cycleStart || "", y = year || new Date().getFullYear();
+    const eff = per==="cycle" && !cyc ? "year" : per;
+    const lo = eff==="all" ? "" : eff==="cycle" ? cyc : y+"-01-01", hi = eff==="year" ? y+"-12-31" : "9999-12-31";
+    const amt = r2(fin.tx.filter(t=>(t.type==="ahorro"||t.type==="inversion") && t.date>=lo && t.date<=hi).reduce((a,t)=>a+t.amount,0));
+    return {amt, per:eff, label: eff==="all" ? "histórico acumulado" : eff==="cycle" ? "desde "+cyc : "en "+y};
+  }
+  function savPerSel(cur, hasCycle){ return `<select class="sav-per" data-savper title="Periodo que cuenta como «Ahorro logrado»"><option value="year" ${cur==="year"?"selected":""}>Año</option>${hasCycle?`<option value="cycle" ${cur==="cycle"?"selected":""}>Ciclo actual</option>`:""}<option value="all" ${cur==="all"?"selected":""}>Histórico</option></select>`; }
+  document.addEventListener("change", ev=>{ const t = ev.target; if(!t || !t.hasAttribute || !t.hasAttribute("data-savper")) return; state.savPeriod = t.value; save(); try{ renderVision(); }catch(e){} });
   /* progreso de una meta de ahorro: "logro" (suma lo aportado en el periodo; usar el dinero NO baja el avance) o "vivo" (solo Ahorro Activo actual) */
   function goalProg(g, sv){
     sv = sv || finSavings();
