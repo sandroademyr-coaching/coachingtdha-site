@@ -3846,15 +3846,10 @@
         return `<div class="week-dot ${done?"done":""} ${isToday?"today":""} ${off?"off":""}" data-date="${key}" title="${title}"${lc}></div>`;
       }).join("");
 
-      const isOrd = /^orden/i.test(h.name), isLec = /lectur/i.test(h.name), ordAuto = isOrd && !!state.maintStart;
-      const dispDone = ordAuto ? (doneToday && !!(h.frac && h.frac[tKey]>=0.999)) : doneToday;   // Orden: check sólido solo con las 3 fijas
-      let ext = "", chkStyle = "", chkCls = dispDone ? "done" : "";
-      let ringPct = pct;
-      if(ordAuto){ const ms = maintSched(tKey); ringPct = ms.total ? Math.round(ms.done/ms.total*100) : 0; }
+      const isOrd = /^orden/i.test(h.name), isLec = /lectur/i.test(h.name);
+      let ext = "", chkStyle = "", chkCls = doneToday ? "done" : "";
       const isEj = /^ejercic/i.test(h.name);
       if(isEj){
-        const cur = h.tr ? h.tr[tKey] : undefined, nm = cur ? ((TRT()[cur]||TR_LEG[cur]||{}).n||"") : "";
-        ext = nm ? `<span class="ej-mini">${escHtml(nm)}</span>` : "";
         if(doneToday) chkStyle = ' style="--hcolor:#10b981"';
       }
       if(isLec){
@@ -3864,14 +3859,14 @@
         if(doneToday) chkStyle = ' style="--hcolor:#10b981"';
       }
       row.innerHTML = `
-        <div class="habit-check ${chkCls}"${chkStyle} data-action="toggle-today">${dispDone?"✓":""}</div>
+        <div class="habit-check ${chkCls}"${chkStyle} data-action="toggle-today">${doneToday?"✓":""}</div>
         <div class="habit-name">
           <div class="n"><span class="emoji">${h.icon}</span>${h.name}${h.pillar?'<span class="pillar-mark" title="Hábito pilar">◆</span>':''}</div>
           <div class="meta">meta: ${h.target}x / sem · 30d: ${r30===null?"—":r30+"%"}<span class="status-txt"><i class="dot ${(r30!==null&&(r30<20||r30>=80))?"pulse":""}" style="--c:${st30.color};"></i>${st30.label}</span></div>
         </div>
         <div class="habit-ext">${ext}</div>
         <div class="week-dots">${dotsHtml}</div>
-        <div class="ring-wrap">${ringSVG(ringPct, progressColor(ringPct))}<span class="ring-label">${ringPct}%</span></div>
+        <div class="ring-wrap">${ringSVG(pct, progressColor(pct))}<span class="ring-label">${pct}%</span></div>
         <div class="streak-chip ${isAbstinence(h)?"sin":""}" ${isAbstinence(h)?`title="Días consecutivos sin: ${escAttr(h.name)}"`:""}>${isAbstinence(h)?"Días sin · "+streak:"🔥 "+streak+"d"}</div>
         <div class="row-actions">
           <button class="icon-mini" data-action="edit" title="Editar">✎</button>
@@ -5208,8 +5203,10 @@
     let ch = false; if(!h.frac) h.frac = {};
     keys.forEach(k=>{
       if(k<state.maintStart || isDayDisabled(k)) return;
-      const ms = maintSched(k), f = ms.total ? Math.round(ms.done/ms.total*10000)/10000 : 0, on = f>=0.5;
-      if(h.frac[k]!==f || !!h.logs[k]!==on){ h.frac[k] = f; if(on) h.logs[k] = true; else delete h.logs[k]; ch = true; }
+      const ms = maintSched(k), f = ms.total ? Math.round(ms.done/ms.total*10000)/10000 : 0, on = k===today ? f>=0.999 : (f>=0.999 || (!!h.logs[k] && f>=0.5));
+      // el hábito cuenta como el resto: solo el día completo (3/3) suma; el avance parcial vive en Mantenimiento del Hogar
+      const nf = f>=0.999 ? f : (k===today ? undefined : h.frac[k]);
+      if(h.frac[k]!==nf || !!h.logs[k]!==on){ if(nf===undefined) delete h.frac[k]; else h.frac[k] = nf; if(on) h.logs[k] = true; else delete h.logs[k]; ch = true; }
     });
     return ch;
   }
