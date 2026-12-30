@@ -934,7 +934,7 @@
   .bw-train .tr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;} .bw-train .tr-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-dim);margin-bottom:10px;} .bw-train .tr-pills{display:flex;gap:6px;flex-wrap:wrap;} .bw-train .tr-pills button{background:#0A0B0E;border:1px solid rgba(255,255,255,0.1);color:var(--text-dim);border-radius:999px;font-size:12px;padding:6px 12px;cursor:pointer;font-family:inherit;} .bw-train .tr-pills button.sug{border-color:rgba(234,179,8,.55);color:var(--accent);} .bw-train .tr-pills button.on{border-color:#10b981;color:#10b981;background:rgba(16,185,129,.12);} .bw-train .tr-rest{font-size:12px;color:var(--text-dim);margin-top:8px;} .ej-mini{font-size:12px;color:#10b981;font-family:'JetBrains Mono',monospace;}
   .bw-lib{} .bw-lib .lb-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;} .bw-lib .lb-t{font-size:11px;letter-spacing:.08em;color:var(--text-dim);font-weight:600;} .bw-lib .lb-x{background:none;border:0;color:var(--text-faint);cursor:pointer;font-size:14px;padding:2px 6px;} .bw-lib .lb-x:hover{color:var(--text);}
   .bw-lib .lb-name{font-size:15px;color:var(--text);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px;} .bw-lib .lb-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;} .bw-lib .lb-bar i{display:block;height:100%;background:var(--accent);border-radius:4px;}
-  .bw-lib .lb-m{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;flex-wrap:wrap;} .bw-lib .lb-m b{color:var(--text);} .bw-lib .lb-today{margin-top:8px;font-size:12px;color:#10b981;} .bw-lib .lb-em{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-dim);}
+  .bw-lib .lb-m{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;flex-wrap:wrap;} .bw-lib .lb-m b{color:var(--text);} .bw-lib .lb-pg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:var(--text-dim);} .bw-lib .lb-today{margin-top:8px;font-size:12px;color:#10b981;} .bw-lib .lb-em{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-dim);}
   .bw-sv{grid-column:span 6;} .bw-sd{grid-column:span 6;} @media(max-width:900px){.bw-sv,.bw-sd,.bw-col{grid-column:1/-1 !important;}}
   .sv-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;} .sv-row:last-of-type{border-bottom:none;}
   .sv-d{min-width:46px;font-size:12px;font-weight:700;color:var(--accent);} .sv-d.bad{color:#ef6f6c;} .sv-d.now{color:#10b981;} .sv-k{opacity:.7;font-size:12px;} .sv-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -3859,7 +3859,8 @@
       }
       if(isLec){
         const cur = h.lvl ? h.lvl[tKey] : undefined;
-        ext = `<div class="lec-mini"><input type="number" min="0" max="999" inputmode="numeric" class="lec-pg" data-lecpg="1" placeholder="págs hoy" title="Páginas leídas hoy (Enter o salir del campo)" value="${(h.pagesByDate&&h.pagesByDate[tKey])||""}"></div>`;
+        const pgN = (h.pagesByDate && h.pagesByDate[tKey]) || "";
+        ext = hoyW().libro ? (pgN ? `<span class="ej-mini">${pgN} págs</span>` : "") : `<div class="lec-mini"><input type="number" min="0" max="999" inputmode="numeric" class="lec-pg" data-lecpg="1" placeholder="págs hoy" title="Páginas leídas hoy (Enter o salir del campo)" value="${pgN}"></div>`;
         if(doneToday) chkStyle = ' style="--hcolor:#10b981"';
       }
       row.innerHTML = `
@@ -3878,7 +3879,7 @@
       `;
       row.querySelector('[data-action="toggle-today"]').addEventListener("click", ()=>{
         if(isOrd && state.maintStart){ toast("Se marca solo al completar las 3 fijas del Mantenimiento del Hogar"); return; }
-        if(isLec){ toast("Escribe las págs de hoy en el campo de la fila"); return; }
+        if(isLec){ toast(hoyW().libro ? "Registra las págs de hoy en la tarjeta «Libro actual»" : "Escribe las págs de hoy en el campo de la fila"); return; }
         if(isEj){ toast("Marca tu entrenamiento en la tarjeta «Entrenamiento de hoy»"); return; }
         h.logs[tKey] = !h.logs[tKey]; save(); renderHabits();
       });
@@ -3893,12 +3894,7 @@
       const rs = row.querySelector("[data-restsug]"); if(rs) rs.addEventListener("click", e=>{ e.stopPropagation(); const sw = document.getElementById("restSw"); if(sw) sw.click(); });
       const pgIn = row.querySelector("[data-lecpg]");
       if(pgIn){
-        const commit = ()=>{
-          const raw = pgIn.value.trim(), prev = Number(h.pagesByDate && h.pagesByDate[tKey])||0, n = raw==="" ? 0 : Math.max(0, Math.round(Number(raw)||0));
-          if(n===prev) return;                       // sin cambios (evita doble conteo al salir del campo)
-          lecAddPages(h, tKey, n); save(); renderHabits();
-          toast(n ? "📖 "+n+" págs hoy"+(h.book&&bookPct(h)!==null?" · p. "+h.book.cur+"/"+h.book.tot:"") : "📖 Lectura de hoy quitada");
-        };
+        const commit = ()=>lecCommit(h, tKey, pgIn.value);
         pgIn.addEventListener("click", e=>e.stopPropagation());
         pgIn.addEventListener("keydown", e=>{ e.stopPropagation(); if(e.key==="Enter"){ e.preventDefault(); pgIn.blur(); } });
         pgIn.addEventListener("blur", commit);
@@ -8966,11 +8962,12 @@
     const box = $g("bwLibro"); if(!box || !hoyW().libro) return;
     const h = lecHabit(), b = h && h.book, ok = b && (String(b.t||"").trim() || Number(b.tot)>0);
     const head = `<div class="lb-h"><span class="lb-t">📖 LIBRO ACTUAL</span><button type="button" class="lb-x" data-lbedit title="Editar libro">✎</button></div>`;
-    if(!ok){ box.innerHTML = head + `<div class="lb-em"><span>Aún no hay un libro activo.</span><button type="button" class="btn small" data-lbedit>+ Agregar libro</button></div>`; return; }
+    const pgBox = h ? `<div class="lb-pg"><span>Págs de hoy</span><input type="number" min="0" max="999" inputmode="numeric" class="lec-pg" data-lbpg="1" placeholder="págs hoy" title="Páginas leídas hoy (Enter o salir del campo)" value="${(h.pagesByDate && h.pagesByDate[todayKey(new Date())])||""}"></div>` : "";
+    if(!ok){ box.innerHTML = head + `<div class="lb-em"><span>Aún no hay un libro activo.</span><button type="button" class="btn small" data-lbedit>+ Agregar libro</button></div>` + pgBox; return; }
     const cur = Number(b.cur)||0, tot = Number(b.tot)||0, pct = tot>0 ? Math.max(0,Math.min(100,Math.round(cur/tot*100))) : null, hoy = Number(h.pagesByDate && h.pagesByDate[todayKey(new Date())])||0;
     box.innerHTML = head + `<div class="lb-name" title="${escAttr(b.t||"")}">${escHtml(b.t||"Sin título")}</div>`
       + (pct!==null ? `<div class="lb-bar"><i style="width:${pct}%"></i></div><div class="lb-m"><span>p. <b>${cur}</b> / ${tot}</span><span><b>${pct}%</b></span><span>Faltan ${Math.max(0,tot-cur)} págs</span></div>` : `<div class="lb-m"><span>p. <b>${cur}</b></span><span>Agrega el total de páginas para ver el avance</span></div>`)
-      + (hoy>0 ? `<div class="lb-today">Hoy: +${hoy} págs</div>` : "");
+      + pgBox;
   }
   function libroModal(){
     const h = lecHabit(); if(!h){ toast("Crea primero el hábito «Lectura» para registrar tu libro"); return; }
@@ -8990,6 +8987,8 @@
     });
   }
   $g("bwLibro").addEventListener("click", e=>{ if(e.target.closest("[data-lbedit]")) libroModal(); });
+  $g("bwLibro").addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("[data-lbpg]")){ e.preventDefault(); e.target.blur(); } });
+  $g("bwLibro").addEventListener("focusout", e=>{ const i = e.target; if(!i.matches || !i.matches("[data-lbpg]")) return; const h = lecHabit(); if(h) lecCommit(h, todayKey(new Date()), i.value); });
 
   // --- Algún día (sin fecha) ---
   function renderAlgun(){
@@ -9025,6 +9024,13 @@
   function bookPct(h){ const b = h.book; if(!b || !(Number(b.tot)>0)) return null; return Math.max(0, Math.min(100, Math.round((Number(b.cur)||0)/Number(b.tot)*100))); }
   function bookBar(h){ const p = bookPct(h); return p===null ? "" : `<div class="book-bar" title="${escAttr(bookTxt(h))}"><i style="width:${p}%"></i></div>`; }
   function bookTxt(h){ const b = h.book, p = bookPct(h); return (b.t||"Libro")+" · p. "+(Number(b.cur)||0)+"/"+Number(b.tot)+" ("+p+"%)"; }
+  function lecCommit(h, tKey, raw){
+    raw = String(raw==null?"":raw).trim(); const prev = Number(h.pagesByDate && h.pagesByDate[tKey])||0, n = raw==="" ? 0 : Math.max(0, Math.round(Number(raw)||0));
+    if(n===prev) return false;                      // sin cambios (evita doble conteo al salir del campo)
+    lecAddPages(h, tKey, n); save(); renderHabits();
+    toast(n ? "📖 "+n+" págs hoy"+(h.book&&bookPct(h)!==null?" · p. "+h.book.cur+"/"+h.book.tot:"") : "📖 Lectura de hoy quitada");
+    return true;
+  }
   const lvlOfPages = n => n>=16?4 : n>=11?3 : n>=6?2 : 1;
   // registra páginas leídas hoy: guarda el total del día y ajusta la página actual solo con la diferencia (sin doble conteo)
   function lecAddPages(h, tKey, n){
