@@ -1469,11 +1469,34 @@
   .pg-head{display:flex;align-items:baseline;gap:var(--space-2);flex-wrap:wrap;margin:0 0 var(--space-3);} .pg-head h2{margin:0;} .pg-head .pg-sub{flex:1;min-width:200px;}
   .rt-page{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-3);max-width:760px;} .rt-page [data-x]{display:none;} .rt-host{min-height:120px;}
   .lb-act{display:flex;align-items:center;gap:var(--space-1);} .lb-open{background:none;border:0;color:var(--text-meta);font-size:12px;cursor:pointer;padding:4px 6px;} .lb-open:hover{color:var(--accent);}
-  .lib-hero{display:flex;gap:var(--space-3);align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-3);} .lib-cover{width:96px;height:136px;border-radius:10px;border:1px dashed rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;background:var(--surface-2);}
-  .lib-info{min-width:0;flex:1;} .lib-k{font-size:var(--fs-meta);color:var(--text-meta);letter-spacing:.06em;text-transform:uppercase;} .lib-t{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:4px 0 var(--space-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-  .lb-bar.big{height:8px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;} .lb-bar.big i{display:block;height:100%;background:var(--accent);border-radius:6px;} .lib-m{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--text-dim);} .lib-m b{color:var(--text);} .lib-m .g{color:#10b981;}
-  .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:var(--space-2);} .lib-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-2);min-height:148px;display:flex;flex-direction:column;gap:6px;} .lib-tile.ghost{border-style:dashed;background:transparent;color:var(--text-meta);} .lt-c{width:100%;aspect-ratio:3/2;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--text-dim);} .lt-t{font-size:13px;font-weight:600;line-height:1.3;} .lt-m{font-size:11.5px;color:var(--text-meta);}
-  @media(max-width:560px){.lib-hero{flex-direction:column;align-items:flex-start;} .lib-cover{width:72px;height:100px;}}
+  .lib-hero{display:flex;gap:var(--space-3);align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-3);margin-bottom:var(--space-3);}
+  .lib-info{min-width:0;flex:1;} .lib-k{font-size:var(--fs-meta);color:var(--text-meta);letter-spacing:.06em;text-transform:uppercase;} .lib-t{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:4px 0 var(--space-1);overflow-wrap:anywhere;}
+  .lb-bar.big{height:8px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:var(--space-2);} .lb-bar.big i{display:block;height:100%;background:var(--accent);border-radius:6px;} .lib-m{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--text-dim);} .lib-m b{color:var(--text);} .lib-m .g{color:#10b981;}
+  .bk-count{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;color:var(--text-meta);font-size:13px;} .bk-cnt b{color:var(--text);font-size:15px;} .bk-goal{width:52px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:3px 6px;font-size:13px;text-align:center;font-family:inherit;} .bk-mb{width:88px;height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;} .bk-mb i{display:block;height:100%;background:var(--accent);}
+  .bk-cv{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#171A24;border:1px solid var(--border);padding:0;display:block;width:100%;color:var(--text);font-family:inherit;} .bk-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .bk-fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;background:linear-gradient(165deg,#1d2130,#0d0f15);border-top:3px solid var(--accent);} .bk-fb b{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;} .bk-fb span{font-size:11px;color:var(--accent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .bk-cv-h{width:112px;flex:none;cursor:pointer;} .bk-au{font-size:12px;color:var(--text-meta);line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;} .bk-au-h{font-size:13px;display:block;}
+  .bk-acts{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-2);} .bk-pg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-meta);} .bk-pg input{width:76px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 8px;text-align:center;font-family:inherit;font-size:13px;}
+  .bk-bar{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin:var(--space-1) 0 var(--space-3);} .bk-bar[hidden]{display:none;} .bk-q{flex:1;min-width:160px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;font-size:13px;font-family:inherit;}
+  .bk-pills{display:flex;gap:6px;flex-wrap:wrap;} .bk-pills button{background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;} .bk-pills button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);} .bk-sort{background:var(--surface);border:1px solid var(--border);color:var(--text-dim);border-radius:10px;padding:7px 10px;font-size:12px;font-family:inherit;}
+  .bk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);padding-bottom:var(--space-3);} @media(min-width:600px){.bk-grid{grid-template-columns:repeat(3,minmax(0,1fr));}} @media(min-width:820px){.bk-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3);}} @media(min-width:1180px){.bk-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+  .bk-card{background:none;border:0;padding:0;text-align:left;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0;font-family:inherit;} .bk-card .bk-cv{transition:transform .18s,border-color .18s;} .bk-card:hover .bk-cv,.bk-card:focus-visible .bk-cv{transform:scale(1.025);border-color:rgba(255,255,255,.22);} .bk-card.pin .bk-cv{border-color:var(--accent);}
+  .bk-ti{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;} .bk-pb{height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;} .bk-pb i{display:block;height:100%;background:var(--accent);} .bk-fin{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-meta);} .bk-st{color:var(--accent);letter-spacing:1px;font-size:12px;} .bk-st i{font-style:normal;color:rgba(255,255,255,.18);} .bk-tag{align-self:flex-start;font-size:11px;color:var(--text-meta);border:1px solid var(--border);border-radius:999px;padding:2px 9px;}
+  .bk-empty{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);padding:var(--space-6) var(--space-2);color:var(--text-meta);text-align:center;border:1px dashed var(--border);border-radius:var(--radius);} .bk-ei{font-size:32px;}
+  .bk-ov{position:fixed;inset:0;z-index:110;background:rgba(10,11,14,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .2s;} .bk-ov.open{opacity:1;}
+  .bk-dr{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);display:flex;flex-direction:column;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-left:1px solid var(--border);transform:translateX(28px);transition:transform .22s ease;} .bk-ov.open .bk-dr{transform:none;}
+  .bk-dh{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border);} .bk-dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-meta);flex:1;} .bk-sv{font-size:12px;color:var(--text-meta);opacity:0;transition:opacity .2s;} .bk-sv.on{opacity:1;} .bk-x{background:none;border:0;color:var(--text-dim);font-size:16px;cursor:pointer;padding:6px 8px;}
+  .bk-db{flex:1;overflow-y:auto;padding:var(--space-3) var(--space-3) calc(var(--space-4) + env(safe-area-inset-bottom));}
+  .bk-top{display:flex;gap:var(--space-3);align-items:flex-start;margin-bottom:var(--space-3);} .bk-dz{width:112px;flex:none;cursor:pointer;border-radius:12px;border:1px dashed transparent;} .bk-dz.over{border-color:var(--accent);} .bk-dz-s{width:84px;} .bk-cvb{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0;flex:1;} .bk-url{display:flex;gap:6px;width:100%;} .bk-url input{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 9px;font-size:12px;font-family:inherit;} .bk-msg{font-size:12px;color:var(--text-meta);min-height:16px;} .bk-ncv{display:flex;gap:var(--space-2);align-items:flex-start;}
+  .bk-f{margin-bottom:var(--space-2);flex:1;min-width:0;} .bk-f label{display:block;font-size:11px;color:var(--text-meta);margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase;} .bk-f input,.bk-f select,.bk-ta{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;} .bk-ta{resize:vertical;line-height:1.5;margin-bottom:var(--space-1);} .bk-row{display:flex;gap:var(--space-2);}
+  .bk-stars{display:flex;gap:2px;} .bk-s{background:none;border:0;font-size:22px;color:rgba(255,255,255,.18);cursor:pointer;padding:0 2px;line-height:1;} .bk-s.on{color:var(--accent);}
+  .bk-qa{display:flex;align-items:center;gap:var(--space-1);flex-wrap:wrap;margin:var(--space-2) 0 var(--space-3);} .bk-done{font-size:12.5px;color:#10b981;} .bk-qa .btn[disabled]{opacity:.4;cursor:default;}
+  .bk-sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-meta);margin:var(--space-3) 0 var(--space-1);padding-top:var(--space-2);border-top:1px solid var(--border);}
+  .bk-li{display:flex;align-items:center;gap:6px;margin-bottom:6px;} .bk-lt{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 9px;font-size:13px;font-family:inherit;} .bk-lp{width:62px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 6px;font-size:12px;text-align:center;font-family:inherit;} .bk-ld{background:none;border:0;color:var(--text-meta);cursor:pointer;padding:4px 6px;font-size:13px;} .bk-ld:hover{color:var(--accent);}
+  .bk-ac input[type=checkbox]{width:18px;height:18px;accent-color:#10b981;flex:none;} .bk-ac.done .bk-lt{text-decoration:line-through;color:var(--text-meta);} .bk-go{background:none;border:1px solid var(--border);color:var(--text-dim);border-radius:999px;font-size:11px;padding:3px 8px;cursor:pointer;white-space:nowrap;font-family:inherit;} .bk-go:hover{border-color:var(--accent);color:var(--accent);} .bk-sent{font-size:11px;color:var(--text-meta);white-space:nowrap;}
+  .bk-add{background:none;border:0;color:var(--accent);font-size:12.5px;cursor:pointer;padding:4px 0;font-family:inherit;} .bk-del{margin-top:var(--space-4);padding-top:var(--space-2);border-top:1px solid var(--border);} .bk-delb{background:none;border:0;color:var(--text-meta);font-size:12px;cursor:pointer;padding:6px 0;font-family:inherit;} .bk-delb:hover,.bk-delb[data-armed="1"]{color:#ef6b6b;}
+  @media(max-width:700px){.bk-dr{top:auto;left:0;width:100%;height:94vh;border-left:0;border-top:1px solid var(--border);border-radius:18px 18px 0 0;transform:translateY(28px);} .bk-row{flex-direction:column;gap:0;} .bk-row .bk-f{flex:none;}}
+  @media(max-width:560px){.lib-hero{flex-direction:column;align-items:flex-start;} .bk-cv-h{width:92px;} .bk-grid{padding-bottom:var(--space-4);} .bk-ac{flex-wrap:wrap;}}
   /* ======================= /FASE 1 ======================= */
 </style>
 </head>
@@ -1625,7 +1648,7 @@
   </section>
 
   <section class="view" id="view-biblioteca">
-    <div class="pg-head"><h2>Biblioteca</h2><span class="pg-sub">Tu libro activo y, pronto, portadas y notas</span></div>
+    <div class="pg-head"><h2>Biblioteca</h2><span class="pg-sub bk-count" id="bkCount"></span><button type="button" class="btn" data-bknew>+ Nuevo libro</button></div>
     <div id="libPage"></div>
   </section>
 
@@ -2301,6 +2324,20 @@
     st.lecV2 = true;
   }
 
+  // Biblioteca (Fase 2): libro activo y libros archivados → books[] (ids fijos: sin duplicados entre dispositivos; no se borra nada)
+  function booksMigrate(st){
+    if(!st || st.booksV1) return;
+    const L = Array.isArray(st.books) ? st.books : (st.books = []), now = Date.now();
+    const mk = (id,o)=>Object.assign({id, title:"", author:"", category:"", status:"wishlist", isPinnedInToday:false, currentPage:0, totalPages:0, coverData:"", startedAt:"", finishedAt:"", rating:0, xpAwarded:false, notes:{summary:"", highlights:[], actions:[], freeform:""}, updatedAt:now}, o);
+    const lec = (st.habits||[]).find(h=>/lectur/i.test(h.name||"")), hb = lec && lec.book;
+    if(!L.length && hb && (String(hb.t||"").trim() || Number(hb.tot)>0)){
+      L.push(mk("bk_mig_act", {title:String(hb.t||"").trim()||"Libro actual", status:"reading", isPinnedInToday:true, currentPage:Number(hb.cur)||0, totalPages:Number(hb.tot)||0, startedAt:Object.keys((lec&&lec.pagesByDate)||{}).sort()[0]||""}));
+    }
+    (st.booksDone||[]).forEach((x,i)=>{ const id = "bk_mig_done_"+i; if(L.some(b=>b.id===id)) return;
+      L.push(mk(id, {title:String(x.t||"").trim()||"Libro", status:"finished", totalPages:Number(x.tot)||0, currentPage:Number(x.tot)||0, finishedAt:x.on||"", xpAwarded:false})); });
+    st.booksV1 = true;
+  }
+
   function defaultState(){
     return {
       settings: { accent: "#EAB308", bgColor: "#0A0B0E", dayStart: 17, dayEnd: 23, lastBackup: "" },
@@ -2341,10 +2378,11 @@
   function load(){
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
-      if(!raw) return defaultState();
+      if(!raw){ const d0 = defaultState(); d0.books = []; d0.booksV1 = true; return d0; }
       const parsed = JSON.parse(raw);
       const merged = Object.assign(defaultState(), parsed);
       lecMigrate(merged);
+      booksMigrate(merged);
       merged.settings = Object.assign({}, defaultState().settings, parsed.settings||{});
       // migración: nivel de pipeline y hábito pilar (valores sugeridos por nombre, editables en el hábito)
       (merged.habits||[]).forEach(h=>{
@@ -5137,6 +5175,7 @@
         Object.keys(h.ordenPlus||{}).forEach(k=>{ if(h.ordenPlus[k] && h.logs[k]) add("ord",15); }); }   // Orden+: combo +15 (una vez por fecha)
     });
     try{ const tr = trSt(); let ne = 0; Object.keys(tr.esc).forEach(k=>Object.keys(tr.esc[k]).forEach(i=>{ if(tr.esc[k][i]) ne++; })); add("fis", ne*5); add("fis", tr.prs.length*20); }catch(e){}
+    try{ (state.books||[]).forEach(b=>{ if(b && b.status==="finished" && b.xpAwarded) add("int",50); }); }catch(e){}   // libro terminado: +50 XP único (xpAwarded)
     let rocks = 0; Object.keys(state.bigRocks||{}).forEach(k=>(state.bigRocks[k]||[]).forEach(r=>{ if(r && r.done && String(r.text||"").trim()) rocks++; }));
     add("ord", rocks*15);
     let mis = 0; Object.keys(state.hogarMis||{}).forEach(k=>{ if(state.hogarMis[k] && state.hogarMis[k].done) mis++; });
@@ -6303,13 +6342,13 @@
   }
   const MES_ES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   function renderVisionYear(){
-    const box = document.getElementById("visionYear"), year = periodDates.vision.getFullYear(), ys = yearStats(year), goals = yGoals(year), curM = (new Date().getFullYear()===year) ? new Date().getMonth() : -1;
+    const box = document.getElementById("visionYear"), year = periodDates.vision.getFullYear(), ys = yearStats(year), goals = yGoals(year), bkG = bkGoal(year), curM = (new Date().getFullYear()===year) ? new Date().getMonth() : -1;
     let sv = null, svL = null; try{ sv = finSavings().act; svL = savLogrado(year); }catch(e){}
     const kp = (l,v,sub)=>`<div class="kpi-card"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${sub}</div></div>`;
     const bars = ys.months.map((v,i)=>`<div class="yc-c" title="${MES_ES[i]} · ${v===null?"sin datos":v+"%"}"><b>${v===null?"":v+"%"}</b><div class="yc-t"><i style="height:${v||0}%;background:${i===curM?"#EAB308":(v!==null&&v>=70?"#10b981":"rgba(234,179,8,.55)")};"></i></div><span>${MES_ES[i]}</span></div>`).join("");
     const rows = goals.map(g=>{
-      const isSv = g.auto==="ahorro", done = isSv ? (svL?svL.amt:0) : (g.done||0), tg = +g.target||0, pc = tg>0 ? Math.min(100, Math.round(done/tg*100)) : 0;
-      return `<div class="yg-row" data-gid="${g.id}"><input class="yg-n" data-gname maxlength="60" value="${escHtml(g.name)}"><div class="yg-c">${g.auto?`<b>${isSv?finMoney(done):done}</b>`:`<button type="button" class="cy-btn" data-gm>−</button><b>${done}</b><button type="button" class="cy-btn" data-gp>+</button>`}<span>/</span><input type="number" min="0" step="1" class="yg-t" data-gtarget value="${tg||""}" placeholder="Meta"></div><div class="yg-b"><div class="hg-bar"><i style="width:${pc}%;${pc>=100?"background:#10b981;":""}"></i></div><b>${tg>0?pc+"%":"—"}</b></div><span class="pt-del" data-gdel title="Quitar">✕</span>${isSv&&svL?`<div class="yg-sv">${finMoney(done)} / ${finMoney(tg)} · ${tg>0?pc+"%":"—"} · Ahorro logrado ${escHtml(svL.label)} ${savPerSel(svL.per, !!fin.cfg.cycleStart)}</div>`:""}</div>`; }).join("");
+      const isSv = g.auto==="ahorro", isBk = !isSv && g===bkG, done = isSv ? (svL?svL.amt:0) : isBk ? bkFinishedCount(year) : (g.done||0), tg = +g.target||0, pc = tg>0 ? Math.min(100, Math.round(done/tg*100)) : 0;
+      return `<div class="yg-row" data-gid="${g.id}"><input class="yg-n" data-gname maxlength="60" value="${escHtml(g.name)}"><div class="yg-c">${(g.auto||isBk)?`<b>${isSv?finMoney(done):done}</b>`:`<button type="button" class="cy-btn" data-gm>−</button><b>${done}</b><button type="button" class="cy-btn" data-gp>+</button>`}<span>/</span><input type="number" min="0" step="1" class="yg-t" data-gtarget value="${tg||""}" placeholder="Meta"></div><div class="yg-b"><div class="hg-bar"><i style="width:${pc}%;${pc>=100?"background:#10b981;":""}"></i></div><b>${tg>0?pc+"%":"—"}</b></div><span class="pt-del" data-gdel title="Quitar">✕</span>${isSv&&svL?`<div class="yg-sv">${finMoney(done)} / ${finMoney(tg)} · ${tg>0?pc+"%":"—"} · Ahorro logrado ${escHtml(svL.label)} ${savPerSel(svL.per, !!fin.cfg.cycleStart)}</div>`:""}</div>`; }).join("");
     box.innerHTML = `<div class="section-title" style="margin-top:4px;"><h2>Año en números <span class="hint">${year}</span></h2></div>
       <div class="kpi-grid">${kp("Días 100% perfectos", ys.perfect, "todos los hábitos y victorias cumplidos")}${kp("Mejor racha del año", ys.bestStreak+"<small> días</small>", ys.bestHabit?escHtml(ys.bestHabit)+" · solo "+year:"sin datos")}${kp("Mejor mes", ys.bestMonth<0?"—":MES_ES[ys.bestMonth], ys.bestMonth<0?"sin datos":ys.months[ys.bestMonth]+"% de cumplimiento")}${kp("Total ejecuciones", nf(ys.exec), "hábitos + victorias + tareas del hogar")}</div>
       <div class="section-title" style="margin-top:20px;"><h2>Año en un vistazo <span class="hint">% de cumplimiento por mes</span></h2></div>
@@ -9106,10 +9145,10 @@
   const lecHabit = () => (state.habits||[]).find(h=>/lectur/i.test(h.name||""));
   function renderLibro(){
     const box = $g("bwLibro"); if(!box || !hoyW().libro) return;
-    const h = lecHabit(), b = h && h.book, ok = b && (String(b.t||"").trim() || Number(b.tot)>0);
+    const h = lecHabit(), pb = bkPinned(), b = pb ? {t:pb.title, cur:pb.currentPage, tot:pb.totalPages} : null, ok = !!pb;
     const head = `<div class="lb-h"><span class="lb-t">📖 LIBRO ACTUAL</span><span class="lb-act"><button type="button" class="lb-open" data-goto="biblioteca">Abrir →</button><button type="button" class="lb-x" data-lbedit title="Editar libro">✎</button></span></div>`;
     const pgBox = h ? `<div class="lb-pg"><span>Págs de hoy</span><input type="number" min="0" max="999" inputmode="numeric" class="lec-pg" data-lbpg="1" placeholder="págs hoy" title="Páginas leídas hoy (Enter o salir del campo)" value="${(h.pagesByDate && h.pagesByDate[todayKey(new Date())])||""}"></div>` : "";
-    if(!ok){ box.innerHTML = head + `<div class="lb-em"><span>Aún no hay un libro activo.</span><button type="button" class="btn small" data-lbedit>+ Agregar libro</button></div>` + pgBox; return; }
+    if(!ok){ box.innerHTML = head + `<div class="lb-em"><span>Aún no hay un libro activo.</span><button type="button" class="btn small" data-goto="biblioteca">+ Ir a Biblioteca</button></div>` + pgBox; return; }
     const cur = Number(b.cur)||0, tot = Number(b.tot)||0, pct = tot>0 ? Math.max(0,Math.min(100,Math.round(cur/tot*100))) : null, hoy = Number(h.pagesByDate && h.pagesByDate[todayKey(new Date())])||0;
     try{ if(document.getElementById("view-biblioteca").classList.contains("active")) renderBiblio(); }catch(_){}
     box.innerHTML = head + `<div class="lb-name" title="${escAttr(b.t||"")}">${escHtml(b.t||"Sin título")}</div>`
@@ -9117,36 +9156,319 @@
       + pgBox;
   }
   document.addEventListener("click", e=>{ const g = e.target.closest("[data-goto]"); if(g){ const b = document.querySelector('.nav-btn[data-view="'+g.dataset.goto+'"]'); if(b) b.click(); } });
-  function renderBiblio(){
-    const box = $g("libPage"); if(!box) return; const h = lecHabit(), b = h && h.book, ok = b && (String(b.t||"").trim() || Number(b.tot)>0);
-    const tk = todayKey(new Date()), hoy = h ? (Number(h.pagesByDate && h.pagesByDate[tk])||0) : 0, done = (state.booksDone||[]).slice().reverse();
-    let main;
-    if(ok){ const cur = Number(b.cur)||0, tot = Number(b.tot)||0, pct = tot>0 ? Math.max(0,Math.min(100,Math.round(cur/tot*100))) : 0;
-      main = `<div class="lib-hero"><div class="lib-cover" aria-hidden="true">📖</div><div class="lib-info"><div class="lib-k">Leyendo ahora</div><div class="lib-t">${escHtml(b.t||"Sin título")}</div>
-        ${tot>0?`<div class="lb-bar big"><i style="width:${pct}%"></i></div><div class="lib-m"><span><b>${pct}%</b></span><span>p. <b>${cur}</b> / ${tot}</span><span>Faltan ${Math.max(0,tot-cur)} págs</span>${hoy?`<span class="g">Hoy +${hoy}</span>`:""}</div>`:`<div class="lib-m"><span>p. <b>${cur}</b></span><span>Agrega el total de páginas para ver el avance</span></div>`}
-        <div style="margin-top:16px;"><button type="button" class="btn" data-lbedit2>✎ Editar libro</button></div></div></div>`; }
-    else main = `<div class="lib-hero"><div class="lib-cover" aria-hidden="true">📚</div><div class="lib-info"><div class="lib-k">Sin libro activo</div><div class="lib-t" style="font-weight:500;color:var(--text-dim);">Agrega el libro que estás leyendo para seguir tu avance.</div><div style="margin-top:16px;"><button type="button" class="btn" data-lbedit2>+ Agregar libro</button></div></div></div>`;
-    box.innerHTML = main + `<div class="section-title"><h2>Tu biblioteca</h2><span class="hint">Aquí irán las portadas y tus notas</span></div>
-      <div class="lib-grid">${done.map(x=>`<div class="lib-tile"><div class="lt-c">✓</div><div class="lt-t">${escHtml(x.t||"Sin título")}</div><div class="lt-m">${x.tot?x.tot+" págs · ":""}${escHtml(x.on||"")}</div></div>`).join("")}<div class="lib-tile ghost"><div class="lt-c">+</div><div class="lt-t">Portadas y notas</div><div class="lt-m">Próximamente</div></div></div>`;
+  // ===== Biblioteca (Fase 2): colección persistente books[] =====
+  const BK = () => { if(!state.books){ state.books = []; state.booksV1 = true; } return state.books; };
+  const BK_CATS = ["Productividad","Finanzas","Negocios","Desarrollo personal","Salud","Novela"];
+  const BK_FILT = [["all","Todos"],["reading","Leyendo"],["finished","Terminados"],["wishlist","Por leer"],["paused","En pausa"]];
+  let bkUI = {q:"", f:"all", o:"recent"};
+  const bkById = id => BK().find(b=>b.id===id);
+  const bkNow = () => todayKey(new Date());
+  function bkNew(o){
+    return Object.assign({id:"bk_"+uid()+Date.now().toString(36), title:"", author:"", category:"", status:"wishlist", isPinnedInToday:false, currentPage:0, totalPages:0, coverData:"", startedAt:"", finishedAt:"", rating:0, xpAwarded:false, notes:{summary:"", highlights:[], actions:[], freeform:""}, updatedAt:Date.now()}, o||{});
   }
-  $g("libPage").addEventListener("click", e=>{ if(e.target.closest("[data-lbedit2]")) libroModal(); });
-  function libroModal(){
-    const h = lecHabit(); if(!h){ toast("Crea primero el hábito «Lectura» para registrar tu libro"); return; }
-    const b = h.book || {}, ov = document.createElement("div"); ov.className = "modal-overlay open"; document.body.appendChild(ov);
-    ov.innerHTML = `<div class="modal"><h3>📖 Libro actual</h3>
-      <div class="field"><label>Título</label><input type="text" id="lbT" maxlength="120" value="${escAttr(b.t||"")}"></div>
-      <div style="display:flex;gap:8px;"><div class="field" style="flex:1"><label>Página actual</label><input type="number" id="lbC" min="0" value="${b.cur||""}"></div><div class="field" style="flex:1"><label>Total de páginas</label><input type="number" id="lbN" min="0" value="${b.tot||""}"></div></div>
-      <div class="modal-actions" style="flex-wrap:wrap;">${(b.t||b.tot)?`<button class="btn secondary" data-fin style="margin-right:auto;">✓ Terminado / Cambiar libro</button>`:""}<button class="btn secondary" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div></div>`;
-    const close = ()=>ov.remove();
-    ov.addEventListener("click", e=>{
-      if(e.target===ov || e.target.closest("[data-x]")){ close(); return; }
-      if(e.target.closest("[data-fin]")){ if(!state.booksDone) state.booksDone = []; state.booksDone.push({t:b.t||"", tot:Number(b.tot)||0, on:todayKey(new Date())}); delete h.book; save(); renderAll(); close(); toast("📚 Libro archivado · agrega el siguiente cuando quieras"); return; }
-      if(e.target.closest("[data-ok]")){
-        const t = $g("lbT").value.trim(), tot = parseInt($g("lbN").value)||0, cur = parseInt($g("lbC").value)||0;
-        if(t || tot) h.book = {t, cur: tot ? Math.min(cur,tot) : cur, tot}; else delete h.book;
-        save(); renderAll(); close(); }
+  function bkNotes(b){ if(!b.notes || typeof b.notes!=="object") b.notes = {}; const n = b.notes; if(typeof n.summary!=="string") n.summary = ""; if(!Array.isArray(n.highlights)) n.highlights = []; if(!Array.isArray(n.actions)) n.actions = []; if(typeof n.freeform!=="string") n.freeform = ""; return n; }
+  function bkPinned(){
+    const L = BK();
+    return L.find(b=>b.isPinnedInToday && b.status!=="finished") || L.filter(b=>b.status==="reading").sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0] || null;
+  }
+  function bkPct(b){ const t = Number(b.totalPages)||0; return t>0 ? Math.max(0, Math.min(100, Math.round((Number(b.currentPage)||0)/t*100))) : null; }
+  // el hábito Lectura conserva un espejo del libro fijado (h.book) para no romper nada existente
+  function bkMirror(){
+    const h = lecHabit(); if(!h) return; const b = bkPinned();
+    if(b){ const nb = {t:b.title||"", cur:Number(b.currentPage)||0, tot:Number(b.totalPages)||0}, o = h.book||{};
+      if(o.t!==nb.t || o.cur!==nb.cur || o.tot!==nb.tot) h.book = nb; }
+    else if(h.book) delete h.book;
+  }
+  function bkFromHabit(h){   // edición desde el modal del hábito → se refleja en books[]
+    const hb = h.book, L = BK(); let pb = bkPinned();
+    if(hb && (String(hb.t||"").trim() || Number(hb.tot)>0)){
+      if(!pb){ pb = bkNew({title:String(hb.t||"").trim()||"Libro actual", status:"reading", isPinnedInToday:true, currentPage:Number(hb.cur)||0, totalPages:Number(hb.tot)||0, startedAt:bkNow()}); L.push(pb); }
+      else { pb.title = String(hb.t||"").trim()||pb.title; pb.currentPage = Number(hb.cur)||0; pb.totalPages = Number(hb.tot)||0; pb.isPinnedInToday = true; pb.status = "reading"; pb.updatedAt = Date.now(); }
+    } else if(pb){ pb.isPinnedInToday = false; pb.status = "paused"; pb.updatedAt = Date.now(); }
+    bkMirror();
+  }
+  function bkCommit(){ bkMirror(); save(); renderAll(); try{ renderBiblio(); }catch(_){} }
+  function bkFinishedCount(year){ return BK().filter(b=>b.status==="finished" && String(b.finishedAt||"").slice(0,4)===String(year)).length; }
+  function bkGoal(year){ return yGoals(year).find(g=>g.auto==="libros" || (!g.auto && /^libros\b/i.test(g.name||""))) || null; }
+  function bkStars(n){ n = Math.max(0, Math.min(5, Number(n)||0)); return n ? `<span class="bk-st">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span>` : ""; }
+  function bkCover(b){
+    const fb = `<div class="bk-fb"><b>${escHtml(b.title||"Sin título")}</b>${b.author?`<span>${escHtml(b.author)}</span>`:""}</div>`;
+    return fb + (b.coverData ? `<img src="${escAttr(b.coverData)}" alt="" loading="lazy" onerror="this.remove()">` : "");
+  }
+  // --- cambios de estado (XP +50 una sola vez, protegido por xpAwarded; el XP se deriva en rpgCompute) ---
+  function bkPin(b){
+    if(!b || b.status==="finished") return false;
+    BK().forEach(x=>{ x.isPinnedInToday = (x===b); });
+    if(b.status!=="reading"){ b.status = "reading"; if(!b.startedAt) b.startedAt = bkNow(); }
+    b.updatedAt = Date.now(); return true;
+  }
+  function bkSetStatus(b, st){
+    const prev = b.status; if(prev===st) return "";
+    let msg = ""; const tk = bkNow();
+    if(prev==="finished"){ if(b.xpAwarded) msg = "Se revirtieron los +50 XP de «terminado»"; b.xpAwarded = false; b.finishedAt = ""; }
+    b.status = st;
+    if(st==="finished"){
+      if(Number(b.totalPages)>0) b.currentPage = Number(b.totalPages);
+      if(!b.finishedAt) b.finishedAt = tk; if(!b.startedAt) b.startedAt = tk;
+      b.isPinnedInToday = false;
+      if(!b.xpAwarded){ b.xpAwarded = true; msg = "📚 Libro terminado · +50 XP Intelectual"; }
+    } else if(st==="reading"){
+      if(!b.startedAt) b.startedAt = tk;
+      if(!BK().some(x=>x!==b && x.isPinnedInToday && x.status!=="finished")) b.isPinnedInToday = true;
+    } else b.isPinnedInToday = false;
+    b.updatedAt = Date.now(); return msg;
+  }
+  // --- portadas: compresión en el navegador (máx. 280 px, WebP/JPEG, ~20–40 KB) ---
+  function bkCompress(file){
+    return new Promise((res, rej)=>{
+      if(!file || !/^image\/(jpeg|png|webp)$/i.test(file.type||"")) return rej(new Error("Archivo no válido. Usa una imagen JPG, PNG o WebP."));
+      if(file.size > 12*1024*1024) return rej(new Error("La imagen pesa más de 12 MB. Elige una más liviana."));
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = ()=>{
+        try{
+          const w = Math.min(280, img.naturalWidth), h = Math.max(1, Math.round(img.naturalHeight * w / img.naturalWidth));
+          const c = document.createElement("canvas"); c.width = w; c.height = h;
+          const x = c.getContext("2d"); x.fillStyle = "#12141C"; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h);
+          let out = "", q = 0.78;
+          for(let i=0;i<3;i++){ out = c.toDataURL("image/webp", q); if(!/^data:image\/webp/.test(out)) out = c.toDataURL("image/jpeg", q); if(out.length <= 56000) break; q -= 0.12; }
+          URL.revokeObjectURL(url); res(out);
+        }catch(e){ URL.revokeObjectURL(url); rej(new Error("No se pudo procesar la imagen.")); }
+      };
+      img.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error("No se pudo leer la imagen. ¿Está dañada?")); };
+      img.src = url;
     });
   }
+  const bkUrlOk = u => { u = String(u||"").trim(); return /^https?:\/\/\S+$/i.test(u) ? u : null; };
+  const bkCoverBytes = skip => BK().reduce((s,x)=>s + ((x!==skip && /^data:/.test(x.coverData||"")) ? x.coverData.length : 0), 0);
+  const BK_CLOUD_MAX = 600000;   // tope de portadas locales (la nube admite ~900 KB por cuenta)
+
+  // --- vista principal ---
+  function bkCounter(){
+    const yr = new Date().getFullYear(), g = bkGoal(yr), n = bkFinishedCount(yr), t = g ? (+g.target||0) : 0, pc = t>0 ? Math.min(100, Math.round(n/t*100)) : 0;
+    return `<span class="bk-cnt"><b>${n}</b> / <input type="number" min="0" max="999" inputmode="numeric" class="bk-goal" data-bkgoal value="${t||""}" placeholder="meta" aria-label="Meta anual de libros"> libros en ${yr}</span><span class="bk-mb" title="${t>0?pc+"%":"Define tu meta anual"}"><i style="width:${pc}%"></i></span>`;
+  }
+  function bkFiltered(){
+    let L = BK().slice(); const q = bkUI.q.trim().toLowerCase();
+    if(bkUI.f!=="all") L = L.filter(b=>b.status===bkUI.f);
+    if(q) L = L.filter(b=>((b.title||"")+" "+(b.author||"")).toLowerCase().includes(q));
+    const o = bkUI.o;
+    L.sort(o==="title" ? (a,b)=>(a.title||"").localeCompare(b.title||"","es") : o==="rating" ? (a,b)=>(b.rating||0)-(a.rating||0) || (b.updatedAt||0)-(a.updatedAt||0) : o==="progress" ? (a,b)=>(bkPct(b)||0)-(bkPct(a)||0) : (a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+    return L;
+  }
+  function bkCard(b, pinId){
+    const pct = bkPct(b); let ind;
+    if(b.status==="reading" || b.status==="paused") ind = `<div class="bk-pb" title="${pct===null?"":pct+"%"}"><i style="width:${pct||0}%"></i></div>`;
+    else if(b.status==="finished") ind = `<div class="bk-fin">${bkStars(b.rating)}<span>${escHtml(String(b.finishedAt||"").slice(0,4))}</span></div>`;
+    else ind = `<span class="bk-tag">Por leer</span>`;
+    return `<button type="button" class="bk-card${b.id===pinId?" pin":""}" data-bk="${b.id}"><div class="bk-cv">${bkCover(b)}</div><div class="bk-ti">${escHtml(b.title||"Sin título")}</div>${b.author?`<div class="bk-au">${escHtml(b.author)}</div>`:""}${ind}</button>`;
+  }
+  function renderBkGrid(){
+    const g = $g("bkGrid"); if(!g) return; const all = BK(), L = bkFiltered(), pin = bkPinned();
+    if(!all.length){ g.innerHTML = `<div class="bk-empty"><div class="bk-ei">📚</div><div>Tu biblioteca está vacía.</div><button type="button" class="btn" data-bknew>+ Agregar libro</button></div>`; return; }
+    g.innerHTML = L.length ? `<div class="bk-grid">${L.map(b=>bkCard(b, pin&&pin.id)).join("")}</div>` : `<div class="bk-empty"><div>Sin resultados con estos filtros.</div></div>`;
+  }
+  function renderBiblio(){
+    const box = $g("libPage"); if(!box) return;
+    const cnt = $g("bkCount"); if(cnt && !cnt.contains(document.activeElement)) cnt.innerHTML = bkCounter();
+    if(!box.querySelector("#bkBar")){
+      box.innerHTML = `<div id="bkHero"></div><div id="bkBar" class="bk-bar"><input type="search" id="bkQ" class="bk-q" placeholder="Buscar por título o autor" aria-label="Buscar libro"><div class="bk-pills" id="bkPills">${BK_FILT.map(f=>`<button type="button" data-bkf="${f[0]}">${f[1]}</button>`).join("")}</div><select id="bkSort" class="bk-sort" aria-label="Ordenar"><option value="recent">Recientes</option><option value="progress">Progreso</option><option value="rating">Calificación</option><option value="title">Título</option></select></div><div id="bkGrid"></div>`;
+      $g("bkQ").value = bkUI.q; $g("bkSort").value = bkUI.o;
+    }
+    $g("bkBar").hidden = !BK().length;
+    box.querySelectorAll("[data-bkf]").forEach(x=>x.classList.toggle("on", x.dataset.bkf===bkUI.f));
+    // Leyendo ahora
+    const pb = bkPinned(), hero = $g("bkHero");
+    if(pb){
+      const pct = bkPct(pb), tk = bkNow(), h = lecHabit(), hoy = h ? (Number(h.pagesByDate && h.pagesByDate[tk])||0) : 0, cur = Number(pb.currentPage)||0, tot = Number(pb.totalPages)||0;
+      const pgIn = hero.querySelector("[data-bkpg]");
+      if(!(pgIn && document.activeElement===pgIn)){
+        hero.innerHTML = `<div class="lib-hero bk-hero"><button type="button" class="bk-cv bk-cv-h" data-bk="${pb.id}" aria-label="Abrir libro">${bkCover(pb)}</button><div class="lib-info"><div class="lib-k">Leyendo ahora</div><div class="lib-t">${escHtml(pb.title||"Sin título")}</div>${pb.author?`<div class="bk-au bk-au-h">${escHtml(pb.author)}</div>`:""}
+          ${pct!==null ? `<div class="lb-bar big"><i style="width:${pct}%"></i></div><div class="lib-m"><span><b>${pct}%</b></span><span>p. <b>${cur}</b> / ${tot}</span><span>Faltan ${Math.max(0,tot-cur)} págs</span>${hoy?`<span class="g">Hoy +${hoy}</span>`:""}</div>` : `<div class="lib-m"><span>p. <b>${cur}</b></span><span>Agrega el total de páginas para ver el avance</span>${hoy?`<span class="g">Hoy +${hoy}</span>`:""}</div>`}
+          <div class="bk-acts"><button type="button" class="btn secondary small" data-bk="${pb.id}">Abrir notas</button>${h?`<label class="bk-pg"><span>+ págs hoy</span><input type="number" min="0" max="999" inputmode="numeric" data-bkpg placeholder="0" value="${hoy||""}"></label>`:""}</div></div></div>`;
+      }
+    } else hero.innerHTML = "";
+    renderBkGrid();
+  }
+  // libroModal (botón ✎ del widget «Libro actual»): abre la ficha del libro fijado o crea uno
+  function libroModal(){ const b = bkPinned(); if(b) bkDrawer(b.id); else bkNewModal(); }
+
+  // --- modal de creación rápida ---
+  function bkNewModal(){
+    const ov = document.createElement("div"); ov.className = "modal-overlay open"; document.body.appendChild(ov);
+    let cover = "";
+    const canPin = !BK().some(x=>x.isPinnedInToday && x.status!=="finished");
+    ov.innerHTML = `<div class="modal bk-nm"><h3>＋ Nuevo libro</h3>
+      <div class="field"><label>Título</label><input type="text" id="nbT" maxlength="140" autocomplete="off"></div>
+      <div class="field"><label>Autor</label><input type="text" id="nbA" maxlength="100" autocomplete="off"></div>
+      <div class="field-row"><div class="field"><label>Categoría</label><input type="text" id="nbC" maxlength="40" list="bkCats" placeholder="Opcional"></div><div class="field"><label>Estado</label><select id="nbS"><option value="reading"${canPin?" selected":""}>Leyendo</option><option value="wishlist"${canPin?"":" selected"}>Por leer</option><option value="paused">En pausa</option></select></div></div>
+      <div class="field-row"><div class="field"><label>Página actual</label><input type="number" id="nbP" min="0" inputmode="numeric" placeholder="0"></div><div class="field"><label>Total de páginas</label><input type="number" id="nbN" min="0" inputmode="numeric"></div></div>
+      <div class="field"><label>Portada (opcional)</label><div class="bk-ncv"><div class="bk-dz bk-dz-s" id="nbDz" tabindex="0" role="button" aria-label="Subir portada"><div class="bk-cv" id="nbPrev"><div class="bk-fb"><b>Portada</b></div></div></div>
+        <div class="bk-cvb"><button type="button" class="btn secondary small" id="nbUp">Subir portada</button><div class="bk-url"><input type="url" id="nbU" placeholder="o pega una URL"><button type="button" class="btn secondary small" id="nbUU">Usar</button></div></div></div><input type="file" id="nbF" hidden accept="image/jpeg,image/png,image/webp"></div>
+      <div class="bk-msg" id="nbM" role="status"></div>
+      <datalist id="bkCats">${BK_CATS.concat(BK().map(x=>x.category).filter(Boolean)).filter((v,i,a)=>a.indexOf(v)===i).map(c=>`<option value="${escAttr(c)}">`).join("")}</datalist>
+      <div class="modal-actions"><button class="btn secondary" data-x>Cancelar</button><button class="btn" data-ok>Agregar</button></div></div>`;
+    const G = id => ov.querySelector("#"+id), msg = t => { G("nbM").textContent = t||""; };
+    const prev = () => { G("nbPrev").innerHTML = bkCover({title:G("nbT").value.trim()||"Portada", author:G("nbA").value.trim(), coverData:cover}); };
+    const doFile = async f => { try{ const out = await bkCompress(f); if(bkCoverBytes(null)+out.length>BK_CLOUD_MAX) throw new Error("Tus portadas ya ocupan mucho espacio en la nube. Usa una URL o quita alguna portada."); cover = out; prev(); msg("Portada lista · "+Math.round(out.length*0.75/1024)+" KB"); }catch(e){ msg(e.message); } };
+    setTimeout(()=>{ try{ G("nbT").focus(); }catch(_){} }, 30);
+    ov.addEventListener("click", e=>{
+      if(e.target===ov || e.target.closest("[data-x]")){ ov.remove(); return; }
+      if(e.target.closest("#nbUp") || e.target.closest("#nbDz")){ G("nbF").click(); return; }
+      if(e.target.closest("#nbUU")){ const u = bkUrlOk(G("nbU").value); if(!u){ msg("Pega una URL que empiece con http:// o https://"); return; } cover = u; prev(); msg("Portada por URL lista"); return; }
+      if(e.target.closest("[data-ok]")){
+        const t = G("nbT").value.trim(); if(!t){ msg("Escribe el título del libro."); G("nbT").focus(); return; }
+        const tot = Math.max(0, parseInt(G("nbN").value)||0); let cur = Math.max(0, parseInt(G("nbP").value)||0); if(tot) cur = Math.min(cur, tot);
+        const st = G("nbS").value, b = bkNew({title:t, author:G("nbA").value.trim(), category:G("nbC").value.trim(), status:st, currentPage:cur, totalPages:tot, coverData:cover, startedAt: st==="reading"?bkNow():""});
+        BK().push(b); if(st==="reading" && canPin) b.isPinnedInToday = true;
+        bkCommit(); ov.remove(); toast("📚 «"+t+"» agregado"+(b.isPinnedInToday?" y fijado en Hoy":""));
+      }
+    });
+    G("nbF").addEventListener("change", e=>{ const f = e.target.files[0]; e.target.value = ""; if(f) doFile(f); });
+    const dz = G("nbDz");
+    dz.addEventListener("dragover", e=>{ e.preventDefault(); dz.classList.add("over"); }); dz.addEventListener("dragleave", ()=>dz.classList.remove("over"));
+    dz.addEventListener("drop", e=>{ e.preventDefault(); dz.classList.remove("over"); const f = e.dataTransfer.files[0]; if(f) doFile(f); });
+    ov.addEventListener("input", e=>{ if(e.target.id==="nbT" || e.target.id==="nbA") prev(); });
+    ov.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.tagName==="INPUT" && e.target.type!=="url"){ e.preventDefault(); ov.querySelector("[data-ok]").click(); } else if(e.key==="Escape") ov.remove(); });
+  }
+
+  // --- drawer de detalle y notas ---
+  let bkDr = null;
+  function bkDrawer(id){
+    if(!bkById(id)) return; bkDrawerClose(true);
+    const ov = document.createElement("div"); ov.className = "bk-ov"; ov.innerHTML = `<aside class="bk-dr" role="dialog" aria-label="Detalle del libro"></aside>`;
+    document.body.appendChild(ov);
+    bkDr = {id, ov, t:null, dirty:false, key:e=>{ if(e.key==="Escape" && !document.querySelector(".modal-overlay.open")) bkDrawerClose(); }};
+    document.addEventListener("keydown", bkDr.key);
+    ov.addEventListener("mousedown", e=>{ if(e.target===ov) bkDrawerClose(); });
+    ov.addEventListener("click", bkDrClick); ov.addEventListener("input", bkDrInput); ov.addEventListener("change", bkDrChange);
+    const dz = () => ov.querySelector("[data-dz]");
+    ov.addEventListener("dragover", e=>{ if(e.target.closest("[data-dz]")){ e.preventDefault(); dz().classList.add("over"); } });
+    ov.addEventListener("dragleave", e=>{ if(e.target.closest("[data-dz]")) dz().classList.remove("over"); });
+    ov.addEventListener("drop", e=>{ const z = e.target.closest("[data-dz]"); if(!z) return; e.preventDefault(); z.classList.remove("over"); const f = e.dataTransfer.files[0]; if(f) bkDrCover(f); });
+    bkDrawerFill(false);
+    requestAnimationFrame(()=>ov.classList.add("open"));
+  }
+  const bkDrB = () => bkDr ? bkById(bkDr.id) : null;
+  function bkSaved(t){ const s = bkDr && bkDr.ov.querySelector("#bkSv"); if(!s) return; s.textContent = t||"Guardado"; s.classList.add("on"); clearTimeout(bkSaved._h); bkSaved._h = setTimeout(()=>s.classList.remove("on"), 1600); }
+  function bkSched(){   // autoguardado con debounce
+    if(!bkDr) return; bkDr.dirty = true; const b = bkDrB(); if(b) b.updatedAt = Date.now();
+    const s = bkDr.ov.querySelector("#bkSv"); if(s){ s.textContent = "Guardando…"; s.classList.add("on"); }
+    clearTimeout(bkDr.t); bkDr.t = setTimeout(bkFlush, 600);
+  }
+  function bkFlush(){ if(!bkDr || !bkDr.dirty) return; clearTimeout(bkDr.t); bkDr.dirty = false; bkMirror(); save(); try{ renderAll(); renderBiblio(); }catch(_){} bkSaved("Guardado"); }
+  function bkDrawerClose(silent){
+    if(!bkDr) return; const b = bkDrB();
+    if(b){ const n = bkNotes(b); n.highlights = n.highlights.filter(x=>String(x.text||"").trim()); n.actions = n.actions.filter(x=>String(x.text||"").trim()); if(!String(b.title||"").trim()) b.title = "Sin título"; bkDr.dirty = true; }
+    bkFlush(); document.removeEventListener("keydown", bkDr.key);
+    const ov = bkDr.ov; bkDr = null; ov.classList.remove("open"); setTimeout(()=>ov.remove(), silent?0:200);
+    if(!silent){ try{ renderBiblio(); }catch(_){} }
+  }
+  function bkDrawerFill(keep){
+    const b = bkDrB(); if(!b) return; const dr = bkDr.ov.querySelector(".bk-dr"), body = dr.querySelector(".bk-db"), sc = keep && body ? body.scrollTop : 0, n = bkNotes(b);
+    const num = v => (v||v===0) && Number(v)>0 ? Number(v) : "";
+    const cats = BK_CATS.concat(BK().map(x=>x.category).filter(Boolean)).filter((v,i,a)=>a.indexOf(v)===i);
+    const star = Array.from({length:5},(_,i)=>`<button type="button" class="bk-s${(b.rating||0)>i?" on":""}" data-star="${i+1}" aria-label="${i+1} estrellas">★</button>`).join("");
+    const fin = b.status==="finished";
+    dr.innerHTML = `<div class="bk-dh"><span class="bk-dt">Libro</span><span class="bk-sv" id="bkSv" aria-live="polite"></span><button type="button" class="bk-x" data-dx aria-label="Cerrar">✕</button></div>
+    <div class="bk-db">
+      <div class="bk-top"><div class="bk-dz" data-dz tabindex="0" role="button" aria-label="Cambiar portada" data-upl><div class="bk-cv">${bkCover(b)}</div></div>
+        <div class="bk-cvb"><button type="button" class="btn secondary small" data-upl>Subir portada</button>${b.coverData?`<button type="button" class="btn ghost small" data-rmcv>Quitar portada</button>`:""}<div class="bk-url"><input type="url" data-url placeholder="o pega una URL"><button type="button" class="btn secondary small" data-useurl>Usar</button></div><div class="bk-msg" id="bkMsg" role="status"></div></div>
+        <input type="file" hidden accept="image/jpeg,image/png,image/webp" data-file></div>
+      <div class="bk-f"><label>Título</label><input type="text" data-f="title" maxlength="140" value="${escAttr(b.title||"")}"></div>
+      <div class="bk-f"><label>Autor</label><input type="text" data-f="author" maxlength="100" value="${escAttr(b.author||"")}"></div>
+      <div class="bk-row"><div class="bk-f"><label>Categoría</label><input type="text" data-f="category" maxlength="40" list="bkCatsD" placeholder="Opcional" value="${escAttr(b.category||"")}"><datalist id="bkCatsD">${cats.map(c=>`<option value="${escAttr(c)}">`).join("")}</datalist></div>
+        <div class="bk-f"><label>Estado</label><select data-status><option value="wishlist"${b.status==="wishlist"?" selected":""}>Por leer</option><option value="reading"${b.status==="reading"?" selected":""}>Leyendo</option><option value="paused"${b.status==="paused"?" selected":""}>En pausa</option><option value="finished"${b.status==="finished"?" selected":""}>Terminado</option></select></div></div>
+      <div class="bk-row"><div class="bk-f"><label>Página actual</label><input type="number" min="0" inputmode="numeric" data-f="currentPage" value="${num(b.currentPage)}"></div><div class="bk-f"><label>Total de páginas</label><input type="number" min="0" inputmode="numeric" data-f="totalPages" value="${num(b.totalPages)}"></div></div>
+      <div class="bk-row"><div class="bk-f"><label>Inicio</label><input type="date" data-f="startedAt" value="${escAttr(b.startedAt||"")}"></div><div class="bk-f"><label>Fin</label><input type="date" data-f="finishedAt" value="${escAttr(b.finishedAt||"")}"></div></div>
+      <div class="bk-f"><label>Calificación</label><div class="bk-stars">${star}</div></div>
+      <div class="bk-qa"><button type="button" class="btn secondary small" data-pin ${fin?"disabled":""}>${b.isPinnedInToday&&!fin?"📌 Fijado en Hoy · soltar":"📌 Fijar en Hoy"}</button>${fin?`<span class="bk-done">✓ Terminado${b.xpAwarded?" · +50 XP":""}</span>`:`<button type="button" class="btn small" data-finish>✓ Marcar como terminado</button>`}</div>
+      <div class="bk-sec">Idea central / Resumen</div><textarea class="bk-ta" data-n="summary" rows="4" placeholder="¿Cuál es la idea central del libro?">${escHtml(n.summary)}</textarea>
+      <div class="bk-sec">Puntos clave y citas</div><div id="bkHl">${n.highlights.map(x=>`<div class="bk-li" data-hl="${x.id}"><input type="text" class="bk-lt" data-hlt maxlength="400" placeholder="Cita o concepto" value="${escAttr(x.text||"")}"><input type="text" class="bk-lp" data-hlp inputmode="numeric" maxlength="5" placeholder="# pág" value="${escAttr(x.page||"")}"><button type="button" class="bk-ld" data-hldel aria-label="Eliminar">✕</button></div>`).join("")}</div><button type="button" class="bk-add" data-hladd>+ Añadir punto</button>
+      <div class="bk-sec">Acciones aplicables</div><div id="bkAc">${n.actions.map(x=>`<div class="bk-li bk-ac${x.done?" done":""}" data-ac="${x.id}"><input type="checkbox" data-acd ${x.done?"checked":""} aria-label="Hecha"><input type="text" class="bk-lt" data-act maxlength="300" placeholder="Idea a ejecutar" value="${escAttr(x.text||"")}">${x.sent?`<span class="bk-sent">→ ${x.sent==="hoy"?"Hoy":"Algún día"}</span>`:`<button type="button" class="bk-go" data-achoy title="Enviar a Hoy (Top 3 si hay cupo)">→ Hoy</button><button type="button" class="bk-go" data-acalg title="Enviar a Algún día">→ Algún día</button>`}<button type="button" class="bk-ld" data-acdel aria-label="Eliminar">✕</button></div>`).join("")}</div><button type="button" class="bk-add" data-acadd>+ Añadir acción</button>
+      <div class="bk-sec">Notas libres</div><textarea class="bk-ta" data-n="freeform" rows="6" placeholder="Apuntes generales…">${escHtml(n.freeform)}</textarea>
+      <div class="bk-del"><button type="button" class="bk-delb" data-del>Eliminar libro</button></div>
+    </div>`;
+    const nb = dr.querySelector(".bk-db"); if(keep) nb.scrollTop = sc;
+  }
+  async function bkDrCover(file){
+    const b = bkDrB(), m = bkDr && bkDr.ov.querySelector("#bkMsg"); if(!b) return;
+    try{
+      const out = await bkCompress(file);
+      if(bkCoverBytes(b)+out.length > BK_CLOUD_MAX) throw new Error("Tus portadas ya ocupan mucho espacio en la nube. Usa una URL o quita alguna portada.");
+      b.coverData = out; b.updatedAt = Date.now(); bkCommit(); bkDrawerFill(true);
+      const mm = bkDr && bkDr.ov.querySelector("#bkMsg"); if(mm) mm.textContent = "Portada guardada · "+Math.round(out.length*0.75/1024)+" KB";
+    }catch(e){ if(m) m.textContent = e.message; }
+  }
+  function bkSendAction(b, a, dest){
+    const t = String(a.text||"").trim(); if(!t){ toast("Escribe primero la acción"); return; }
+    if(dest==="algun"){ if(!state.someday) state.someday = []; state.someday.push({id:uid(), t}); a.sent = "algun"; toast("→ Guardada en Algún día"); }
+    else{
+      const k = bkNow(), r = getRocks(k, true), slot = r.find(x=>!String(x.text||"").trim());
+      if(slot){ slot.text = t; slot.done = false; toast("→ En tu Top 3 de hoy"); }
+      else{ state.ptasks = state.ptasks || []; state.ptasks.push({id:uid(), text:t, done:false, q:"q2", period:"week", key:getWeekKey(new Date()), who:null, createdAt:Date.now()}); toast("Top 3 lleno · pasó a Pendientes de la semana"); }
+      a.sent = "hoy";
+    }
+    bkDr.dirty = true; bkFlush(); try{ renderPtasks(); }catch(_){} bkDrawerFill(true);
+  }
+  function bkDrClick(e){
+    const b = bkDrB(); if(!b) return; const T = e.target, ov = bkDr.ov, n = bkNotes(b);
+    if(T.closest("[data-dx]")){ bkDrawerClose(); return; }
+    if(T.closest("[data-upl]")){ ov.querySelector("[data-file]").click(); return; }
+    if(T.closest("[data-rmcv]")){ b.coverData = ""; bkDr.dirty = true; bkFlush(); bkDrawerFill(true); return; }
+    if(T.closest("[data-useurl]")){ const u = bkUrlOk(ov.querySelector("[data-url]").value), m = ov.querySelector("#bkMsg"); if(!u){ m.textContent = "Pega una URL que empiece con http:// o https://"; return; } b.coverData = u; bkDr.dirty = true; bkFlush(); bkDrawerFill(true); return; }
+    const st = T.closest("[data-star]"); if(st){ const v = +st.dataset.star; b.rating = (b.rating===v) ? 0 : v; ov.querySelectorAll("[data-star]").forEach(x=>x.classList.toggle("on", +x.dataset.star<=b.rating)); bkSched(); return; }
+    if(T.closest("[data-pin]")){
+      if(b.isPinnedInToday){ b.isPinnedInToday = false; toast("Libro liberado de Hoy"); } else if(bkPin(b)) toast("📌 Fijado en Hoy");
+      bkDr.dirty = true; bkFlush(); bkDrawerFill(true); return; }
+    if(T.closest("[data-finish]")){ const m = bkSetStatus(b, "finished"); bkDr.dirty = true; bkFlush(); bkDrawerFill(true); if(m) toast(m); return; }
+    if(T.closest("[data-hladd]")){ const id = uid(); n.highlights.push({id, text:"", page:""}); bkDrawerFill(true); const i = ov.querySelector('[data-hl="'+id+'"] [data-hlt]'); if(i) i.focus(); return; }
+    const hd = T.closest("[data-hldel]"); if(hd){ const id = hd.closest("[data-hl]").dataset.hl; n.highlights = n.highlights.filter(x=>x.id!==id); bkSched(); bkDrawerFill(true); return; }
+    if(T.closest("[data-acadd]")){ const id = uid(); n.actions.push({id, text:"", done:false}); bkDrawerFill(true); const i = ov.querySelector('[data-ac="'+id+'"] [data-act]'); if(i) i.focus(); return; }
+    const ad = T.closest("[data-acdel]"); if(ad){ const id = ad.closest("[data-ac]").dataset.ac; n.actions = n.actions.filter(x=>x.id!==id); bkSched(); bkDrawerFill(true); return; }
+    const ah = T.closest("[data-achoy]"), al = T.closest("[data-acalg]");
+    if(ah || al){ const id = (ah||al).closest("[data-ac]").dataset.ac, a = n.actions.find(x=>x.id===id); if(a) bkSendAction(b, a, ah ? "hoy" : "algun"); return; }
+    const dl = T.closest("[data-del]"); if(dl){
+      if(dl.dataset.armed!=="1"){ dl.dataset.armed = "1"; dl.textContent = "¿Seguro? Toca de nuevo para eliminar"; clearTimeout(dl._h); dl._h = setTimeout(()=>{ dl.dataset.armed = ""; dl.textContent = "Eliminar libro"; }, 4000); return; }
+      const id = b.id, t = b.title; state.books = BK().filter(x=>x.id!==id); bkDr.dirty = false; clearTimeout(bkDr.t); bkDrawerClose(true); bkCommit(); toast("Libro eliminado: "+(t||"sin título")); return; }
+  }
+  function bkDrInput(e){
+    const b = bkDrB(); if(!b) return; const T = e.target, n = bkNotes(b);
+    if(T.dataset.f){ const k = T.dataset.f;
+      if(k==="currentPage"||k==="totalPages") b[k] = Math.max(0, parseInt(T.value)||0); else b[k] = T.value;
+      bkSched(); return; }
+    if(T.dataset.n){ n[T.dataset.n] = T.value; bkSched(); return; }
+    const hl = T.closest("[data-hl]"); if(hl){ const x = n.highlights.find(y=>y.id===hl.dataset.hl); if(x){ if(T.matches("[data-hlt]")) x.text = T.value; else if(T.matches("[data-hlp]")) x.page = T.value.replace(/[^0-9]/g,""); bkSched(); } return; }
+    const ac = T.closest("[data-ac]"); if(ac && T.matches("[data-act]")){ const x = n.actions.find(y=>y.id===ac.dataset.ac); if(x){ x.text = T.value; bkSched(); } }
+  }
+  function bkDrChange(e){
+    const b = bkDrB(); if(!b) return; const T = e.target, n = bkNotes(b);
+    if(T.matches("[data-file]")){ const f = T.files[0]; T.value = ""; if(f) bkDrCover(f); return; }
+    if(T.matches("[data-status]")){ const m = bkSetStatus(b, T.value); bkDr.dirty = true; bkFlush(); bkDrawerFill(true); if(m) toast(m); return; }
+    if(T.dataset.f==="currentPage" || T.dataset.f==="totalPages"){
+      const tot = Number(b.totalPages)||0; if(tot>0 && (Number(b.currentPage)||0)>tot){ b.currentPage = tot; const c = bkDr.ov.querySelector('[data-f="currentPage"]'); if(c) c.value = tot; }
+      bkSched(); return; }
+    if(T.matches("[data-acd]")){ const ac = T.closest("[data-ac]"), x = n.actions.find(y=>y.id===ac.dataset.ac); if(x){ x.done = T.checked; ac.classList.toggle("done", x.done); bkSched(); } }
+  }
+  // --- eventos de la vista Biblioteca ---
+  (function(){
+    const view = $g("view-biblioteca");
+    view.addEventListener("click", e=>{
+      if(e.target.closest("[data-bknew]")){ bkNewModal(); return; }
+      const c = e.target.closest("[data-bk]"); if(c){ bkDrawer(c.dataset.bk); return; }
+      const f = e.target.closest("[data-bkf]"); if(f){ bkUI.f = f.dataset.bkf; renderBiblio(); }
+    });
+    view.addEventListener("input", e=>{ if(e.target.id==="bkQ"){ bkUI.q = e.target.value; renderBkGrid(); } });
+    view.addEventListener("change", e=>{
+      if(e.target.id==="bkSort"){ bkUI.o = e.target.value; renderBkGrid(); return; }
+      if(e.target.matches("[data-bkgoal]")){
+        const yr = new Date().getFullYear(), v = Math.max(0, parseInt(e.target.value)||0); let g = bkGoal(yr);
+        if(!g){ g = {id:uid(), name:"Libros leídos", target:v, done:0}; yGoals(yr).push(g); } else g.target = v;
+        save(); const cnt = $g("bkCount"); if(cnt) cnt.innerHTML = bkCounter(); try{ renderVisionYear(); }catch(_){}
+      }
+    });
+    view.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("[data-bkpg],[data-bkgoal]")){ e.preventDefault(); e.target.blur(); } });
+    view.addEventListener("focusout", e=>{ const i = e.target; if(!i.matches || !i.matches("[data-bkpg]")) return; const h = lecHabit(); if(h) lecCommit(h, bkNow(), i.value); });
+  })();
   $g("bwLibro").addEventListener("click", e=>{ if(e.target.closest("[data-lbedit]")) libroModal(); });
   $g("bwLibro").addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("[data-lbpg]")){ e.preventDefault(); e.target.blur(); } });
   $g("bwLibro").addEventListener("focusout", e=>{ const i = e.target; if(!i.matches || !i.matches("[data-lbpg]")) return; const h = lecHabit(); if(h) lecCommit(h, todayKey(new Date()), i.value); });
@@ -9188,7 +9510,7 @@
   function lecCommit(h, tKey, raw){
     raw = String(raw==null?"":raw).trim(); const prev = Number(h.pagesByDate && h.pagesByDate[tKey])||0, n = raw==="" ? 0 : Math.max(0, Math.round(Number(raw)||0));
     if(n===prev) return false;                      // sin cambios (evita doble conteo al salir del campo)
-    lecAddPages(h, tKey, n); save(); renderHabits();
+    lecAddPages(h, tKey, n); save(); renderHabits(); try{ renderLibro(); renderBiblio(); }catch(_){}
     toast(n ? "📖 "+n+" págs hoy"+(h.book&&bookPct(h)!==null?" · p. "+h.book.cur+"/"+h.book.tot:"") : "📖 Lectura de hoy quitada");
     return true;
   }
@@ -9200,7 +9522,9 @@
     const prev = Number(h.pagesByDate[tKey])||0;
     if(n===0){ delete h.pagesByDate[tKey]; delete h.lvl[tKey]; delete h.frac[tKey]; delete h.logs[tKey]; }
     else { h.pagesByDate[tKey] = n; h.lvl[tKey] = lvlOfPages(n); h.frac[tKey] = 1; h.logs[tKey] = true; }
-    if(h.book && Number(h.book.tot)>0){ const nc = (Number(h.book.cur)||0) + (n-prev); h.book.cur = Math.max(0, Math.min(Number(h.book.tot), nc)); }
+    const pb = bkPinned();
+    if(pb){ const tot = Number(pb.totalPages)||0; let nc = (Number(pb.currentPage)||0) + (n-prev); nc = Math.max(0, tot>0 ? Math.min(tot, nc) : nc); if(nc!==pb.currentPage){ pb.currentPage = nc; pb.updatedAt = Date.now(); } bkMirror(); }
+    else if(h.book && Number(h.book.tot)>0){ const nc = (Number(h.book.cur)||0) + (n-prev); h.book.cur = Math.max(0, Math.min(Number(h.book.tot), nc)); }
     window.__actLabel = "Lectura";
   }
   function bookFieldSync(habit){
@@ -9213,6 +9537,7 @@
     if(!h || !/lectur/i.test(h.name||"")) return;
     const t = document.getElementById("habitBookT").value.trim(), cur = parseInt(document.getElementById("habitBookCur").value)||0, tot = parseInt(document.getElementById("habitBookTot").value)||0;
     if(t || tot) h.book = {t, cur:tot ? Math.min(cur, tot) : cur, tot}; else delete h.book;
+    try{ bkFromHabit(h); }catch(_){}
   }
   xpWatch(rpgCompute());
   planYear = Math.max(2027, new Date().getFullYear()); $g("planAnioBtn").textContent = "Año "+planYear+" & Ciclos";
